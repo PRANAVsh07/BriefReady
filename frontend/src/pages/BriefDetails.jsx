@@ -50,288 +50,263 @@ function textToList(value) {
 
 // ---------------- PDF GENERATION ----------------
 
-function addPDFText(doc, text, x, y, maxWidth, fontSize = 10) {
-  doc.setFontSize(fontSize);
+const PDF_MARGIN = 18;
+const PDF_BOTTOM_LIMIT = 275;
+const PDF_LINE_HEIGHT = 5.2;
 
-  const lines = doc.splitTextToSize(
-    String(text || "Not specified"),
-    maxWidth
-  );
-
-  const lineHeight = fontSize * 0.55;
-
-  if (y + lines.length * lineHeight > 275) {
+function ensurePDFSpace(doc, y, requiredHeight = PDF_LINE_HEIGHT) {
+  if (y + requiredHeight > PDF_BOTTOM_LIMIT) {
     doc.addPage();
-    y = 20;
+    return 20;
   }
+  return y;
+}
 
-  doc.text(lines, x, y);
+function addPDFParagraph(doc, text, x, y, maxWidth, fontSize = 10) {
+  doc.setFontSize(fontSize);
+  const lines = doc.splitTextToSize(String(text || "Not specified"), maxWidth);
+  const lineHeight = fontSize * 0.52;
 
-  return y + lines.length * lineHeight + 4;
+  lines.forEach((line) => {
+    y = ensurePDFSpace(doc, y, lineHeight);
+    doc.text(line, x, y);
+    y += lineHeight;
+  });
+
+  return y + 2;
+}
+
+function addPDFSectionHeading(doc, title, y) {
+  const pageWidth = doc.internal.pageSize.getWidth();
+  const contentWidth = pageWidth - PDF_MARGIN * 2;
+  y = ensurePDFSpace(doc, y, 21);
+
+  doc.setFillColor(239, 243, 236);
+  doc.roundedRect(PDF_MARGIN, y - 5, contentWidth, 11, 2, 2, "F");
+  doc.setTextColor(103, 121, 96);
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(10);
+  doc.text(title.toUpperCase(), PDF_MARGIN + 4, y + 2.2);
+
+  return y + 14;
 }
 
 function addPDFSection(doc, title, content, y) {
   const pageWidth = doc.internal.pageSize.getWidth();
-  const margin = 18;
-  const contentWidth = pageWidth - margin * 2;
+  const contentWidth = pageWidth - PDF_MARGIN * 2;
+  const items = Array.isArray(content) ? content : [content];
+  y = addPDFSectionHeading(doc, title, y);
 
-  if (y > 255) {
-    doc.addPage();
-    y = 20;
+  if (items.length === 0) {
+    return addPDFParagraph(doc, "No information available.", PDF_MARGIN + 3, y, contentWidth - 6);
   }
 
-  doc.setFillColor(239, 243, 236);
-  doc.roundedRect(
-    margin,
-    y - 5,
-    contentWidth,
-    11,
-    2,
-    2,
-    "F"
+  items.forEach((item) => {
+    const text = formatItem(item);
+    const lines = doc.splitTextToSize(`• ${text}`, contentWidth - 8);
+    y = ensurePDFSpace(doc, y, Math.min(lines.length, 2) * PDF_LINE_HEIGHT);
+
+    lines.forEach((line) => {
+      y = ensurePDFSpace(doc, y, PDF_LINE_HEIGHT);
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(10);
+      doc.setTextColor(65, 65, 65);
+      doc.text(line, PDF_MARGIN + 3, y);
+      y += PDF_LINE_HEIGHT;
+    });
+    y += 2;
+  });
+
+  return y + 3;
+}
+
+function normalizeQuestion(value) {
+  return String(value || "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+
+function getClarificationData(brief) {
+  const questions = Array.isArray(brief.clarificationQuestions)
+    ? brief.clarificationQuestions
+    : [];
+  const answers = Array.isArray(brief.completionAnswers)
+    ? brief.completionAnswers
+    : [];
+  const answerByQuestion = new Map(
+    answers.map((item) => [normalizeQuestion(item.question), item])
   );
 
-  doc.setTextColor(103, 121, 96);
+  const clarificationItems = questions.map((item) => {
+    const question = typeof item === "string" ? item : item?.question || formatItem(item);
+    return {
+      question,
+      priority: item?.priority,
+      answer: answerByQuestion.get(normalizeQuestion(question)) || null,
+    };
+  });
+
+  const questionKeys = new Set(
+    clarificationItems.map((item) => normalizeQuestion(item.question))
+  );
+  const additionalItems = answers.filter(
+    (item) => !questionKeys.has(normalizeQuestion(item.question))
+  );
+
+  return { clarificationItems, additionalItems };
+}
+
+function addPDFAnswerBlock(doc, item, y, index, label = "QUESTION") {
+  const pageWidth = doc.internal.pageSize.getWidth();
+  const contentWidth = pageWidth - PDF_MARGIN * 2;
+  const question = item.question || `Question ${index + 1}`;
+  const status = item.answerStatus === "answered" && item.answer
+    ? "PROVISIONAL · AWAITING CLIENT CONFIRMATION"
+    : "UNRESOLVED · CLIENT INPUT REQUIRED";
+
+  y = ensurePDFSpace(doc, y, 24);
   doc.setFont("helvetica", "bold");
-  doc.setFontSize(11);
-  doc.text(title, margin + 4, y + 2.5);
+  doc.setFontSize(9);
+  doc.setTextColor(103, 121, 96);
+  doc.text(`${label} ${index + 1}`, PDF_MARGIN + 3, y);
+  y += 6;
 
-  y += 15;
+  y = addPDFParagraph(doc, question, PDF_MARGIN + 3, y, contentWidth - 8, 10);
 
-  doc.setTextColor(65, 65, 65);
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(8);
+  doc.setTextColor(143, 132, 112);
+  y = ensurePDFSpace(doc, y, 7);
+  doc.text(status, PDF_MARGIN + 3, y);
+  y += 5;
+
   doc.setFont("helvetica", "normal");
-  doc.setFontSize(10);
-
-  if (Array.isArray(content)) {
-    if (content.length === 0) {
-      y = addPDFText(
-        doc,
-        "No information available.",
-        margin + 3,
-        y,
-        contentWidth - 6
-      );
-    } else {
-      content.forEach((item) => {
-        y = addPDFText(
-          doc,
-          `- ${formatItem(item)}`,
-          margin + 3,
-          y,
-          contentWidth - 6
-        );
-      });
-    }
-  } else {
-    y = addPDFText(
-      doc,
-      formatItem(content),
-      margin + 3,
-      y,
-      contentWidth - 6
-    );
-  }
+  doc.setTextColor(65, 65, 65);
+  y = addPDFParagraph(
+    doc,
+    item.answerStatus === "answered" && item.answer
+      ? `Freelancer's response: ${formatItem(item.answer)}`
+      : "No answer has been provided yet.",
+    PDF_MARGIN + 3,
+    y,
+    contentWidth - 8,
+    9
+  );
 
   return y + 5;
 }
 
-function generateBriefPDF(brief) {
-  const doc = new jsPDF({
-    orientation: "portrait",
-    unit: "mm",
-    format: "a4",
+function addPDFAnswerSection(doc, title, items, y, label) {
+  y = addPDFSectionHeading(doc, title, y);
+  items.forEach((item, index) => {
+    y = addPDFAnswerBlock(doc, item, y, index, label);
   });
+  return y + 2;
+}
 
+function generateBriefPDF(brief) {
+  const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
   const pageWidth = doc.internal.pageSize.getWidth();
-  const margin = 18;
-  const contentWidth = pageWidth - margin * 2;
-
+  const contentWidth = pageWidth - PDF_MARGIN * 2;
   let y = 20;
 
   // Brand header
   doc.setFillColor(125, 143, 117);
-  doc.roundedRect(margin, y, contentWidth, 22, 3, 3, "F");
-
+  doc.roundedRect(PDF_MARGIN, y, contentWidth, 22, 3, 3, "F");
   doc.setTextColor(255, 255, 255);
   doc.setFont("helvetica", "bold");
   doc.setFontSize(18);
-  doc.text("BriefReady.", margin + 6, y + 10);
-
+  doc.text("BriefReady.", PDF_MARGIN + 6, y + 10);
   doc.setFont("helvetica", "normal");
   doc.setFontSize(8);
-  doc.text(
-    "PROJECT REQUIREMENTS DOCUMENT",
-    margin + 6,
-    y + 16
-  );
-
+  doc.text("PROJECT REQUIREMENTS DOCUMENT", PDF_MARGIN + 6, y + 16);
   y += 34;
 
-  // Project title
+  // Project title and metadata
   doc.setTextColor(25, 25, 25);
   doc.setFont("helvetica", "bold");
   doc.setFontSize(20);
+  const titleLines = doc.splitTextToSize(brief.title || "Untitled Project", contentWidth);
+  titleLines.forEach((line) => {
+    y = ensurePDFSpace(doc, y, 9);
+    doc.text(line, PDF_MARGIN, y);
+    y += 9;
+  });
+  y += 2;
 
-  const titleLines = doc.splitTextToSize(
-    brief.title || "Untitled Project",
-    contentWidth
-  );
-
-  doc.text(titleLines, margin, y);
-  y += titleLines.length * 9 + 5;
-
-  // Status and date
   doc.setFont("helvetica", "normal");
   doc.setFontSize(9);
   doc.setTextColor(120, 120, 120);
-
-  doc.text(
-    `Status: ${(brief.status || "draft").replaceAll("_", " ")}`,
-    margin,
-    y
-  );
-
-  doc.text(
-    `Generated: ${new Date().toLocaleDateString("en-IN")}`,
-    margin + 75,
-    y
-  );
-
-  y += 12;
+  doc.text(`Status: ${(brief.status || "draft").replaceAll("_", " ")}`, PDF_MARGIN, y);
+  doc.text(`Generated: ${new Date().toLocaleDateString("en-IN")}`, PDF_MARGIN + 75, y);
+  y += 10;
 
   doc.setDrawColor(225, 225, 225);
-  doc.line(margin, y, pageWidth - margin, y);
-  y += 12;
+  doc.line(PDF_MARGIN, y, pageWidth - PDF_MARGIN, y);
+  y += 10;
 
-  // Document sections
-  y = addPDFSection(doc, "PROJECT SUMMARY", brief.summary, y);
-
+  // Core project sections
+  y = addPDFSection(doc, "Project summary", brief.summary, y);
   if (brief.originalRequest) {
-    y = addPDFSection(
-      doc,
-      "ORIGINAL PROJECT REQUEST",
-      brief.originalRequest,
-      y
-    );
+    y = addPDFSection(doc, "Original project request", brief.originalRequest, y);
   }
-
   if (brief.scope) {
-    y = addPDFSection(
-      doc,
-      "SCOPE - INCLUDED",
-      brief.scope.included || [],
-      y
-    );
+    y = addPDFSection(doc, "Scope · Included", brief.scope.included || [], y);
+    if (brief.scope.excluded?.length) {
+      y = addPDFSection(doc, "Scope · Excluded", brief.scope.excluded, y);
+    }
+  }
+  y = addPDFSection(doc, "Deliverables", brief.deliverables || [], y);
+  y = addPDFSection(doc, "Requirements", brief.requirements || [], y);
+  if (brief.ambiguities?.length) {
+    y = addPDFSection(doc, "Open points and ambiguities", brief.ambiguities, y);
+  }
 
-    y = addPDFSection(
+  // Keep genuine clarification questions separate from additional
+  // requirement follow-ups created during guided completion.
+  const { clarificationItems, additionalItems } = getClarificationData(brief);
+  if (clarificationItems.length) {
+    y = addPDFSectionHeading(doc, "Clarification questions and responses", y);
+    clarificationItems.forEach((item, index) => {
+      y = addPDFAnswerBlock(
+        doc,
+        item.answer || { question: item.question, answerStatus: "unresolved", answer: null },
+        y,
+        index,
+        "CLARIFICATION"
+      );
+    });
+  }
+
+  if (additionalItems.length) {
+    y = addPDFAnswerSection(
       doc,
-      "SCOPE - EXCLUDED",
-      brief.scope.excluded || [],
-      y
+      "Additional requirement follow-ups",
+      additionalItems,
+      y,
+      "FOLLOW-UP"
     );
   }
 
-  y = addPDFSection(
-    doc,
-    "DELIVERABLES",
-    brief.deliverables || [],
-    y
-  );
-
-  y = addPDFSection(
-    doc,
-    "REQUIREMENTS",
-    brief.requirements || [],
-    y
-  );
-
-  y = addPDFSection(
-    doc,
-    "AMBIGUITIES",
-    brief.ambiguities || [],
-    y
-  );
-
-  y = addPDFSection(
-    doc,
-    "CLARIFICATION QUESTIONS",
-    brief.clarificationQuestions || [],
-    y
-  );
-
-  if (brief.completionAnswers?.length > 0) {
-    const answers = brief.completionAnswers.map(
-      (item, index) =>
-        `${index + 1}. ${item.question || "Question"}\nAnswer: ${formatItem(item.answer)}`
-    );
-
-    y = addPDFSection(
-      doc,
-      "CLARIFICATION ANSWERS",
-      answers,
-      y
-    );
+  if (brief.constraints?.length || (typeof brief.constraints === "string" && brief.constraints.trim())) {
+    y = addPDFSection(doc, "Project constraints", brief.constraints, y);
   }
+  if (brief.timeline) y = addPDFSection(doc, "Project timeline", brief.timeline, y);
+  if (brief.budget) y = addPDFSection(doc, "Project budget", brief.budget, y);
 
-  if (brief.constraints) {
-    y = addPDFSection(
-      doc,
-      "PROJECT CONSTRAINTS",
-      brief.constraints,
-      y
-    );
-  }
-
-  if (brief.timeline) {
-    y = addPDFSection(
-      doc,
-      "PROJECT TIMELINE",
-      brief.timeline,
-      y
-    );
-  }
-
-  if (brief.budget) {
-    y = addPDFSection(
-      doc,
-      "PROJECT BUDGET",
-      brief.budget,
-      y
-    );
-  }
-
-  // Footer on all pages
+  // Consistent footer on every page.
   const pageCount = doc.internal.getNumberOfPages();
-
   for (let page = 1; page <= pageCount; page++) {
     doc.setPage(page);
-
     const pageHeight = doc.internal.pageSize.getHeight();
-
     doc.setDrawColor(225, 225, 225);
-    doc.line(
-      margin,
-      pageHeight - 15,
-      pageWidth - margin,
-      pageHeight - 15
-    );
-
+    doc.line(PDF_MARGIN, pageHeight - 15, pageWidth - PDF_MARGIN, pageHeight - 15);
     doc.setFont("helvetica", "normal");
     doc.setFontSize(8);
     doc.setTextColor(140, 140, 140);
-
-    doc.text(
-      "Generated with BriefReady",
-      margin,
-      pageHeight - 9
-    );
-
-    doc.text(
-      `Page ${page} of ${pageCount}`,
-      pageWidth - margin,
-      pageHeight - 9,
-      { align: "right" }
-    );
+    doc.text("Generated with BriefReady", PDF_MARGIN, pageHeight - 9);
+    doc.text(`Page ${page} of ${pageCount}`, pageWidth - PDF_MARGIN, pageHeight - 9, { align: "right" });
   }
 
   const safeTitle = (brief.title || "project-brief")
@@ -339,7 +314,6 @@ function generateBriefPDF(brief) {
     .replace(/-+/g, "-")
     .replace(/^-|-$/g, "")
     .toLowerCase();
-
   doc.save(`${safeTitle || "project-brief"}.pdf`);
 }
 
