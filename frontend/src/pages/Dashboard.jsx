@@ -338,7 +338,7 @@ function ProjectCard({ project }) {
             className={`group/action flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold transition-all duration-300 active:scale-[0.98] ${
               completed
                 ? "border border-slate-200 bg-white text-slate-700 hover:border-[#cbd4c4] hover:bg-[#f2f4ef] hover:text-[#71816b]"
-                : "bg-gradient-to-r from-[#899783] to-[#71816b] text-[#34372f] shadow-md shadow-[#899783]/15 hover:-translate-y-0.5 hover:from-violet-700 hover:to-[#65775f] hover:shadow-lg hover:shadow-[#899783]/20"
+                : "bg-gradient-to-r from-[#899783] to-[#71816b] text-[#34372f] shadow-md shadow-[#899783]/15 hover:-translate-y-0.5 hover:from-[#71816b] hover:to-[#65775f] hover:shadow-lg hover:shadow-[#899783]/20"
             }`}
           >
             {action.icon}
@@ -357,7 +357,7 @@ function ProjectCard({ project }) {
 function ProjectAnalytics({ projects, completionRate }) {
   const statusItems = [
     { label: "Pending Review", status: "pending_review", color: "bg-amber-500" },
-    { label: "In Progress", status: "in_progress", color: "bg-[#f2f4ef]0" },
+    { label: "In Progress", status: "in_progress", color: "bg-[#f2f4ef]" },
     { label: "Clarification Done", status: "completed", color: "bg-[#aebba5]" },
     { label: "Brief Generated", status: "brief_generated", color: "bg-emerald-500" },
   ];
@@ -513,7 +513,7 @@ function RecentActivity({ briefs }) {
                       <p className="text-sm font-bold text-slate-800">{details.label}</p>
                       <Link
                         to={`/brief/${event.briefId}`}
-                        className="mt-1 block truncate text-sm font-medium text-[#71816b] hover:text-violet-900 hover:underline"
+                        className="mt-1 block truncate text-sm font-medium text-[#71816b] hover:text-[#65775f] hover:underline"
                       >
                         {event.briefTitle}
                       </Link>
@@ -713,7 +713,7 @@ function Dashboard() {
           mobileMenuOpen ? "translate-x-0" : "-translate-x-full"
         }`}>
           <div className="flex h-20 items-center gap-3 border-b border-[#e5e3dc] px-7">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#f2f4ef]0 shadow-lg shadow-[#899783]/20">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#f2f4ef] shadow-lg shadow-[#899783]/20">
               <Command size={22} />
             </div>
             <Link to="/" className="text-xl font-extrabold tracking-tight">
@@ -842,63 +842,62 @@ function Dashboard() {
           <div className="mx-auto max-w-[1500px] px-5 py-7 sm:px-8 lg:px-10 lg:py-9">
 
             {/* Welcome hero */}
-            <section data-dashboard-reveal className="relative mb-8 overflow-hidden rounded-3xl bg-gradient-to-br from-[#29205D] via-[#71816b] to-[#65775f] px-6 py-8 text-[#34372f] shadow-xl shadow-[#899783]/15/60 sm:px-9 sm:py-10">
-              <div className="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full border-[45px] border-white/[0.06]" />
-              <div className="pointer-events-none absolute -right-5 -bottom-36 h-72 w-72 rounded-full bg-indigo-400/20 blur-3xl" />
-              <div className="pointer-events-none absolute left-1/2 top-0 h-40 w-40 rounded-full bg-[#aebba5]/10 blur-3xl" />
+            <section data-dashboard-reveal className="relative mb-9 overflow-hidden rounded-[28px] border border-[#e8e6de] bg-white px-6 py-8 shadow-sm sm:px-9 sm:py-9">
+              <div className="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full border-[42px] border-[#f2f4ef]" />
+              <div className="pointer-events-none absolute -bottom-28 right-24 h-56 w-56 rounded-full bg-[#edf1e9] blur-3xl" />
 
               <div className="relative flex flex-col justify-between gap-8 md:flex-row md:items-center">
                 <div className="max-w-2xl">
-                  <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-[10px] font-bold tracking-[0.16em] text-violet-100">
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                  <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#e5e9df] bg-[#f6f7f3] px-3 py-1.5 text-[10px] font-bold tracking-[0.14em] text-[#71816b]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#899783]" />
                     YOUR WORKSPACE
                   </div>
 
-                  <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
-                    Welcome back, {user?.name?.split(" ")[0] || "there"}!
+                  <p className="mb-2 text-sm font-medium text-[#85867d]">{today}</p>
+                  <h1 className="font-['Manrope'] text-3xl font-bold tracking-tight text-[#242622] sm:text-[2.65rem]">
+                    Welcome back, {user?.name?.split(" ")[0] || "there"}.
                   </h1>
-
-                  <p className="mt-3 max-w-lg text-sm leading-6 text-violet-100 sm:text-base">
-                    Turn your ideas into structured plans. Your next great project starts here.
+                  <p className="mt-3 max-w-lg text-sm leading-6 text-[#777970] sm:text-base">
+                    Your workspace is ready. Pick up where you left off or bring a new idea to life.
                   </p>
 
                   <div className="mt-7 flex flex-wrap items-center gap-3">
                     <Link
                       to="/new-brief"
-                      className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-5 py-3 text-sm font-semibold text-[#34372f] transition hover:bg-white/20"
+                      className="inline-flex items-center gap-2 rounded-xl bg-[#71816b] px-5 py-3 text-sm font-semibold text-white shadow-sm transition duration-200 hover:-translate-y-0.5 hover:bg-[#65775f] hover:shadow-md active:translate-y-0"
                     >
                       <Plus size={17} />
-                      Create New Brief
+                      Create new brief
                       <ArrowUpRight size={15} />
                     </Link>
 
                     <Link
                       to="/review"
-                      className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-5 py-3 text-sm font-semibold text-[#34372f] transition hover:bg-white/20"
+                      className="inline-flex items-center gap-2 rounded-xl border border-[#e7e5de] bg-white px-5 py-3 text-sm font-semibold text-[#55594f] transition duration-200 hover:border-[#cbd4c4] hover:bg-[#f8f9f6]"
                     >
                       <ClipboardList size={17} />
-                      Review Workspace
+                      Review workspace
                     </Link>
                   </div>
                 </div>
 
-                <div className="hidden w-48 shrink-0 md:block">
-                  <div className="rounded-2xl border border-white/15 bg-white/10 p-5 backdrop-blur-md">
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-medium text-violet-100">Your progress</span>
-                      <TrendingUp size={18} className="text-emerald-300" />
+                <div className="w-full max-w-[230px] shrink-0 rounded-2xl border border-[#e9e8e1] bg-[#fafaf8] p-5 md:mr-2">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-semibold text-[#777970]">Workspace progress</span>
+                    <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#edf1e9] text-[#71816b]">
+                      <TrendingUp size={16} />
                     </div>
-                    <p className="mt-4 text-4xl font-extrabold">{completionRate}%</p>
-                    <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/20">
-                      <div
-                        className="h-full rounded-full bg-emerald-300 transition-all duration-1000"
-                        style={{ width: `${completionRate}%` }}
-                      />
-                    </div>
-                    <p className="mt-3 text-[11px] text-violet-100">
-                      Overall completion rate
-                    </p>
                   </div>
+                  <p className="mt-4 font-['Manrope'] text-4xl font-bold tracking-tight text-[#242622]">{completionRate}%</p>
+                  <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-[#e9e9e3]">
+                    <div
+                      className="h-full rounded-full bg-[#899783] transition-all duration-1000"
+                      style={{ width: `${completionRate}%` }}
+                    />
+                  </div>
+                  <p className="mt-3 text-[11px] leading-5 text-[#85867d]">
+                    Of your tracked projects have reached a finished brief.
+                  </p>
                 </div>
               </div>
             </section>
