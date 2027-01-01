@@ -377,95 +377,103 @@ function ProjectCard({ project }) {
 
 function ProjectAnalytics({ projects, completionRate }) {
   const statusItems = [
-    { label: "Pending Review", status: "pending_review", color: "bg-amber-500" },
-    { label: "In Progress", status: "in_progress", color: "bg-[#899783]" },
-    { label: "Clarification Done", status: "completed", color: "bg-[#aebba5]" },
-    { label: "Brief Generated", status: "brief_generated", color: "bg-emerald-500" },
+    { label: "Pending review", status: "pending_review", color: "bg-amber-500", dot: "bg-amber-500" },
+    { label: "In progress", status: "in_progress", color: "bg-[#899783]", dot: "bg-[#899783]" },
+    { label: "Clarification done", status: "completed", color: "bg-[#b7c3ad]", dot: "bg-[#b7c3ad]" },
+    { label: "Brief generated", status: "brief_generated", color: "bg-emerald-600", dot: "bg-emerald-600" },
   ];
 
   const total = projects.length;
-
   const counts = statusItems.map((item) => ({
     ...item,
     count: projects.filter((project) => project.status === item.status).length,
   }));
 
   return (
-    <section data-dashboard-reveal className="mb-10 grid gap-5 lg:grid-cols-3">
-      <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm lg:col-span-2">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#edf1e9] text-[#71816b]">
-              <BarChart3 size={19} />
+    <section data-dashboard-reveal className="mb-10 grid gap-5 lg:grid-cols-[1.55fr_1fr]">
+      <div className="rounded-2xl border border-[#e9e8e1] bg-white p-6 shadow-sm sm:p-7">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#f1f3ed] text-[#71816b]">
+              <BarChart3 size={19} strokeWidth={1.8} />
             </div>
             <div>
-              <h2 className="font-bold text-slate-900">Project overview</h2>
-              <p className="text-xs text-[#85867d]">Your workflow distribution</p>
+              <h2 className="text-[15px] font-semibold tracking-tight text-[#292c26]">Project overview</h2>
+              <p className="mt-0.5 text-xs text-[#92938a]">A snapshot of where your work stands</p>
             </div>
           </div>
-          <span className="rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-600">
-            {total} Total
+          <span className="rounded-lg border border-[#eeede7] bg-[#fafaf8] px-3 py-1.5 text-[11px] font-semibold tabular-nums text-[#777970]">
+            {total} {total === 1 ? "project" : "projects"}
           </span>
         </div>
 
-        <div className="mt-7 space-y-5">
-          {counts.map((item) => {
-            const percentage = total > 0 ? (item.count / total) * 100 : 0;
-
-            return (
-              <div key={item.status}>
-                <div className="mb-2 flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <span className={`h-2.5 w-2.5 rounded-full ${item.color}`} />
-                    <span className="text-sm font-medium text-slate-700">{item.label}</span>
+        {total === 0 ? (
+          <div className="mt-7 flex min-h-[174px] flex-col items-center justify-center rounded-xl border border-dashed border-[#e9e8e1] bg-[#fcfcfa] px-5 text-center">
+            <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[#f1f3ed] text-[#899783]">
+              <FolderOpen size={19} />
+            </div>
+            <p className="text-sm font-semibold text-[#55594f]">Your project overview will appear here</p>
+            <p className="mt-1 max-w-xs text-xs leading-5 text-[#92938a]">Create your first brief to start tracking progress across your workflow.</p>
+          </div>
+        ) : (
+          <div className="mt-8 space-y-5">
+            {counts.map((item) => {
+              const percentage = total > 0 ? (item.count / total) * 100 : 0;
+              return (
+                <div key={item.status}>
+                  <div className="mb-2.5 flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-2.5">
+                      <span className={`h-2 w-2 rounded-full ${item.dot}`} />
+                      <span className="text-[13px] font-medium text-[#55594f]">{item.label}</span>
+                    </div>
+                    <span className="text-xs font-semibold tabular-nums text-[#777970]">
+                      {item.count} <span className="font-normal text-[#a0a197]">· {Math.round(percentage)}%</span>
+                    </span>
                   </div>
-                  <span className="text-xs font-bold text-[#85867d]">
-                    {item.count} <span className="font-normal">({Math.round(percentage)}%)</span>
-                  </span>
+                  <div className="h-2 overflow-hidden rounded-full bg-[#f1f1ec]">
+                    <div className={`h-full rounded-full transition-all duration-700 ${item.color}`} style={{ width: `${percentage}%` }} />
+                  </div>
                 </div>
-                <div className="h-2 overflow-hidden rounded-full bg-slate-100">
-                  <div
-                    className={`h-full rounded-full ${item.color} transition-all duration-1000`}
-                    style={{ width: `${percentage}%` }}
-                  />
-                </div>
-              </div>
-            );
-          })}
-        </div>
+              );
+            })}
+          </div>
+        )}
       </div>
 
-      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#65775f] via-[#71816b] to-[#65775f] p-6 text-[#34372f] shadow-lg shadow-[#899783]/15">
-        <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full border-[25px] border-[#e5e3dc]" />
-        <div className="pointer-events-none absolute -bottom-16 -left-12 h-40 w-40 rounded-full bg-indigo-400/20 blur-2xl" />
-
+      <div className="relative overflow-hidden rounded-2xl border border-[#e5e9df] bg-[#f1f3ed] p-6 sm:p-7">
+        <div className="pointer-events-none absolute -right-16 -top-16 h-52 w-52 rounded-full border-[30px] border-white/45" />
+        <div className="pointer-events-none absolute -bottom-20 -left-12 h-48 w-48 rounded-full bg-white/50 blur-3xl" />
         <div className="relative">
-          <div className="flex items-center gap-2 text-[#e7ece2]">
-            <Target size={19} />
-            <span className="text-sm font-semibold">Completion rate</span>
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="text-[11px] font-bold uppercase tracking-[0.13em] text-[#7c8975]">Workspace health</p>
+              <h2 className="mt-1 text-[15px] font-semibold text-[#343a30]">Completion rate</h2>
+            </div>
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/80 text-[#71816b]">
+              <Target size={19} />
+            </div>
           </div>
 
-          <div className="mt-8 flex items-end gap-2">
-            <span className="text-5xl font-bold tracking-tight">{completionRate}%</span>
-            <span className="mb-1 text-xs text-[#e7ece2]">of projects</span>
+          <div className="mt-8 flex items-baseline gap-2">
+            <span className="font-['Manrope'] text-5xl font-bold tracking-tight text-[#343a30]">{completionRate}%</span>
+            <span className="text-xs text-[#858f7e]">completed</span>
           </div>
 
-          <div className="mt-5 h-2 overflow-hidden rounded-full bg-white/20">
-            <div
-              className="h-full rounded-full bg-white transition-all duration-1000"
-              style={{ width: `${completionRate}%` }}
-            />
+          <div className="mt-4 h-2 overflow-hidden rounded-full bg-white/80">
+            <div className="h-full rounded-full bg-[#71816b] transition-all duration-1000" style={{ width: `${completionRate}%` }} />
           </div>
 
-          <p className="mt-5 text-sm leading-6 text-violet-100">
-            {completionRate === 100 && total > 0
-              ? "Amazing! All your tracked projects have generated final briefs."
-              : "Keep progressing through your workflow and turn every idea into a clear brief."}
+          <p className="mt-4 min-h-[42px] text-[13px] leading-6 text-[#687363]">
+            {total === 0
+              ? "Once you create projects, this space will show how many have reached a final brief."
+              : completionRate === 100
+                ? "Every tracked project has reached a finished brief. Excellent work."
+                : "Keep moving projects forward. Each completed brief brings more clarity to the work ahead."}
           </p>
 
-          <div className="mt-7 flex items-center gap-2 border-t border-white/15 pt-4 text-xs text-[#e7ece2]">
+          <div className="mt-6 flex items-center gap-2 border-t border-[#dfe5d9] pt-4 text-[11px] font-medium text-[#7c8975]">
             <Zap size={14} />
-            <span>Every great project starts with clarity.</span>
+            <span>Clear work. Better outcomes.</span>
           </div>
         </div>
       </div>
@@ -493,62 +501,61 @@ function RecentActivity({ briefs }) {
   }, [briefs]);
 
   return (
-    <section data-dashboard-reveal className="mb-10 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm">
+    <section data-dashboard-reveal className="mb-10 rounded-2xl border border-[#e9e8e1] bg-white p-6 shadow-sm sm:p-7">
       <SectionHeading
-        icon={<Activity size={19} />}
+        icon={<Activity size={18} />}
         title="Recent activity"
-        subtitle="A timeline of updates from your workspace."
+        subtitle="The latest updates across your workspace."
         action={
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-            Activity log
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#e7ebe2] bg-[#f7f8f5] px-3 py-1.5 text-[11px] font-semibold text-[#71816b]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#899783]" />
+            Live timeline
           </span>
         }
       />
 
       {activities.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-slate-200 px-5 py-10 text-center">
-          <Activity size={28} className="mx-auto mb-3 text-[#777970]" />
-          <p className="text-sm font-semibold text-slate-700">No activity recorded yet</p>
-          <p className="mt-1 text-xs text-[#85867d]">Your project activities will appear here.</p>
+        <div className="mt-6 flex min-h-[150px] flex-col items-center justify-center rounded-xl border border-dashed border-[#e9e8e1] bg-[#fcfcfa] px-5 text-center">
+          <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[#f1f3ed] text-[#899783]">
+            <Activity size={19} />
+          </div>
+          <p className="text-sm font-semibold text-[#55594f]">No activity just yet</p>
+          <p className="mt-1 text-xs text-[#92938a]">Project updates will appear here as you work.</p>
         </div>
       ) : (
-        <div className="space-y-0">
+        <div className="mt-6">
           {activities.map((event, index) => {
             const details = getActivityDetails(event.action);
-
             return (
-              <div key={event.uniqueKey} className="group flex gap-4">
-                <div className="flex flex-col items-center">
-                  <div className={`z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${details.style}`}>
+              <div key={event.uniqueKey} className="group relative flex gap-4">
+                <div className="relative flex w-10 shrink-0 flex-col items-center">
+                  <div className={`relative z-10 flex h-10 w-10 items-center justify-center rounded-xl ring-4 ring-white ${details.style}`}>
                     {details.icon}
                   </div>
                   {index !== activities.length - 1 && (
-                    <div className="my-1 min-h-7 w-px flex-1 bg-slate-200" />
+                    <div className="absolute bottom-[-12px] top-10 w-px bg-[#eae9e3]" />
                   )}
                 </div>
 
-                <div className="mb-5 min-w-0 flex-1 rounded-xl border border-transparent p-2 transition-all group-hover:border-slate-100 group-hover:bg-slate-50">
-                  <div className="flex flex-col justify-between gap-1 sm:flex-row sm:items-start">
-                    <div>
-                      <p className="text-sm font-bold text-slate-800">{details.label}</p>
+                <div className="mb-3 min-w-0 flex-1 rounded-xl border border-transparent px-4 py-3 transition-colors duration-200 group-hover:border-[#efeee8] group-hover:bg-[#fcfcfa]">
+                  <div className="flex flex-col justify-between gap-1.5 sm:flex-row sm:items-start">
+                    <div className="min-w-0">
+                      <p className="text-[13px] font-semibold text-[#454940]">{details.label}</p>
                       <Link
                         to={`/brief/${event.briefId}`}
-                        className="mt-1 block truncate text-sm font-medium text-[#71816b] hover:text-[#65775f] hover:underline"
+                        className="mt-1 block truncate text-[13px] font-medium text-[#71816b] transition-colors hover:text-[#53634d] hover:underline"
                       >
                         {event.briefTitle}
                       </Link>
                     </div>
-                    <span className="shrink-0 text-[11px] text-[#92938a]">
+                    <span className="shrink-0 pt-0.5 text-[11px] tabular-nums text-[#a0a197]">
                       {formatActivityDate(event.performedAt)}
                     </span>
                   </div>
-                  <p className="mt-1 text-xs text-[#85867d]">
+                  <p className="mt-1.5 text-xs leading-5 text-[#92938a]">
                     {details.description}
                     {event.performedBy?.name && (
-                      <span className="font-semibold text-slate-700">
-                        {" "}By {event.performedBy.name}
-                      </span>
+                      <span className="font-semibold text-[#686d62]">{" "}By {event.performedBy.name}</span>
                     )}
                   </p>
                 </div>
