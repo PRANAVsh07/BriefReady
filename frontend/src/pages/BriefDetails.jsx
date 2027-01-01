@@ -79,7 +79,8 @@ function addPDFParagraph(doc, text, x, y, maxWidth, fontSize = 10) {
 function addPDFSectionHeading(doc, title, y) {
   const pageWidth = doc.internal.pageSize.getWidth();
   const contentWidth = pageWidth - PDF_MARGIN * 2;
-  y = ensurePDFSpace(doc, y, 21);
+  // Keep the heading with the start of its first content block.
+  y = ensurePDFSpace(doc, y, 34);
 
   doc.setFillColor(239, 243, 236);
   doc.roundedRect(PDF_MARGIN, y - 5, contentWidth, 11, 2, 2, "F");
@@ -127,6 +128,38 @@ function normalizeQuestion(value) {
     .trim();
 }
 
+function getQuestionTopic(value) {
+  const text = normalizeQuestion(value);
+  if (/time slot|scheduling|buffer|lead time|interval/.test(text)) return "scheduling";
+  if (/confirmation|notification|email|sms|delivery method/.test(text)) return "confirmation";
+  if (/staff|permission|role|availability management/.test(text)) return "staff";
+  if (/mobile|native app|responsive web/.test(text)) return "mobile";
+  return null;
+}
+
+function areSameQuestion(first, second) {
+  const firstText = normalizeQuestion(first);
+  const secondText = normalizeQuestion(second);
+  if (!firstText || !secondText) return false;
+  if (firstText === secondText) return true;
+
+  const firstTopic = getQuestionTopic(firstText);
+  const secondTopic = getQuestionTopic(secondText);
+  if (firstTopic && firstTopic === secondTopic) return true;
+
+  const ignored = new Set([
+    "the", "a", "an", "and", "or", "to", "for", "of", "in", "on",
+    "what", "how", "should", "will", "can", "does", "do", "is", "are",
+    "be", "system", "project", "need", "needed", "expect", "expected",
+    "specific", "specifics", "any", "please", "would", "could"
+  ]);
+  const firstWords = new Set(firstText.split(" ").filter((word) => word.length > 2 && !ignored.has(word)));
+  const secondWords = new Set(secondText.split(" ").filter((word) => word.length > 2 && !ignored.has(word)));
+  const shared = [...firstWords].filter((word) => secondWords.has(word)).length;
+  const smallerSetSize = Math.min(firstWords.size, secondWords.size);
+  return smallerSetSize > 0 && shared / smallerSetSize >= 0.6;
+}
+
 function getClarificationData(brief) {
   const questions = Array.isArray(brief.clarificationQuestions)
     ? brief.clarificationQuestions
@@ -134,27 +167,40 @@ function getClarificationData(brief) {
   const answers = Array.isArray(brief.completionAnswers)
     ? brief.completionAnswers
     : [];
-  const answerByQuestion = new Map(
-    answers.map((item) => [normalizeQuestion(item.question), item])
-  );
+  const usedAnswerIndexes = new Set();
 
   const clarificationItems = questions.map((item) => {
     const question = typeof item === "string" ? item : item?.question || formatItem(item);
+    const answerIndex = answers.findIndex((answer, index) =>
+      !usedAnswerIndexes.has(index) && areSameQuestion(question, answer.question)
+    );
+    if (answerIndex >= 0) usedAnswerIndexes.add(answerIndex);
+
     return {
       question,
       priority: item?.priority,
-      answer: answerByQuestion.get(normalizeQuestion(question)) || null,
+      answer: answerIndex >= 0 ? answers[answerIndex] : null,
     };
   });
 
-  const questionKeys = new Set(
-    clarificationItems.map((item) => normalizeQuestion(item.question))
-  );
-  const additionalItems = answers.filter(
-    (item) => !questionKeys.has(normalizeQuestion(item.question))
-  );
-
+  const additionalItems = answers.filter((item, index) => !usedAnswerIndexes.has(index));
   return { clarificationItems, additionalItems };
+}
+
+function sameList(first, second) {
+  if (!Array.isArray(first) || !Array.isArray(second) || first.length !== second.length) return false;
+  const normalize = (value) => normalizeQuestion(formatItem(value));
+  const firstItems = first.map(normalize).sort();
+  const secondItems = second.map(normalize).sort();
+  return firstItems.every((item, index) => item === secondItems[index]);
+}
+
+function removeRepeatedAmbiguities(ambiguities, requirements) {
+  if (!Array.isArray(ambiguities)) return [];
+  const requirementTexts = new Set(
+    (Array.isArray(requirements) ? requirements : []).map((item) => normalizeQuestion(formatItem(item)))
+  );
+  return ambiguities.filter((item) => !requirementTexts.has(normalizeQuestion(formatItem(item))));
 }
 
 function addPDFAnswerBlock(doc, item, y, index, label = "QUESTION") {
@@ -252,15 +298,19 @@ function generateBriefPDF(brief) {
     y = addPDFSection(doc, "Original project request", brief.originalRequest, y);
   }
   if (brief.scope) {
-    y = addPDFSection(doc, "Scope · Included", brief.scope.included || [], y);
+    const includedDuplicatesDeliverables = sameList(brief.scope.included, brief.deliverables);
+    if (!includedDuplicatesDeliverables && brief.scope.included?.length) {
+      y = addPDFSection(doc, "Scope · Included", brief.scope.included, y);
+    }
     if (brief.scope.excluded?.length) {
       y = addPDFSection(doc, "Scope · Excluded", brief.scope.excluded, y);
     }
   }
   y = addPDFSection(doc, "Deliverables", brief.deliverables || [], y);
   y = addPDFSection(doc, "Requirements", brief.requirements || [], y);
-  if (brief.ambiguities?.length) {
-    y = addPDFSection(doc, "Open points and ambiguities", brief.ambiguities, y);
+  const distinctAmbiguities = removeRepeatedAmbiguities(brief.ambiguities, brief.requirements);
+  if (distinctAmbiguities.length) {
+    y = addPDFSection(doc, "Open points and ambiguities", distinctAmbiguities, y);
   }
 
   // Keep genuine clarification questions separate from additional
