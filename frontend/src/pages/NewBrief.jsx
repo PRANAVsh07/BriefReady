@@ -492,7 +492,13 @@ function NewBrief() {
                   {analysis.requirements.map((item, index) => (
                     <div
                       key={index}
-                      className="rounded-xl border border-[#F0EEE8] bg-[#FDFDFC] p-4 transition-colors hover:bg-[#FAFBF8] sm:p-5"
+                      className={`rounded-xl border p-4 transition-colors sm:p-5 ${
+                        item.status === "missing"
+                          ? "border-[#EAD8D4] bg-[#FDF8F6]"
+                          : item.status === "unclear"
+                          ? "border-[#EDE4CF] bg-[#FCFAF4]"
+                          : "border-[#F0EEE8] bg-[#FDFDFC] hover:bg-[#FAFBF8]"
+                      }`}
                     >
                       <div className="flex flex-wrap items-start justify-between gap-2">
                         <p className="text-sm font-medium">
@@ -502,10 +508,10 @@ function NewBrief() {
                         <span
                           className={`rounded-full px-2.5 py-1 text-xs capitalize ${
                             item.status === "confirmed"
-                              ? "bg-[#EEF3EC] text-[#657B60]"
+                              ? "bg-[#EAF1E7] text-[#5F7659]"
                               : item.status === "missing"
-                              ? "bg-red-50 text-[#A66F68]"
-                              : "bg-[#F6F2E9] text-amber-700"
+                              ? "bg-[#F5E7E3] text-[#A66F68]"
+                              : "bg-[#F4EEDC] text-[#927B4D]"
                           }`}
                         >
                           {item.status}
@@ -555,7 +561,7 @@ function NewBrief() {
                   {analysis.ambiguities.map((item, index) => (
                     <li
                       key={index}
-                      className="rounded-xl border border-[#EEE8D9] bg-[#FBF9F3] p-4 text-sm text-[#5F5C50] sm:p-5"
+                      className="rounded-xl border border-[#EDE4CF] bg-[#FCFAF4] p-4 text-sm text-[#5F5C50] shadow-[inset_3px_0_0_#C5AE7B] sm:p-5"
                     >
                       <p>
                         {typeof item === "string" ? item : item.text}
@@ -635,7 +641,13 @@ function NewBrief() {
                           {item.question}
                         </p>
 
-                        <span className="text-xs capitalize text-[#788873]">
+                        <span className={`rounded-full px-2.5 py-1 text-[11px] font-semibold capitalize ${
+                          item.priority?.toLowerCase() === "high"
+                            ? "bg-[#F5E7E3] text-[#A66F68]"
+                            : item.priority?.toLowerCase() === "medium"
+                            ? "bg-[#F4EEDC] text-[#927B4D]"
+                            : "bg-[#EEF3EC] text-[#657B60]"
+                        }`}>
                           {item.priority} priority
                         </span>
                       </div>
