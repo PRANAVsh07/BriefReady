@@ -347,16 +347,15 @@ function generateBriefPDF(brief) {
 
 function BriefSection({ title, icon: Icon, children }) {
   return (
-    <section data-brief-reveal className="brief-document-section group relative overflow-hidden rounded-2xl border border-[#EAE8E1] bg-white p-7 sm:p-8 shadow-[0_8px_30px_rgba(45,50,40,0.035)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#D8DFD2] hover:shadow-[0_16px_40px_rgba(45,50,40,0.07)]">
-      <div className="mb-6 flex items-center gap-4 border-b border-[#F0EFEA] pb-5">
-        {Icon && <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#EEF2EB] text-[#788873] transition-transform duration-300 group-hover:rotate-[-4deg] group-hover:scale-105"><Icon size={20} /></span>}
+    <section data-brief-reveal className="brief-document-section group relative scroll-mt-28 border-b border-[#EAE8E1] px-6 py-8 sm:px-10 sm:py-10 last:border-b-0">
+      <div className="mb-6 flex items-center gap-4">
+        {Icon && <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EEF2EB] text-[#788873] transition-transform duration-300 group-hover:scale-105"><Icon size={19} /></span>}
         <div>
-          <p className="mb-1 text-[10px] font-bold uppercase tracking-[0.18em] text-[#9A9A8F]">Project details</p>
-          <h2 className="font-display text-lg font-bold tracking-tight text-[#292B26]">{title}</h2>
+          <p className="mb-1 text-[10px] font-bold uppercase tracking-[0.18em] text-[#9A9A8F]">BRIEF SECTION</p>
+          <h2 className="font-display text-lg sm:text-xl font-bold tracking-tight text-[#292B26]">{title}</h2>
         </div>
       </div>
-
-      {children}
+      <div className="brief-document-copy">{children}</div>
     </section>
   );
 }
@@ -977,6 +976,11 @@ function BriefDetails() {
           /* ---------------- VIEW MODE ---------------- */
 
           <>
+            <div className="brief-document-sheet overflow-hidden rounded-[26px] border border-[#E7E5DC] bg-white shadow-[0_20px_60px_rgba(45,50,40,0.055)]">
+              <div className="flex items-center justify-between border-b border-[#EAE8E1] bg-[#FCFCFA] px-6 py-4 sm:px-10">
+                <div className="flex items-center gap-2 text-xs font-semibold tracking-[0.13em] text-[#788873]"><FileText size={15} /> PROJECT DOCUMENT</div>
+                <span className="text-[11px] font-medium text-[#9A9A8F]">BRIEFREADY · {new Date().getFullYear()}</span>
+              </div>
             {brief.originalRequest && (
               <BriefSection title="Original project request" icon={FileText}>
                 <p className="whitespace-pre-wrap text-sm leading-7 text-[#696B63]">
@@ -1073,6 +1077,7 @@ function BriefDetails() {
                 </p>
               </BriefSection>
             )}
+            </div>
           </>
         )}
 
