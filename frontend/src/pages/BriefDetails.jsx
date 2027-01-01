@@ -347,10 +347,13 @@ function generateBriefPDF(brief) {
 
 function BriefSection({ title, icon: Icon, children }) {
   return (
-    <section data-brief-reveal className="rounded-2xl border border-[#EAE8E1] bg-white p-7 shadow-[0_8px_30px_rgba(45,50,40,0.035)]">
-      <div className="mb-5 flex items-center gap-3">
-        {Icon && <Icon size={20} className="text-[#788873]" />}
-        <h2 className="font-semibold">{title}</h2>
+    <section data-brief-reveal className="brief-document-section group relative overflow-hidden rounded-2xl border border-[#EAE8E1] bg-white p-7 sm:p-8 shadow-[0_8px_30px_rgba(45,50,40,0.035)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#D8DFD2] hover:shadow-[0_16px_40px_rgba(45,50,40,0.07)]">
+      <div className="mb-6 flex items-center gap-4 border-b border-[#F0EFEA] pb-5">
+        {Icon && <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#EEF2EB] text-[#788873] transition-transform duration-300 group-hover:rotate-[-4deg] group-hover:scale-105"><Icon size={20} /></span>}
+        <div>
+          <p className="mb-1 text-[10px] font-bold uppercase tracking-[0.18em] text-[#9A9A8F]">Project details</p>
+          <h2 className="font-display text-lg font-bold tracking-tight text-[#292B26]">{title}</h2>
+        </div>
       </div>
 
       {children}
@@ -368,7 +371,7 @@ function ItemList({ items, emptyMessage = "No information available." }) {
       {items.map((item, index) => (
         <li
           key={item?._id || index}
-          className="flex items-start gap-3 rounded-xl bg-[#F8F9F6] px-4 py-3.5 text-sm leading-6 text-[#62655D]"
+          className="group/item flex items-start gap-3 rounded-xl border border-transparent bg-[#F8F9F6] px-4 py-3.5 text-sm leading-6 text-[#62655D] transition-all duration-200 hover:border-[#E2E8DD] hover:bg-[#F1F4EE] hover:translate-x-1"
         >
           <CheckCircle2
             size={17}
@@ -418,6 +421,7 @@ function BriefDetails() {
   const [saving, setSaving] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [showSubmitConfirm, setShowSubmitConfirm] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
 
   const [formData, setFormData] = useState({
     title: "",
@@ -431,6 +435,20 @@ function BriefDetails() {
     timeline: "",
     budget: "",
   });
+
+  useEffect(() => {
+    const updateProgress = () => {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0);
+    };
+    updateProgress();
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    window.addEventListener("resize", updateProgress);
+    return () => {
+      window.removeEventListener("scroll", updateProgress);
+      window.removeEventListener("resize", updateProgress);
+    };
+  }, []);
 
   // Reveal document sections as they enter the viewport.
   useEffect(() => {
@@ -666,10 +684,13 @@ function BriefDetails() {
   // ---------------- MAIN UI ----------------
 
   return (
-    <div className="min-h-screen bg-[#F8F7F3] text-[#292B26]">
+    <div className="brief-page min-h-screen bg-[#F8F7F3] text-[#292B26]">
+      <div className="fixed left-0 right-0 top-0 z-[60] h-[3px] bg-[#E9E9E1]">
+        <div className="h-full bg-gradient-to-r from-[#B7C3AE] via-[#899783] to-[#65765F] transition-[width] duration-150" style={{ width: `${scrollProgress}%` }} />
+      </div>
 
       {/* HEADER */}
-      <header data-brief-reveal className="border-b border-[#EAE8E1] bg-white">
+      <header data-brief-reveal className="sticky top-0 z-40 border-b border-[#EAE8E1]/80 bg-white/90 backdrop-blur-xl">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
           <Link
             to="/dashboard"
@@ -685,7 +706,7 @@ function BriefDetails() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-4xl space-y-6 px-6 py-12">
+      <main className="mx-auto max-w-4xl space-y-7 px-6 py-10 sm:py-14">
 
         {/* SUBMISSION CONFIRMATION MODAL */}
         {showSubmitConfirm && (
@@ -735,9 +756,9 @@ function BriefDetails() {
         )}
 
         {/* PROJECT HEADING */}
-        <section data-brief-reveal className="relative overflow-hidden rounded-2xl border border-[#EAE8E1] bg-white p-7 sm:p-9 shadow-[0_12px_40px_rgba(45,50,40,0.045)]"><div className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-[#E9EEE5]/70 blur-3xl" />
+        <section data-brief-reveal className="brief-cover relative overflow-hidden rounded-[28px] border border-[#E2E5DC] bg-white p-7 sm:p-10 shadow-[0_18px_55px_rgba(45,50,40,0.065)]"><div className="brief-cover-orb pointer-events-none absolute -right-16 -top-24 h-80 w-80 rounded-full bg-[#E9EEE5]/80 blur-3xl" /><div className="pointer-events-none absolute -bottom-24 left-1/3 h-48 w-48 rounded-full bg-[#F3F0E6] blur-3xl" />
 
-          <div className="mb-4 flex flex-wrap items-center gap-3">
+          <div className="relative mb-7 flex flex-wrap items-center gap-3">
             <span className="flex items-center gap-2 rounded-full bg-[#EEF2EB] px-3 py-1.5 text-xs font-medium text-[#788873]">
               <FileText size={14} />
               PROJECT BRIEF
@@ -748,13 +769,21 @@ function BriefDetails() {
             </span>
           </div>
 
-          <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight leading-tight font-display">
+          <p className="relative mb-3 text-[10px] font-bold uppercase tracking-[0.22em] text-[#899783]">A clearer way to move forward</p>
+          <h1 className="relative max-w-3xl text-3xl sm:text-[42px] font-bold tracking-[-0.04em] leading-[1.12] font-display">
             {brief.title}
           </h1>
 
-          <p className="mt-4 text-sm leading-7 text-[#696B63]">
+          <p className="relative mt-5 max-w-3xl text-[15px] leading-8 text-[#696B63]">
             {brief.summary}
           </p>
+
+          <div className="relative mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <div className="rounded-2xl border border-[#EAEDE6] bg-[#F8FAF6] p-4"><p className="text-2xl font-bold tracking-tight text-[#3F4B3B]">{Array.isArray(brief.deliverables) ? brief.deliverables.length : 0}</p><p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#85857D]">Deliverables</p></div>
+            <div className="rounded-2xl border border-[#EAEDE6] bg-[#F8FAF6] p-4"><p className="text-2xl font-bold tracking-tight text-[#3F4B3B]">{Array.isArray(brief.requirements) ? brief.requirements.length : 0}</p><p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#85857D]">Requirements</p></div>
+            <div className="rounded-2xl border border-[#EEE7DF] bg-[#FBF8F3] p-4"><p className="text-2xl font-bold tracking-tight text-[#8C7660]">{Array.isArray(brief.ambiguities) ? brief.ambiguities.length : 0}</p><p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#958779]">Open points</p></div>
+            <div className="rounded-2xl border border-[#EAEDE6] bg-[#F8FAF6] p-4"><p className="text-2xl font-bold tracking-tight text-[#3F4B3B]">{Array.isArray(brief.clarificationQuestions) ? brief.clarificationQuestions.length : 0}</p><p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#85857D]">Questions</p></div>
+          </div>
 
           {/* ACTION BUTTONS */}
           <div className="mt-7 flex flex-wrap gap-3 border-t border-gray-100 pt-6">
