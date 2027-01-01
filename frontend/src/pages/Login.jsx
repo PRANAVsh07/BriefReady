@@ -82,9 +82,46 @@ export default function Login() {
             <Sparkles size={24} />
           </div>
 
+          <style>{`
+            @keyframes briefready-dust {
+              0%, 12% { opacity: 1; filter: blur(0); transform: translate3d(0, 0, 0) rotate(0); color: #B8C5AE; }
+              34%, 55% { opacity: 0; filter: blur(5px); transform: translate3d(var(--dust-x), var(--dust-y), 0) rotate(var(--dust-r)); color: #D5C49A; }
+              78% { opacity: 0; filter: blur(3px); transform: translate3d(0, 0, 0) rotate(0); color: #D5C49A; }
+              92%, 100% { opacity: 1; filter: blur(0); transform: translate3d(0, 0, 0) rotate(0); color: #B8C5AE; }
+            }
+            @media (prefers-reduced-motion: reduce) {
+              .briefready-dust-letter { animation: none !important; }
+            }
+          `}</style>
           <h1 className="font-display text-5xl leading-tight font-bold">
             Great projects start with{" "}
-            <span className="text-[#B8C5AE]">clear thinking.</span>
+            <span
+              className="inline-block whitespace-nowrap"
+              role="img"
+              aria-label="clear thinking"
+            >
+              {Array.from("clear thinking.").map((character, index) => {
+                const x = ((index * 17) % 34) - 17;
+                const y = -12 - ((index * 11) % 25);
+                const rotation = ((index * 13) % 70) - 35;
+                return (
+                  <span
+                    key={index}
+                    aria-hidden="true"
+                    className="briefready-dust-letter inline-block text-[#B8C5AE]"
+                    style={{
+                      animation: "briefready-dust 6.5s ease-in-out infinite",
+                      animationDelay: `${index * 38}ms`,
+                      "--dust-x": `${x}px`,
+                      "--dust-y": `${y}px`,
+                      "--dust-r": `${rotation}deg`,
+                    }}
+                  >
+                    {character === " " ? "\u00A0" : character}
+                  </span>
+                );
+              })}
+            </span>
           </h1>
 
           <p className="mt-6 text-base leading-8 text-[#D5D8D0]">
