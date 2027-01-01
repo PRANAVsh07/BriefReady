@@ -304,7 +304,7 @@ function ProjectCard({ project }) {
   const progress = getProjectProgress(project.status);
 
   return (
-    <article className="group rounded-2xl border border-[#e9e8e1] bg-white p-5 transition-all duration-200 hover:-translate-y-1 hover:border-[#cbd4c4] hover:shadow-[0_14px_36px_-24px_rgba(57,68,49,0.28)] sm:p-6">
+    <article className="group relative isolate rounded-2xl border border-[#e9e8e1] bg-white p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#cbd4c4] hover:shadow-[0_14px_36px_-18px_rgba(57,68,49,0.32)] before:pointer-events-none before:absolute before:-inset-3 before:-z-10 before:rounded-[28px] before:bg-[#aebba5]/45 before:opacity-0 before:blur-2xl before:transition-opacity before:duration-300 hover:before:opacity-100 sm:p-6">
       <div className="flex items-start justify-between gap-4">
         <div className="flex min-w-0 items-center gap-3">
           <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
