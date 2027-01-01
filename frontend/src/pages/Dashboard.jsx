@@ -95,13 +95,13 @@ function getStatusLabel(status) {
 function getStatusStyle(status) {
   switch (status) {
     case "pending_review":
-      return "bg-amber-50 text-amber-700 ring-amber-200";
+      return "bg-amber-50 text-[#967644] ring-amber-200";
     case "in_progress":
       return "bg-[#f2f4ef] text-[#71816b] ring-[#dfe5d9]";
     case "completed":
       return "bg-sky-50 text-sky-700 ring-sky-200";
     case "brief_generated":
-      return "bg-emerald-50 text-emerald-700 ring-emerald-200";
+      return "bg-emerald-50 text-[#657d5c] ring-emerald-200";
     default:
       return "bg-gray-100 text-gray-600 ring-gray-200";
   }
@@ -184,14 +184,14 @@ function getActivityDetails(action) {
         label: "Submitted for review",
         description: "The brief was submitted for approval.",
         icon: <Clock3 size={17} />,
-        style: "bg-amber-100 text-amber-700",
+        style: "bg-[#f7f1e5] text-[#967644]",
       };
     case "approved":
       return {
         label: "Brief approved",
         description: "The project brief was approved.",
         icon: <CheckCircle2 size={17} />,
-        style: "bg-emerald-100 text-emerald-700",
+        style: "bg-[#edf3e9] text-[#657d5c]",
       };
     default:
       return {
@@ -209,7 +209,7 @@ function SectionHeading({ icon, title, subtitle, action }) {
       <div>
         <div className="flex items-center gap-2">
           <span className="text-[#71816b]">{icon}</span>
-          <h2 className="text-lg font-bold tracking-tight text-slate-900">
+          <h2 className="text-lg font-bold tracking-tight text-[#292c26]">
             {title}
           </h2>
         </div>
@@ -228,7 +228,7 @@ function StatCard({ title, value, description, icon, iconStyle, trend }) {
       <div className="flex items-start justify-between">
         <div>
           <p className="text-sm font-medium text-[#85867d]">{title}</p>
-          <p className="mt-3 text-3xl font-bold tracking-tight text-slate-900">
+          <p className="mt-3 text-3xl font-bold tracking-tight text-[#292c26]">
             {value}
           </p>
         </div>
@@ -260,7 +260,7 @@ function ProjectProgress({ status }) {
         <span className="text-xs font-bold text-[#71816b]">{progress}%</span>
       </div>
 
-      <div className="h-2 overflow-hidden rounded-full bg-slate-100">
+      <div className="h-2 overflow-hidden rounded-full bg-[#f0f0eb]">
         <div
           className="h-full rounded-full bg-gradient-to-r from-[#899783] to-[#71816b] transition-all duration-1000"
           style={{ width: `${progress}%` }}
@@ -280,12 +280,12 @@ function ProjectProgress({ status }) {
                     ? "bg-[#899783]"
                     : isCurrent
                       ? "bg-[#cbd4c4]"
-                      : "bg-slate-100"
+                      : "bg-[#f0f0eb]"
                 }`}
               />
               <span className={`block truncate text-[9px] ${
                 isCompleted || isCurrent
-                  ? "font-semibold text-slate-600"
+                  ? "font-semibold text-[#65695f]"
                   : "text-[#92938a]"
               }`}>
                 {stage}
@@ -308,7 +308,7 @@ function ProjectCard({ project }) {
       <div className="flex items-start justify-between gap-4">
         <div className="flex min-w-0 items-center gap-3">
           <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
-            completed ? "bg-emerald-50 text-emerald-700" : "bg-[#f1f3ed] text-[#71816b]"
+            completed ? "bg-emerald-50 text-[#657d5c]" : "bg-[#f1f3ed] text-[#71816b]"
           }`}>
             {completed ? <CheckCircle2 size={19} strokeWidth={1.8} /> : <FileText size={19} strokeWidth={1.8} />}
           </div>
@@ -718,7 +718,7 @@ function Dashboard() {
   });
 
   return (
-    <div className="min-h-screen bg-[#f8f7f3] text-slate-900">
+    <div className="min-h-screen bg-[#f8f7f3] text-[#292c26]">
 
       {/* Mobile header */}
       <header className="sticky top-0 z-40 flex items-center justify-between border-b border-[#eae8e1] bg-[#fbfaf7]/95 px-4 py-3.5 backdrop-blur-xl sm:px-6 lg:hidden">
@@ -847,22 +847,22 @@ function Dashboard() {
           <div className="hidden items-center justify-between border-b border-[#eae8e1] bg-[#fbfaf7] px-8 py-4 lg:flex">
             <div>
               <p className="text-xs text-[#92938a]">Workspace / Dashboard</p>
-              <p className="mt-1 text-sm font-semibold text-slate-700">
+              <p className="mt-1 text-sm font-semibold text-[#55594f]">
                 Your project overview
               </p>
             </div>
 
             <div className="flex items-center gap-4">
-              <div className="flex items-center gap-2 rounded-xl bg-slate-50 px-3 py-2 text-xs font-medium text-[#85867d]">
+              <div className="flex items-center gap-2 rounded-xl bg-[#f7f7f3] px-3 py-2 text-xs font-medium text-[#85867d]">
                 <CalendarDays size={15} />
                 {today}
               </div>
-              <div className="h-8 w-px bg-slate-200" />
+              <div className="h-8 w-px bg-[#e9e8e1]" />
               <div className="flex items-center gap-2">
                 <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#edf1e9] text-sm font-bold text-[#71816b]">
                   {(user?.name || "U").charAt(0).toUpperCase()}
                 </div>
-                <span className="max-w-36 truncate text-sm font-semibold text-slate-700">
+                <span className="max-w-36 truncate text-sm font-semibold text-[#55594f]">
                   {user?.name || "Welcome"}
                 </span>
               </div>
@@ -946,14 +946,14 @@ function Dashboard() {
                 value={stats.active}
                 description="Projects still in progress"
                 icon={<Clock3 size={21} />}
-                iconStyle="bg-amber-100 text-amber-700"
+                iconStyle="bg-[#f7f1e5] text-[#967644]"
               />
               <StatCard
                 title="Completed Projects"
                 value={stats.completed}
                 description="Final briefs generated"
                 icon={<TrendingUp size={21} />}
-                iconStyle="bg-emerald-100 text-emerald-700"
+                iconStyle="bg-[#edf3e9] text-[#657d5c]"
               />
               <StatCard
                 title="Saved Briefs"
@@ -980,34 +980,34 @@ function Dashboard() {
             <section data-dashboard-reveal className="mb-10 grid gap-4 sm:grid-cols-2">
               <Link
                 to="/review"
-                className="group flex items-center justify-between rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-amber-200 hover:shadow-lg"
+                className="group flex items-center justify-between rounded-2xl border border-[#e9e8e1] bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-[#e7d8b7] hover:shadow-lg"
               >
                 <div>
                   <p className="text-sm font-medium text-[#85867d]">Pending Reviews</p>
-                  <p className="mt-2 text-3xl font-bold text-slate-900">{pendingReviews}</p>
+                  <p className="mt-2 text-3xl font-bold text-[#292c26]">{pendingReviews}</p>
                   <p className="mt-1 text-xs text-[#92938a]">Briefs awaiting approval</p>
-                  <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-amber-700">
+                  <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-[#967644]">
                     Open review dashboard <ChevronRight size={14} className="transition-transform group-hover:translate-x-1" />
                   </span>
                 </div>
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-100 text-amber-700">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#f7f1e5] text-[#967644]">
                   <Clock3 size={23} />
                 </div>
               </Link>
 
               <Link
                 to="/review"
-                className="group flex items-center justify-between rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-200 hover:shadow-lg"
+                className="group flex items-center justify-between rounded-2xl border border-[#e9e8e1] bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-[#cbd8c5] hover:shadow-lg"
               >
                 <div>
                   <p className="text-sm font-medium text-[#85867d]">Approved Briefs</p>
-                  <p className="mt-2 text-3xl font-bold text-slate-900">{approvedBriefs}</p>
+                  <p className="mt-2 text-3xl font-bold text-[#292c26]">{approvedBriefs}</p>
                   <p className="mt-1 text-xs text-[#92938a]">Successfully approved</p>
-                  <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-emerald-700">
+                  <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-[#657d5c]">
                     View approvals <ChevronRight size={14} className="transition-transform group-hover:translate-x-1" />
                   </span>
                 </div>
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-700">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#edf3e9] text-[#657d5c]">
                   <ShieldCheck size={23} />
                 </div>
               </Link>
@@ -1133,7 +1133,7 @@ function Dashboard() {
                   <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#edf1e9] text-[#71816b]">
                     <ClipboardList size={27} />
                   </div>
-                  <h3 className="font-bold text-slate-800">
+                  <h3 className="font-bold text-[#34372f]">
                     {hasFilters ? "No matching active projects" : "No active projects yet"}
                   </h3>
                   <p className="mx-auto mt-2 max-w-sm text-sm text-[#85867d]">
@@ -1175,7 +1175,7 @@ function Dashboard() {
                   title="Completed projects"
                   subtitle="Your final project briefs are ready."
                   action={
-                    <span className="rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-bold text-emerald-700">
+                    <span className="rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-bold text-[#657d5c]">
                       {generatedProjects.length} completed
                     </span>
                   }
@@ -1202,14 +1202,14 @@ function Dashboard() {
               />
 
               {loading ? (
-                <div className="flex items-center justify-center gap-3 rounded-2xl border border-slate-200 bg-white py-12 text-sm text-[#85867d]">
+                <div className="flex items-center justify-center gap-3 rounded-2xl border border-[#e9e8e1] bg-white py-12 text-sm text-[#85867d]">
                   <LoaderCircle className="animate-spin text-[#71816b]" size={20} />
                   Loading your briefs...
                 </div>
               ) : briefs.length === 0 ? (
-                <div className="rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-12 text-center">
+                <div className="rounded-2xl border border-dashed border-[#dedfd6] bg-white px-6 py-12 text-center">
                   <FileText size={32} className="mx-auto mb-4 text-[#777970]" />
-                  <h3 className="font-bold text-slate-800">No briefs yet</h3>
+                  <h3 className="font-bold text-[#34372f]">No briefs yet</h3>
                   <p className="mt-2 text-sm text-[#85867d]">
                     Your generated project documents will appear here.
                   </p>
@@ -1235,9 +1235,9 @@ function Dashboard() {
                           </div>
                           <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[10px] font-semibold capitalize ring-1 ring-inset ${
                             brief.status === "approved"
-                              ? "bg-emerald-50 text-emerald-700 ring-emerald-200"
+                              ? "bg-emerald-50 text-[#657d5c] ring-emerald-200"
                               : brief.status === "under_review"
-                                ? "bg-amber-50 text-amber-700 ring-amber-200"
+                                ? "bg-amber-50 text-[#967644] ring-amber-200"
                                 : "bg-[#f5f5f1] text-[#777970] ring-[#e9e8e1]"
                           }`}>
                             <span className={`h-1.5 w-1.5 rounded-full ${
@@ -1270,7 +1270,7 @@ function Dashboard() {
             </section>
 
             {/* Footer */}
-            <footer className="flex flex-col items-center justify-between gap-3 border-t border-slate-200 py-6 text-xs text-[#92938a] sm:flex-row">
+            <footer className="flex flex-col items-center justify-between gap-3 border-t border-[#e9e8e1] py-6 text-xs text-[#92938a] sm:flex-row">
               <p>© {new Date().getFullYear()} BriefReady. All rights reserved.</p>
               <p className="flex items-center gap-1.5">
                 <Sparkles size={13} className="text-[#899783]" />
