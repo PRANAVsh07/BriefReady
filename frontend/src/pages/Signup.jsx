@@ -140,11 +140,11 @@ export default function Signup() {
 
       {/* Right Side */}
       <div className="flex min-h-screen items-center justify-center px-6 py-12 sm:px-10 lg:bg-[#F8F7F3] xl:px-16">
-        <div className="w-full max-w-[440px] rounded-[28px] border border-[#EAE8E1] bg-white px-7 py-9 shadow-[0_24px_80px_rgba(44,48,39,0.055)] transition duration-500 hover:-translate-y-1 hover:shadow-[0_30px_90px_rgba(44,48,39,0.10)] sm:px-10 sm:py-11">
+        <div className="w-full max-w-[440px] rounded-[24px] border border-[#EAE8E1] bg-white px-5 py-7 shadow-[0_24px_80px_rgba(44,48,39,0.055)] transition duration-500 hover:-translate-y-1 hover:shadow-[0_30px_90px_rgba(44,48,39,0.10)] sm:rounded-[28px] sm:px-10 sm:py-11">
 
           <Link
             to="/"
-            className="mb-10 inline-flex items-center gap-2 text-sm font-medium text-[#85857D] transition hover:text-[#788873]"
+            className="mb-8 inline-flex min-h-10 items-center gap-2 text-sm font-medium text-[#85857D] transition hover:text-[#788873]"
           >
             <ArrowLeft size={16} />
             Back to home
@@ -155,7 +155,7 @@ export default function Signup() {
               Get started for free
             </p>
 
-            <h2 className="font-display mt-3 text-3xl font-semibold tracking-[-0.035em] text-[#292B26]">
+            <h2 className="font-display mt-3 text-2xl font-semibold sm:text-3xl tracking-[-0.035em] text-[#292B26]">
               Create your account
             </h2>
 
@@ -186,7 +186,7 @@ export default function Signup() {
                   minLength={2}
                   maxLength={80}
                   required
-                  className="h-12 w-full bg-transparent text-sm outline-none placeholder:text-[#B0B5AA]"
+                  className="h-12 min-w-0 w-full bg-transparent text-sm outline-none placeholder:text-[#B0B5AA]"
                 />
               </div>
             </div>
@@ -219,8 +219,8 @@ export default function Signup() {
                 Password
               </label>
 
-              <div className="flex items-center gap-3 rounded-xl border border-neutral-200 px-4 transition focus-within:border-[#635bff] focus-within:ring-4 focus-within:ring-[#635bff]/10">
-                <LockKeyhole size={18} className="text-neutral-400" />
+              <div className="flex items-center gap-3 rounded-xl border border-[#E5E3DB] bg-[#FCFCFA] px-4 transition duration-300 hover:border-[#C7D0C1] hover:bg-white hover:shadow-[0_5px_16px_rgba(80,94,72,0.055)] focus-within:border-[#899783] focus-within:bg-white focus-within:ring-4 focus-within:ring-[#899783]/15">
+                <LockKeyhole size={18} className="shrink-0 text-[#B0B5AA]" />
 
                 <input
                   type={showPassword ? "text" : "password"}
@@ -232,13 +232,13 @@ export default function Signup() {
                   minLength={8}
                   maxLength={72}
                   required
-                  className="h-12 w-full bg-transparent text-sm outline-none placeholder:text-neutral-400"
+                  className="h-12 min-w-0 w-full bg-transparent text-sm outline-none placeholder:text-[#B0B5AA]"
                 />
 
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="text-[#B0B5AA] transition hover:text-[#55594F]"
+                  className="shrink-0 rounded-lg p-2 text-[#B0B5AA] transition hover:bg-[#f1f3ed] hover:text-[#55594F]"
                   aria-label={showPassword ? "Hide password" : "Show password"}
                 >
                   {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
@@ -253,7 +253,7 @@ export default function Signup() {
             <button
               type="submit"
               disabled={submitting}
-              className="primary-button w-full justify-center rounded-xl bg-[#899783] py-3.5 text-white shadow-[0_8px_18px_rgba(120,136,115,0.18)] transition hover:bg-[#74836F] disabled:cursor-not-allowed disabled:opacity-60"
+              className="primary-button min-h-12 w-full justify-center rounded-xl bg-[#899783] py-3.5 text-white shadow-[0_8px_18px_rgba(120,136,115,0.18)] transition hover:bg-[#74836F] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {submitting ? "Creating account..." : "Create account"}
               {!submitting && <ArrowRight size={17} />}
