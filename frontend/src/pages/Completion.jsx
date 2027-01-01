@@ -109,6 +109,9 @@ function Completion() {
   }, [completion, answers]);
 
   const totalQuestions = completion?.items?.length || 0;
+  const activeQuestionId = completion?.items?.find(
+    (item) => !String(answers[item._id] || "").trim()
+  )?._id;
 
   const progress =
     totalQuestions > 0
@@ -412,6 +415,16 @@ function Completion() {
           </div>
         </section>
 
+        <div className="mb-5 flex items-center justify-between gap-3 rounded-xl border border-[#EAE8E1] bg-white/70 px-4 py-3">
+          <div className="flex items-center gap-2 text-sm text-[#65685F]">
+            <Sparkles size={16} className="text-[#899783]" />
+            <span>{isCompleted ? "All details collected" : "Answer each question at your own pace"}</span>
+          </div>
+          <span className="shrink-0 text-xs font-semibold text-[#788873]">
+            {isCompleted ? "Complete" : `${Math.max(totalQuestions - answeredCount, 0)} left`}
+          </span>
+        </div>
+
         <div className="space-y-5">
           {completion.items?.map((item, index) => {
             const options = Array.isArray(item.options)
@@ -431,7 +444,7 @@ function Completion() {
             return (
               <section
                 key={item._id}
-                className="group bg-white border border-[#EAE8E1] rounded-2xl p-7 shadow-[0_8px_30px_rgba(45,50,40,0.035)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#D8DFD2] hover:shadow-[0_14px_36px_rgba(45,50,40,0.07)]"
+                className={`group rounded-2xl p-7 transition-all duration-300 ${item._id === activeQuestionId && !isCompleted ? "border border-[#B9C5B1] bg-white shadow-[0_14px_38px_rgba(105,125,96,0.11)] ring-1 ring-[#E6ECE2]" : "border border-[#EAE8E1] bg-white shadow-[0_8px_30px_rgba(45,50,40,0.035)] hover:-translate-y-0.5 hover:border-[#D8DFD2] hover:shadow-[0_14px_36px_rgba(45,50,40,0.07)]"}`}
               >
                 <div className="flex items-start gap-3">
                   <div className="mt-1">
@@ -450,9 +463,16 @@ function Completion() {
 
                   <div className="flex-1">
                     <div className="flex items-center justify-between gap-3 mb-3">
-                      <span className="text-xs font-medium text-[#96958D]">
+                      <span className="text-xs font-semibold tracking-[0.12em] text-[#85857D]">
                         QUESTION {String(index + 1).padStart(2, "0")}
                       </span>
+                      {isAnswered ? (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-[#EEF2EB] px-2.5 py-1 text-[11px] font-semibold text-[#71816B]">
+                          <CheckCircle2 size={12} /> Answered
+                        </span>
+                      ) : item._id === activeQuestionId && !isCompleted ? (
+                        <span className="rounded-full bg-[#E8EEE4] px-2.5 py-1 text-[11px] font-semibold text-[#71816B]">Up next</span>
+                      ) : null}
 
                       {item.priority && (
                         <span className="text-xs text-[#85857D] capitalize">
@@ -461,7 +481,7 @@ function Completion() {
                       )}
                     </div>
 
-                    <h3 className="font-medium leading-relaxed">
+                    <h3 className="font-semibold leading-relaxed text-[15px] text-[#292B26]">
                       {item.question}
                     </h3>
 
