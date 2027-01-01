@@ -1016,55 +1016,79 @@ function Dashboard() {
 
             {/* Project filters */}
             <section data-dashboard-reveal className="mb-10">
-              <SectionHeading
-                icon={<SlidersHorizontal size={19} />}
-                title="Manage your projects"
-                subtitle="Search, organize and continue your work."
-                action={
-                  <span className="rounded-lg bg-[#f2f4ef] px-3 py-1.5 text-xs font-bold text-[#71816b]">
-                    {filteredProjects.length} results
-                  </span>
-                }
-              />
+              <div className="mb-5 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+                <div>
+                  <div className="mb-2 flex items-center gap-2 text-[#899783]">
+                    <SlidersHorizontal size={15} />
+                    <span className="text-[10px] font-bold uppercase tracking-[0.15em]">Workspace</span>
+                  </div>
+                  <h2 className="text-xl font-semibold tracking-tight text-[#292c26]">Manage your projects</h2>
+                  <p className="mt-1 text-[13px] text-[#92938a]">Find a project, filter by progress, and pick up where you left off.</p>
+                </div>
+                <span className="inline-flex w-fit items-center gap-2 rounded-full border border-[#e9e8e1] bg-white px-3 py-1.5 text-[11px] font-semibold text-[#777970]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#899783]" />
+                  {filteredProjects.length} {filteredProjects.length === 1 ? "result" : "results"}
+                </span>
+              </div>
 
-              <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
-                <div className="relative">
-                  <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-[#92938a]" />
-                  <input
-                    type="text"
-                    value={searchQuery}
-                    onChange={(event) => setSearchQuery(event.target.value)}
-                    placeholder="Search projects by name or description..."
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50 py-3.5 pl-11 pr-11 text-sm outline-none transition placeholder:text-[#92938a] focus:border-[#aebba5] focus:bg-white focus:ring-4 focus:ring-[#edf1e9]"
-                  />
-                  {searchQuery && (
-                    <button
-                      onClick={() => setSearchQuery("")}
-                      aria-label="Clear search"
-                      className="absolute right-4 top-1/2 -translate-y-1/2 text-[#92938a] hover:text-slate-800"
+              <div className="rounded-2xl border border-[#e9e8e1] bg-white p-4 shadow-sm sm:p-5">
+                <div className="flex flex-col gap-4 lg:flex-row lg:items-center">
+                  <div className="relative min-w-0 flex-1">
+                    <Search size={17} className="absolute left-4 top-1/2 -translate-y-1/2 text-[#a0a197]" />
+                    <input
+                      type="text"
+                      value={searchQuery}
+                      onChange={(event) => setSearchQuery(event.target.value)}
+                      placeholder="Search by project name or description..."
+                      aria-label="Search projects"
+                      className="w-full rounded-xl border border-[#eeede7] bg-[#fafaf8] py-3 pl-11 pr-11 text-[13px] text-[#454940] outline-none transition-all placeholder:text-[#a0a197] focus:border-[#aebba5] focus:bg-white focus:ring-4 focus:ring-[#edf1e9]"
+                    />
+                    {searchQuery && (
+                      <button
+                        onClick={() => setSearchQuery("")}
+                        aria-label="Clear search"
+                        className="absolute right-4 top-1/2 -translate-y-1/2 rounded-md p-1 text-[#a0a197] transition-colors hover:bg-[#f1f3ed] hover:text-[#55594f]"
+                      >
+                        <X size={16} />
+                      </button>
+                    )}
+                  </div>
+
+                  <div className="flex items-center justify-between gap-3 border-t border-[#f0efe9] pt-3 lg:border-0 lg:pt-0">
+                    <label htmlFor="project-sort" className="shrink-0 text-[11px] font-medium text-[#92938a]">
+                      Sort projects
+                    </label>
+                    <select
+                      id="project-sort"
+                      value={sortOrder}
+                      onChange={(event) => setSortOrder(event.target.value)}
+                      className="min-w-0 rounded-lg border border-[#eeede7] bg-[#fafaf8] px-3 py-2.5 text-xs font-medium text-[#55594f] outline-none transition focus:border-[#aebba5] focus:ring-2 focus:ring-[#edf1e9]"
                     >
-                      <X size={18} />
-                    </button>
-                  )}
+                      <option value="newest">Newest first</option>
+                      <option value="oldest">Oldest first</option>
+                      <option value="alphabetical">Alphabetical</option>
+                    </select>
+                  </div>
                 </div>
 
-                <div className="mt-5 flex flex-wrap gap-2">
+                <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-[#f0efe9] pt-4">
+                  <span className="mr-1 text-[10px] font-bold uppercase tracking-[0.12em] text-[#a0a197]">Status</span>
                   {FILTERS.map((filter) => {
                     const selected = statusFilter === filter.value;
-
                     return (
                       <button
                         key={filter.value}
                         onClick={() => setStatusFilter(filter.value)}
-                        className={`flex items-center gap-2 rounded-xl border px-3 py-2.5 text-xs font-semibold transition-all active:scale-95 ${
+                        aria-pressed={selected}
+                        className={`inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-[11px] font-semibold transition-all duration-200 active:scale-[0.98] ${
                           selected
-                            ? "border-[#71816b] bg-[#71816b] text-[#34372f] shadow-md shadow-[#899783]/15"
-                            : "border-slate-200 bg-white text-slate-600 hover:border-[#cbd4c4] hover:bg-[#f2f4ef] hover:text-[#71816b]"
+                            ? "border-[#71816b] bg-[#71816b] text-white shadow-sm shadow-[#71816b]/15"
+                            : "border-[#eeede7] bg-white text-[#777970] hover:border-[#cbd4c4] hover:bg-[#f8f9f6] hover:text-[#53634d]"
                         }`}
                       >
                         {filter.label}
-                        <span className={`rounded-md px-1.5 py-0.5 text-[10px] ${
-                          selected ? "bg-white/20 text-[#34372f]" : "bg-slate-100 text-[#85867d]"
+                        <span className={`rounded-md px-1.5 py-0.5 text-[10px] tabular-nums ${
+                          selected ? "bg-white/15 text-white" : "bg-[#f3f3ef] text-[#92938a]"
                         }`}>
                           {filterCounts[filter.value] ?? 0}
                         </span>
@@ -1073,40 +1097,22 @@ function Dashboard() {
                   })}
                 </div>
 
-                <div className="mt-5 flex flex-col gap-3 border-t border-slate-100 pt-4 sm:flex-row sm:items-center sm:justify-between">
-                  <p className="text-xs text-[#85867d]">
-                    Showing <strong className="text-slate-800">{filteredProjects.length}</strong> of {activeProjects.length} projects
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#f0efe9] pt-3">
+                  <p className="text-[11px] text-[#92938a]">
+                    Showing <strong className="font-semibold text-[#55594f]">{filteredProjects.length}</strong> of {activeProjects.length} projects
                   </p>
-
-                  <div className="flex flex-wrap items-center gap-3">
-                    {hasFilters && (
-                      <button
-                        onClick={clearFilters}
-                        className="inline-flex items-center gap-1.5 text-xs font-bold text-[#71816b] hover:text-[#65775f]"
-                      >
-                        <RotateCcw size={13} />
-                        Reset filters
-                      </button>
-                    )}
-
-                    <label htmlFor="project-sort" className="text-xs text-[#85867d]">
-                      Sort by
-                    </label>
-                    <select
-                      id="project-sort"
-                      value={sortOrder}
-                      onChange={(event) => setSortOrder(event.target.value)}
-                      className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs outline-none focus:border-[#aebba5] focus:ring-2 focus:ring-[#edf1e9]"
+                  {hasFilters && (
+                    <button
+                      onClick={clearFilters}
+                      className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-[11px] font-semibold text-[#71816b] transition-colors hover:bg-[#f1f3ed] hover:text-[#53634d]"
                     >
-                      <option value="newest">Newest first</option>
-                      <option value="oldest">Oldest first</option>
-                      <option value="alphabetical">Alphabetical</option>
-                    </select>
-                  </div>
+                      <RotateCcw size={12} />
+                      Clear filters
+                    </button>
+                  )}
                 </div>
               </div>
             </section>
-
             {/* Active Projects */}
             <section data-dashboard-reveal className="mb-12">
               <SectionHeading
