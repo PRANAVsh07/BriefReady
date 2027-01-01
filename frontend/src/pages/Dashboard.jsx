@@ -103,7 +103,7 @@ function getStatusStyle(status) {
     case "brief_generated":
       return "bg-emerald-50 text-[#657d5c] ring-emerald-200";
     default:
-      return "bg-gray-100 text-gray-600 ring-gray-200";
+      return "bg-[#f1f0eb] text-[#777970] ring-[#e5e2da]";
   }
 }
 
@@ -198,7 +198,7 @@ function getActivityDetails(action) {
         label: "Project updated",
         description: "A project activity was recorded.",
         icon: <Activity size={17} />,
-        style: "bg-gray-100 text-gray-600",
+        style: "bg-[#f1f0eb] text-[#777970]",
       };
   }
 }
@@ -224,7 +224,7 @@ function SectionHeading({ icon, title, subtitle, action }) {
 
 function StatCard({ title, value, description, icon, iconStyle, trend }) {
   return (
-    <article className="group relative isolate overflow-visible rounded-2xl border border-[#e9e8e1] bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#cbd4c4] hover:shadow-[0_12px_34px_-16px_rgba(113,129,107,0.3)] before:pointer-events-none before:absolute before:-inset-3 before:-z-10 before:rounded-[28px] before:bg-[#aebba5]/50 before:scale-[0.82] before:opacity-0 before:blur-2xl before:transition-opacity before:duration-300 hover:before:animate-[stat-glow-out_1.8s_ease-out_infinite]">
+    <article className="stat-card group relative isolate overflow-visible rounded-2xl border border-[#e9e8e1] bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#cbd4c4] hover:shadow-[0_12px_34px_-16px_rgba(113,129,107,0.3)] before:pointer-events-none before:absolute before:-inset-3 before:-z-10 before:rounded-[28px] before:bg-[#aebba5]/50 before:scale-[0.82] before:opacity-0 before:blur-2xl before:transition-opacity before:duration-300 hover:before:animate-[stat-glow-out_1.8s_ease-out_infinite]">
       <div className="flex items-start justify-between">
         <div>
           <p className="text-sm font-medium text-[#85867d]">{title}</p>
@@ -308,7 +308,7 @@ function ProjectCard({ project }) {
       <div className="flex items-start justify-between gap-4">
         <div className="flex min-w-0 items-center gap-3">
           <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
-            completed ? "bg-emerald-50 text-[#657d5c]" : "bg-[#f1f3ed] text-[#71816b]"
+            completed ? "bg-[#edf3e9] text-[#657d5c]" : "bg-[#f1f3ed] text-[#71816b]"
           }`}>
             {completed ? <CheckCircle2 size={19} strokeWidth={1.8} /> : <FileText size={19} strokeWidth={1.8} />}
           </div>
@@ -340,7 +340,7 @@ function ProjectCard({ project }) {
         </div>
         <div className="h-1.5 overflow-hidden rounded-full bg-[#f0f0eb]">
           <div
-            className={`h-full rounded-full transition-all duration-700 ${completed ? "bg-emerald-600" : "bg-[#899783]"}`}
+            className={`h-full rounded-full transition-all duration-700 ${completed ? "bg-[#71816b]" : "bg-[#899783]"}`}
             style={{ width: `${progress}%` }}
           />
         </div>
