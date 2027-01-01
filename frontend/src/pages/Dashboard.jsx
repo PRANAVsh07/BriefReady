@@ -721,23 +721,23 @@ function Dashboard() {
     <div className="min-h-screen bg-[#f8f7f3] text-slate-900">
 
       {/* Mobile header */}
-      <header className="sticky top-0 z-40 flex items-center justify-between border-b border-slate-200 bg-white/95 px-5 py-4 backdrop-blur-xl lg:hidden">
+      <header className="sticky top-0 z-40 flex items-center justify-between border-b border-[#eae8e1] bg-[#fbfaf7]/95 px-4 py-3.5 backdrop-blur-xl sm:px-6 lg:hidden">
         <Link to="/" className="text-xl font-extrabold tracking-tight">
           BriefReady<span className="text-[#71816b]">.</span>
         </Link>
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="rounded-xl border border-slate-200 p-2 text-slate-700"
-          aria-label="Toggle navigation"
+          className="rounded-xl border border-[#e9e8e1] bg-white p-2.5 text-[#55594f] shadow-sm transition-colors hover:bg-[#f1f3ed]"
+          aria-label={mobileMenuOpen ? "Close navigation" : "Open navigation"}\n          aria-expanded={mobileMenuOpen}\n          aria-controls="dashboard-sidebar"
         >
           {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
         </button>
       </header>
 
-      <div className="flex min-h-screen">
+      <div className="flex min-h-0 lg:min-h-screen">
 
         {/* Sidebar */}
-        <aside className={`fixed inset-y-0 left-0 z-50 flex w-[264px] flex-col border-r border-[#eae8e1] bg-[#fbfaf7] text-[#34372f] shadow-[8px_0_30px_-28px_rgba(42,48,37,0.22)] transition-transform duration-300 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 ${
+        <aside id="dashboard-sidebar" className={`fixed inset-y-0 left-0 z-50 flex w-[min(264px,85vw)] flex-col border-r border-[#eae8e1] bg-[#fbfaf7] text-[#34372f] shadow-[8px_0_30px_-28px_rgba(42,48,37,0.22)] transition-transform duration-300 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 ${
           mobileMenuOpen ? "translate-x-0" : "-translate-x-full"
         }`}>
           <div className="flex h-[76px] items-center gap-3 border-b border-[#eeede7] px-6">
@@ -832,7 +832,7 @@ function Dashboard() {
         {/* Mobile overlay */}
         {mobileMenuOpen && (
           <button
-            className="fixed inset-0 z-40 bg-slate-950/50 lg:hidden"
+            className="fixed inset-0 z-40 bg-[#292c26]/25 backdrop-blur-[2px] lg:hidden"
             onClick={() => setMobileMenuOpen(false)}
             aria-label="Close navigation"
           />
@@ -842,7 +842,7 @@ function Dashboard() {
         <main className="min-w-0 flex-1">
 
           {/* Top bar */}
-          <div className="hidden items-center justify-between border-b border-slate-200 bg-white px-8 py-4 lg:flex">
+          <div className="hidden items-center justify-between border-b border-[#eae8e1] bg-[#fbfaf7] px-8 py-4 lg:flex">
             <div>
               <p className="text-xs text-[#92938a]">Workspace / Dashboard</p>
               <p className="mt-1 text-sm font-semibold text-slate-700">
@@ -867,7 +867,7 @@ function Dashboard() {
             </div>
           </div>
 
-          <div className="mx-auto max-w-[1500px] px-5 py-7 sm:px-8 lg:px-10 lg:py-9">
+          <div className="mx-auto max-w-[1500px] px-4 py-5 sm:px-6 sm:py-7 md:px-8 lg:px-10 lg:py-9">
 
             {/* Welcome hero */}
             <section data-dashboard-reveal className="relative mb-9 overflow-hidden rounded-[28px] border border-[#e8e6de] bg-white px-6 py-8 shadow-sm sm:px-9 sm:py-9">
