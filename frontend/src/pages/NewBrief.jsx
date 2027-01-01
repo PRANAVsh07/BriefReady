@@ -277,7 +277,7 @@ function NewBrief() {
             rows={8}
             maxLength={10000}
             disabled={loading || loadingSavedAnalysis}
-            className="w-full resize-y rounded-2xl border border-[#EAE8E1] bg-[#FBFAF7] p-5 text-sm leading-7 text-[#242622] outline-none transition duration-200 placeholder:text-[#AAA99F] focus:border-[#899783] focus:bg-white focus:ring-4 focus:ring-[#E8EDE5] disabled:opacity-60"
+            className="w-full resize-y rounded-3xl border border-[#E5E7EB] bg-[#F1F3F4] p-5 text-sm leading-7 text-[#242622] outline-none transition duration-200 placeholder:text-[#858B91] focus:border-[#899783] focus:bg-white focus:ring-4 focus:ring-[#E8EDE5] disabled:opacity-60"
           />
 
           <div className="mt-2 flex items-center justify-between text-xs text-[#999990]">
