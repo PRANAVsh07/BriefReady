@@ -208,36 +208,36 @@ function NewBrief() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAFAF9] text-[#171717]">
+    <div className="min-h-screen bg-[#F8F7F3] text-[#242622]">
       {/* Header */}
-      <header className="border-b border-[#E5E5E5] bg-white">
+      <header className="sticky top-0 z-20 border-b border-[#EAE8E1] bg-[#F8F7F3]/90 backdrop-blur-xl">
         <div className="mx-auto flex max-w-5xl items-center px-6 py-4">
           <Link
             to="/dashboard"
-            className="mr-4 rounded-lg p-2 transition hover:bg-gray-100"
+            className="mr-4 rounded-lg p-2 transition hover:bg-[#F3F2ED]"
           >
             <ArrowLeft size={20} />
           </Link>
 
           <Link to="/" className="text-xl font-bold tracking-tight">
-            BriefReady<span className="text-violet-600">.</span>
+            BriefReady<span className="text-[#788873]">.</span>
           </Link>
         </div>
       </header>
 
-      <main className="mx-auto max-w-4xl px-6 py-12">
+      <main className="mx-auto max-w-5xl px-5 py-10 sm:px-8 sm:py-14">
         {/* Page Introduction */}
-        <div className="mb-8">
-          <div className="mb-3 flex items-center gap-2 text-sm font-medium text-violet-600">
+        <div className="mb-9 max-w-3xl">
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#E1E7DE] bg-white/80 px-3 py-1.5 text-[11px] font-semibold tracking-[0.16em] text-[#788873]">
             <Sparkles size={17} />
             AI PROJECT ANALYSIS
           </div>
 
-          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+          <h1 className="text-3xl font-semibold tracking-[-0.04em] text-[#242622] sm:text-5xl">
             Let's understand your project.
           </h1>
 
-          <p className="mt-3 max-w-2xl text-gray-500">
+          <p className="mt-4 max-w-2xl text-base leading-7 text-[#85857D] sm:text-lg">
             Describe your idea in your own words. Our AI will identify
             requirements, missing details, ambiguities and deliverables.
           </p>
@@ -245,17 +245,17 @@ function NewBrief() {
 
         {/* Saved Analysis Loading */}
         {loadingSavedAnalysis && (
-          <div className="mb-6 rounded-xl border border-violet-100 bg-violet-50 p-6 text-center">
+          <div className="mb-6 rounded-xl border border-[#E1E7DE] bg-[#F1F4EE] p-6 text-center">
             <LoaderCircle
               size={28}
-              className="mx-auto mb-3 animate-spin text-violet-600"
+              className="mx-auto mb-3 animate-spin text-[#788873]"
             />
 
             <h3 className="font-semibold">
               Restoring your saved analysis...
             </h3>
 
-            <p className="mt-2 text-sm text-gray-500">
+            <p className="mt-2 text-sm text-[#85857D]">
               Fetching your previously generated project results.
             </p>
           </div>
@@ -264,7 +264,7 @@ function NewBrief() {
         {/* Project Description Form */}
         <form
           onSubmit={handleAnalyze}
-          className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-sm sm:p-8"
+          className="rounded-3xl border border-[#EAE8E1] bg-white p-6 shadow-[0_16px_50px_rgba(36,38,34,0.045)] sm:p-9"
         >
           <label className="mb-3 block text-sm font-semibold">
             Describe your project
@@ -277,16 +277,16 @@ function NewBrief() {
             rows={8}
             maxLength={10000}
             disabled={loading || loadingSavedAnalysis}
-            className="w-full resize-y rounded-xl border border-[#E5E5E5] bg-[#FAFAF9] p-4 text-sm leading-7 outline-none transition placeholder:text-gray-400 focus:border-violet-500 focus:ring-2 focus:ring-violet-100 disabled:opacity-60"
+            className="w-full resize-y rounded-2xl border border-[#EAE8E1] bg-[#FBFAF7] p-5 text-sm leading-7 text-[#242622] outline-none transition duration-200 placeholder:text-[#AAA99F] focus:border-[#899783] focus:bg-white focus:ring-4 focus:ring-[#E8EDE5] disabled:opacity-60"
           />
 
-          <div className="mt-2 flex items-center justify-between text-xs text-gray-400">
+          <div className="mt-2 flex items-center justify-between text-xs text-[#999990]">
             <span>Be as descriptive as possible.</span>
             <span>{projectRequest.length}/10000</span>
           </div>
 
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-xs text-gray-400">
+            <p className="text-xs text-[#999990]">
               Minimum 10 characters required.
             </p>
 
@@ -297,7 +297,7 @@ function NewBrief() {
                 loadingSavedAnalysis ||
                 projectRequest.trim().length < 10
               }
-              className="flex items-center justify-center gap-2 rounded-lg bg-violet-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-violet-700 disabled:cursor-not-allowed disabled:opacity-50"
+              className="flex items-center justify-center gap-2 rounded-xl bg-[#899783] px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition duration-200 hover:-translate-y-0.5 hover:bg-[#74836F] hover:shadow-md disabled:cursor-not-allowed disabled:opacity-50"
             >
               {loading ? (
                 <>
@@ -316,17 +316,17 @@ function NewBrief() {
 
         {/* Analysis Loading */}
         {loading && (
-          <div className="mt-8 rounded-xl border border-violet-100 bg-violet-50 p-6 text-center">
+          <div className="mt-8 rounded-xl border border-[#E1E7DE] bg-[#F1F4EE] p-6 text-center">
             <LoaderCircle
               size={28}
-              className="mx-auto mb-3 animate-spin text-violet-600"
+              className="mx-auto mb-3 animate-spin text-[#788873]"
             />
 
             <h3 className="font-semibold">
               Understanding your idea...
             </h3>
 
-            <p className="mt-2 text-sm text-gray-500">
+            <p className="mt-2 text-sm text-[#85857D]">
               Identifying requirements, ambiguities and deliverables.
             </p>
           </div>
@@ -338,7 +338,7 @@ function NewBrief() {
             {/* Analysis Heading */}
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <p className="text-sm font-medium text-violet-600">
+                <p className="text-sm font-medium text-[#788873]">
                   {resumeAnalysisId
                     ? "SAVED ANALYSIS RESTORED"
                     : "ANALYSIS COMPLETE"}
@@ -349,28 +349,28 @@ function NewBrief() {
                 </h2>
               </div>
 
-              <span className="rounded-full bg-green-50 px-3 py-1.5 text-xs font-medium text-green-700">
+              <span className="rounded-full bg-[#EEF3EC] px-3 py-1.5 text-xs font-medium text-[#657B60]">
                 <CheckCircle2 className="mr-1 inline" size={14} />
                 Generated
               </span>
             </div>
 
             {/* Project Summary */}
-            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
+            <div className="rounded-xl border border-[#EAE8E1] bg-white p-6">
               <div className="mb-4 flex items-center gap-2">
-                <FileText className="text-violet-600" size={20} />
+                <FileText className="text-[#788873]" size={20} />
                 <h3 className="font-semibold">Project summary</h3>
               </div>
 
-              <p className="text-sm leading-7 text-gray-600">
+              <p className="text-sm leading-7 text-[#66675F]">
                 {analysis.summary}
               </p>
             </div>
 
             {/* Requirements */}
-            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
+            <div className="rounded-xl border border-[#EAE8E1] bg-white p-6">
               <div className="mb-5 flex items-center gap-2">
-                <ClipboardList className="text-violet-600" size={20} />
+                <ClipboardList className="text-[#788873]" size={20} />
                 <h3 className="font-semibold">
                   Identified requirements
                 </h3>
@@ -381,7 +381,7 @@ function NewBrief() {
                   {analysis.requirements.map((item, index) => (
                     <div
                       key={index}
-                      className="border-b border-gray-100 pb-4 last:border-0 last:pb-0"
+                      className="border-b border-[#F0EEE8] pb-4 last:border-0 last:pb-0"
                     >
                       <div className="flex flex-wrap items-start justify-between gap-2">
                         <p className="text-sm font-medium">
@@ -391,10 +391,10 @@ function NewBrief() {
                         <span
                           className={`rounded-full px-2.5 py-1 text-xs capitalize ${
                             item.status === "confirmed"
-                              ? "bg-green-50 text-green-700"
+                              ? "bg-[#EEF3EC] text-[#657B60]"
                               : item.status === "missing"
-                              ? "bg-red-50 text-red-700"
-                              : "bg-amber-50 text-amber-700"
+                              ? "bg-red-50 text-[#A66F68]"
+                              : "bg-[#F6F2E9] text-amber-700"
                           }`}
                         >
                           {item.status}
@@ -402,20 +402,20 @@ function NewBrief() {
                       </div>
 
                       {item.reason && (
-                        <p className="mt-2 text-xs leading-6 text-gray-500">
+                        <p className="mt-2 text-xs leading-6 text-[#85857D]">
                           {item.reason}
                         </p>
                       )}
 
                       {item.impact && (
-                        <p className="mt-1 text-xs text-gray-500">
+                        <p className="mt-1 text-xs text-[#85857D]">
                           <span className="font-medium">Impact:</span>{" "}
                           {item.impact}
                         </p>
                       )}
 
                       {item.evidence && (
-                        <p className="mt-1 text-xs text-gray-500">
+                        <p className="mt-1 text-xs text-[#85857D]">
                           <span className="font-medium">Evidence:</span>{" "}
                           {item.evidence}
                         </p>
@@ -424,16 +424,16 @@ function NewBrief() {
                   ))}
                 </div>
               ) : (
-                <p className="text-sm text-gray-500">
+                <p className="text-sm text-[#85857D]">
                   No requirements returned.
                 </p>
               )}
             </div>
 
             {/* Ambiguities */}
-            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
+            <div className="rounded-xl border border-[#EAE8E1] bg-white p-6">
               <div className="mb-5 flex items-center gap-2">
-                <AlertCircle className="text-amber-600" size={20} />
+                <AlertCircle className="text-[#A18A5E]" size={20} />
                 <h3 className="font-semibold">
                   Ambiguities to resolve
                 </h3>
@@ -444,20 +444,20 @@ function NewBrief() {
                   {analysis.ambiguities.map((item, index) => (
                     <li
                       key={index}
-                      className="rounded-lg bg-amber-50 p-4 text-sm text-gray-700"
+                      className="rounded-lg bg-[#F6F2E9] p-4 text-sm text-gray-700"
                     >
                       <p>
                         {typeof item === "string" ? item : item.text}
                       </p>
 
                       {typeof item === "object" && item.reason && (
-                        <p className="mt-2 text-xs text-gray-500">
+                        <p className="mt-2 text-xs text-[#85857D]">
                           {item.reason}
                         </p>
                       )}
 
                       {typeof item === "object" && item.impact && (
-                        <p className="mt-1 text-xs text-gray-500">
+                        <p className="mt-1 text-xs text-[#85857D]">
                           Impact: {item.impact}
                         </p>
                       )}
@@ -465,16 +465,16 @@ function NewBrief() {
                   ))}
                 </ul>
               ) : (
-                <p className="text-sm text-gray-500">
+                <p className="text-sm text-[#85857D]">
                   No major ambiguities identified.
                 </p>
               )}
             </div>
 
             {/* Deliverables */}
-            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
+            <div className="rounded-xl border border-[#EAE8E1] bg-white p-6">
               <div className="mb-5 flex items-center gap-2">
-                <CheckCircle2 className="text-green-600" size={20} />
+                <CheckCircle2 className="text-[#748A6E]" size={20} />
                 <h3 className="font-semibold">
                   Expected deliverables
                 </h3>
@@ -485,27 +485,27 @@ function NewBrief() {
                   {analysis.deliverables.map((item, index) => (
                     <li
                       key={index}
-                      className="flex gap-3 text-sm text-gray-600"
+                      className="flex gap-3 text-sm text-[#66675F]"
                     >
                       <CheckCircle2
                         size={17}
-                        className="mt-0.5 shrink-0 text-green-600"
+                        className="mt-0.5 shrink-0 text-[#748A6E]"
                       />
                       {typeof item === "string" ? item : item.text}
                     </li>
                   ))}
                 </ul>
               ) : (
-                <p className="text-sm text-gray-500">
+                <p className="text-sm text-[#85857D]">
                   No deliverables returned.
                 </p>
               )}
             </div>
 
             {/* Clarification Questions */}
-            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
+            <div className="rounded-xl border border-[#EAE8E1] bg-white p-6">
               <div className="mb-5 flex items-center gap-2">
-                <HelpCircle className="text-violet-600" size={20} />
+                <HelpCircle className="text-[#788873]" size={20} />
 
                 <h3 className="font-semibold">
                   Clarification questions
@@ -517,14 +517,14 @@ function NewBrief() {
                   {analysis.clarificationQuestions.map((item, index) => (
                     <div
                       key={index}
-                      className="rounded-lg bg-[#FAFAF9] p-4"
+                      className="rounded-lg bg-[#F8F7F3] p-4"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <p className="text-sm font-medium">
                           {item.question}
                         </p>
 
-                        <span className="text-xs capitalize text-violet-600">
+                        <span className="text-xs capitalize text-[#788873]">
                           {item.priority} priority
                         </span>
                       </div>
@@ -532,33 +532,33 @@ function NewBrief() {
                   ))}
                 </div>
               ) : (
-                <p className="text-sm text-gray-500">
+                <p className="text-sm text-[#85857D]">
                   No clarification questions returned.
                 </p>
               )}
             </div>
 
             {/* Saved Analysis Information */}
-            <div className="rounded-xl border border-violet-200 bg-violet-50 p-5">
+            <div className="rounded-xl border border-[#DCE4D8] bg-[#F1F4EE] p-5">
               <div className="flex items-center gap-2">
-                <ShieldCheck className="text-violet-700" size={19} />
+                <ShieldCheck className="text-[#687A63]" size={19} />
 
-                <p className="text-sm font-medium text-violet-800">
+                <p className="text-sm font-medium text-[#566650]">
                   Your analysis has been saved.
                 </p>
               </div>
 
-              <p className="mt-2 break-all text-xs text-violet-600">
+              <p className="mt-2 break-all text-xs text-[#788873]">
                 Analysis ID: {analysisId}
               </p>
 
-              <p className="mt-3 text-sm text-gray-600">
+              <p className="mt-3 text-sm text-[#66675F]">
                 Review the findings above before proceeding.
               </p>
             </div>
 
             {/* Approval Section */}
-            <div className="rounded-xl border border-[#E5E5E5] bg-white p-6">
+            <div className="rounded-xl border border-[#EAE8E1] bg-white p-6">
               <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <h3 className="font-semibold">
@@ -567,7 +567,7 @@ function NewBrief() {
                       : "Ready to proceed?"}
                   </h3>
 
-                  <p className="mt-2 max-w-lg text-sm leading-6 text-gray-500">
+                  <p className="mt-2 max-w-lg text-sm leading-6 text-[#85857D]">
                     {approved
                       ? "This analysis has already been approved. Continue to complete the missing project details."
                       : "Make sure the generated requirements and project scope accurately reflect your idea before approval."}
@@ -580,7 +580,7 @@ function NewBrief() {
                     onClick={() =>
                       navigate(`/completion/${analysisId}`)
                     }
-                    className="flex shrink-0 items-center justify-center gap-2 rounded-lg bg-violet-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-violet-700"
+                    className="flex shrink-0 items-center justify-center gap-2 rounded-lg bg-[#899783] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#74836F]"
                   >
                     <ArrowLeft size={17} />
                     Continue Clarification
@@ -590,7 +590,7 @@ function NewBrief() {
                     type="button"
                     onClick={handleApprove}
                     disabled={approving}
-                    className="flex shrink-0 items-center justify-center gap-2 rounded-lg bg-violet-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-violet-700 disabled:cursor-not-allowed disabled:opacity-60"
+                    className="flex shrink-0 items-center justify-center gap-2 rounded-lg bg-[#899783] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#74836F] disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     {approving ? (
                       <>
