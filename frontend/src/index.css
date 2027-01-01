@@ -181,3 +181,43 @@ a { color: inherit; text-decoration: none; }
     animation: none;
   }
 }
+
+
+/* Staggered welcome hero entrance. */
+.welcome-badge,
+.welcome-date,
+.welcome-copy,
+.welcome-actions,
+.welcome-progress {
+  opacity: 0;
+  animation: welcome-element-in 650ms cubic-bezier(.2,.75,.25,1) both;
+}
+
+.welcome-badge { animation-delay: 80ms; }
+.welcome-date { animation-delay: 150ms; }
+.welcome-copy { animation-delay: 330ms; }
+.welcome-actions { animation-delay: 430ms; }
+.welcome-progress { animation-delay: 280ms; }
+
+@keyframes welcome-element-in {
+  from {
+    opacity: 0;
+    transform: translateY(13px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .welcome-badge,
+  .welcome-date,
+  .welcome-copy,
+  .welcome-actions,
+  .welcome-progress {
+    opacity: 1;
+    animation: none;
+    transform: none;
+  }
+}
