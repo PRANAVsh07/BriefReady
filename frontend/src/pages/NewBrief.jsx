@@ -232,7 +232,7 @@ function NewBrief() {
     <div className="min-h-screen bg-[#F8F7F3] text-[#242622]">
       {/* Header */}
       <header className="sticky top-0 z-20 border-b border-[#EAE8E1] bg-[#F8F7F3]/90 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-5xl items-center px-6 py-4">
+        <div className="mx-auto flex max-w-5xl items-center px-4 py-3 sm:px-6 sm:py-4">
           <Link
             to="/dashboard"
             className="mr-4 rounded-lg p-2 transition hover:bg-[#F3F2ED]"
@@ -246,7 +246,7 @@ function NewBrief() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-5xl px-5 py-10 sm:px-8 sm:py-14">
+      <main className="mx-auto max-w-5xl px-4 py-8 sm:px-8 sm:py-14">
         {/* Page Introduction */}
         <div className="mb-9 max-w-3xl">
           <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#E1E7DE] bg-white/80 px-3 py-1.5 text-[11px] font-semibold tracking-[0.16em] text-[#788873]">
@@ -285,7 +285,7 @@ function NewBrief() {
         {/* Project Description Form */}
         <form
           onSubmit={handleAnalyze}
-          className="rounded-3xl border border-[#EAE8E1] bg-white p-6 shadow-[0_16px_50px_rgba(36,38,34,0.045)] sm:p-9"
+          className="rounded-2xl border border-[#EAE8E1] bg-white p-4 shadow-[0_16px_50px_rgba(36,38,34,0.045)] sm:rounded-3xl sm:p-9"
         >
           <div className="overflow-hidden rounded-[1.75rem] border border-[#E7EAE5] bg-[#FBFCFA] shadow-[0_8px_30px_rgba(36,38,34,0.035)] transition duration-300 focus-within:border-[#C8D2C2] focus-within:shadow-[0_12px_36px_rgba(111,132,103,0.09)]">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#EEF0EC] px-5 py-4 sm:px-6">
@@ -310,7 +310,7 @@ function NewBrief() {
               rows={9}
               maxLength={10000}
               disabled={loading || loadingSavedAnalysis}
-              className="min-h-[230px] w-full resize-y border-0 bg-transparent px-5 py-5 text-[15px] leading-8 text-[#242622] outline-none placeholder:text-[#A0A49B] focus:ring-0 disabled:opacity-60 sm:px-6 sm:py-6"
+              className="min-h-[200px] w-full resize-y border-0 bg-transparent px-4 py-4 text-[15px] leading-7 sm:min-h-[230px] sm:px-6 sm:py-6 sm:leading-8 text-[#242622] outline-none placeholder:text-[#A0A49B] focus:ring-0 disabled:opacity-60 sm:px-6 sm:py-6"
             />
 
             <div className="flex flex-col gap-2 border-t border-[#EEF0EC] px-5 py-3.5 text-xs text-[#92958C] sm:flex-row sm:items-center sm:justify-between sm:px-6">
@@ -351,7 +351,7 @@ function NewBrief() {
                   type="button"
                   disabled={loading || loadingSavedAnalysis}
                   onClick={() => setProjectRequest(example.prompt)}
-                  className="rounded-full border border-[#E6EAE2] bg-white px-3.5 py-2 text-xs font-medium text-[#687260] transition duration-200 hover:-translate-y-0.5 hover:border-[#C9D4C3] hover:bg-[#F3F6F0] hover:text-[#53634D] disabled:cursor-not-allowed disabled:opacity-50"
+                  className="min-h-10 rounded-full border border-[#E6EAE2] bg-white px-3.5 py-2 text-xs font-medium text-[#687260] transition duration-200 hover:-translate-y-0.5 hover:border-[#C9D4C3] hover:bg-[#F3F6F0] hover:text-[#53634D] disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   + {example.label}
                 </button>
@@ -371,7 +371,7 @@ function NewBrief() {
                 loadingSavedAnalysis ||
                 projectRequest.trim().length < 10
               }
-              className="flex items-center justify-center gap-2 rounded-xl bg-[#899783] px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition duration-200 hover:-translate-y-0.5 hover:bg-[#74836F] hover:shadow-md disabled:cursor-not-allowed disabled:opacity-50"
+              className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#899783] px-6 py-3.5 text-sm sm:w-auto font-semibold text-white shadow-sm transition duration-200 hover:-translate-y-0.5 hover:bg-[#74836F] hover:shadow-md disabled:cursor-not-allowed disabled:opacity-50"
             >
               {loading ? (
                 <>
@@ -467,7 +467,7 @@ function NewBrief() {
             </div>
 
             {/* Project Summary */}
-            <div className="rounded-2xl border border-[#EAE8E1] bg-white p-6 shadow-[0_8px_28px_rgba(36,38,34,0.025)] sm:p-7">
+            <div className="rounded-2xl border border-[#EAE8E1] bg-white p-4 shadow-[0_8px_28px_rgba(36,38,34,0.025)] sm:p-7">
               <div className="mb-5 flex items-center gap-3">
                 <FileText className="text-[#788873]" size={20} />
                 <h3 className="text-base font-semibold tracking-tight text-[#30332D]">Project summary</h3>
