@@ -347,7 +347,7 @@ function Completion() {
   return (
     <div className="min-h-screen bg-[#F8F7F3] text-[#292B26]">
       <header className="border-b border-[#EAE8E1] bg-white">
-        <div className="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 sm:py-4">
           <Link
             to="/dashboard"
             className="flex items-center gap-2 font-semibold text-lg"
@@ -365,7 +365,7 @@ function Completion() {
         </div>
       </header>
 
-      <main className="max-w-3xl mx-auto px-6 py-10">
+      <main className="mx-auto max-w-3xl px-4 py-7 sm:px-6 sm:py-10">
         <Link
           to="/new-brief"
           className="inline-flex items-center gap-2 text-sm text-[#85857D] hover:text-[#292B26] mb-8"
@@ -375,7 +375,7 @@ function Completion() {
         </Link>
 
         <div className="mb-8">
-          <div className="flex items-center gap-2 text-[#788873] text-sm font-medium mb-3">
+          <div className="mb-3 flex flex-wrap items-center gap-2 text-sm font-medium text-[#788873]">
             <ClipboardCheck size={17} />
             YOUR BRIEF, YOUR DETAILS
           </div>
@@ -390,7 +390,7 @@ function Completion() {
           </p>
         </div>
 
-        <section className="bg-white border border-[#EAE8E1] rounded-2xl p-6 mb-8 shadow-[0_8px_30px_rgba(45,50,40,0.04)]">
+        <section className="mb-8 rounded-2xl border border-[#EAE8E1] bg-white p-4 shadow-[0_8px_30px_rgba(45,50,40,0.04)] sm:p-6">
           <div className="flex justify-between items-center mb-3">
             <div>
               <p className="font-medium text-sm">
@@ -444,9 +444,9 @@ function Completion() {
             return (
               <section
                 key={item._id}
-                className={`group rounded-2xl p-7 transition-all duration-300 ${item._id === activeQuestionId && !isCompleted ? "border border-[#B9C5B1] bg-white shadow-[0_14px_38px_rgba(105,125,96,0.11)] ring-1 ring-[#E6ECE2]" : "border border-[#EAE8E1] bg-white shadow-[0_8px_30px_rgba(45,50,40,0.035)] hover:-translate-y-0.5 hover:border-[#D8DFD2] hover:shadow-[0_14px_36px_rgba(45,50,40,0.07)]"}`}
+                className={`group rounded-2xl p-4 transition-all duration-300 sm:p-7 ${item._id === activeQuestionId && !isCompleted ? "border border-[#B9C5B1] bg-white shadow-[0_14px_38px_rgba(105,125,96,0.11)] ring-1 ring-[#E6ECE2]" : "border border-[#EAE8E1] bg-white shadow-[0_8px_30px_rgba(45,50,40,0.035)] hover:-translate-y-0.5 hover:border-[#D8DFD2] hover:shadow-[0_14px_36px_rgba(45,50,40,0.07)]"}`}
               >
-                <div className="flex items-start gap-3">
+                <div className="flex min-w-0 items-start gap-3">
                   <div className="mt-1">
                     {isAnswered ? (
                       <CheckCircle2
@@ -461,8 +461,8 @@ function Completion() {
                     )}
                   </div>
 
-                  <div className="flex-1">
-                    <div className="flex items-center justify-between gap-3 mb-3">
+                  <div className="min-w-0 flex-1">
+                    <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                       <span className="text-xs font-semibold tracking-[0.12em] text-[#85857D]">
                         QUESTION {String(index + 1).padStart(2, "0")}
                       </span>
@@ -481,7 +481,7 @@ function Completion() {
                       )}
                     </div>
 
-                    <h3 className="font-semibold leading-relaxed text-[15px] text-[#292B26]">
+                    <h3 className="break-words font-semibold leading-relaxed text-[15px] text-[#292B26]">
                       {item.question}
                     </h3>
 
@@ -537,7 +537,7 @@ function Completion() {
           })}
         </div>
 
-        <section className="mt-7 bg-white border border-[#EAE8E1] rounded-2xl p-7 shadow-[0_8px_30px_rgba(45,50,40,0.035)]">
+        <section className="mt-7 rounded-2xl border border-[#EAE8E1] bg-white p-4 shadow-[0_8px_30px_rgba(45,50,40,0.035)] sm:p-7">
           {isCompleted ? (
             <div>
               <div className="flex items-center gap-3">
@@ -570,7 +570,7 @@ function Completion() {
                 <button
                   onClick={handleGenerateBrief}
                   disabled={generating}
-                  className="w-full mt-5 flex items-center justify-center gap-2 bg-[#899783] text-white rounded-xl px-5 py-3.5 text-sm font-semibold hover:bg-[#74836E] disabled:opacity-50"
+                  className="mt-5 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#899783] text-white rounded-xl px-5 py-3.5 text-sm font-semibold hover:bg-[#74836E] disabled:opacity-50"
                 >
                   {generating ? (
                     <LoaderCircle
@@ -602,7 +602,7 @@ function Completion() {
                 <button
                   onClick={handleSave}
                   disabled={saving || finishing}
-                  className="flex-1 flex items-center justify-center gap-2 border border-[#EAE8E1] rounded-xl px-5 py-3.5 text-sm font-semibold hover:bg-[#F7F8F5] disabled:opacity-50"
+                  className="flex min-h-12 flex-1 items-center justify-center gap-2 border border-[#EAE8E1] rounded-xl px-5 py-3.5 text-sm font-semibold hover:bg-[#F7F8F5] disabled:opacity-50"
                 >
                   {saving ? (
                     <LoaderCircle
@@ -624,7 +624,7 @@ function Completion() {
                     totalQuestions === 0 ||
                     answeredCount !== totalQuestions
                   }
-                  className="flex-1 flex items-center justify-center gap-2 bg-[#899783] text-white rounded-xl px-5 py-3.5 text-sm font-semibold hover:bg-[#74836E] disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="flex min-h-12 flex-1 items-center justify-center gap-2 bg-[#899783] text-white rounded-xl px-5 py-3.5 text-sm font-semibold hover:bg-[#74836E] disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {finishing ? (
                     <LoaderCircle
