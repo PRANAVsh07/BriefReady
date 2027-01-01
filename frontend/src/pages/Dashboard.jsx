@@ -737,11 +737,11 @@ function Dashboard() {
       <div className="flex min-h-screen">
 
         {/* Sidebar */}
-        <aside className={`fixed inset-y-0 left-0 z-50 flex w-[260px] flex-col border-r border-[#eae8e1] bg-[#f1f0eb] text-[#34372f] transition-transform duration-300 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 ${
+        <aside className={`fixed inset-y-0 left-0 z-50 flex w-[264px] flex-col border-r border-[#eae8e1] bg-[#fbfaf7] text-[#34372f] shadow-[8px_0_30px_-28px_rgba(42,48,37,0.22)] transition-transform duration-300 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 ${
           mobileMenuOpen ? "translate-x-0" : "-translate-x-full"
         }`}>
-          <div className="flex h-20 items-center gap-3 border-b border-[#e5e3dc] px-7">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#f2f4ef] shadow-lg shadow-[#899783]/20">
+          <div className="flex h-[76px] items-center gap-3 border-b border-[#eeede7] px-6">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#e5e9df] bg-[#f1f4ed] text-[#71816b]">
               <Command size={22} />
             </div>
             <Link to="/" className="text-xl font-extrabold tracking-tight">
@@ -749,11 +749,11 @@ function Dashboard() {
             </Link>
           </div>
 
-          <div className="px-5 pt-8">
+          <div className="px-4 pt-7">
             <Link
               to="/dashboard"
               onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center gap-3 rounded-xl bg-[#899783] px-4 py-3 text-sm font-semibold text-white shadow-sm shadow-[#899783]/20"
+              className="flex items-center gap-3 rounded-xl border border-[#71816b] bg-[#71816b] px-4 py-3 text-sm font-semibold text-white shadow-[0_5px_14px_rgba(113,129,107,0.18)]"
             >
               <LayoutDashboard size={18} />
               Dashboard
@@ -763,7 +763,7 @@ function Dashboard() {
             <Link
               to="/new-brief"
               onClick={() => setMobileMenuOpen(false)}
-              className="mt-2 flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-[#777970] transition hover:bg-white hover:text-[#34372f]"
+              className="mt-1.5 flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-[#777970] transition-all duration-200 hover:translate-x-0.5 hover:bg-white hover:text-[#34372f]"
             >
               <Plus size={18} />
               Create New Brief
@@ -772,23 +772,23 @@ function Dashboard() {
             <Link
               to="/review"
               onClick={() => setMobileMenuOpen(false)}
-              className="mt-2 flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-[#777970] transition hover:bg-white/10 hover:text-[#34372f]"
+              className="mt-1.5 flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-[#777970] transition-all duration-200 hover:translate-x-0.5 hover:bg-white hover:text-[#34372f]"
             >
               <ClipboardList size={18} />
               Review Dashboard
               {pendingReviews > 0 && (
-                <span className="ml-auto rounded-md bg-rose-500 px-2 py-0.5 text-[10px] font-bold text-[#34372f]">
+                <span className="ml-auto rounded-md bg-rose-50 px-2 py-0.5 text-[10px] font-bold text-rose-700 ring-1 ring-inset ring-rose-100">
                   {pendingReviews}
                 </span>
               )}
             </Link>
           </div>
 
-          <div className="mx-5 mt-8 border-t border-[#e5e3dc]" />
+          <div className="mx-5 mt-7 border-t border-[#eeede7]" />
 
           {/* Saved Briefs */}
           <div className="px-5 pt-7">
-            <div className="flex items-center justify-between rounded-xl px-4 py-3 text-sm text-[#777970]">
+            <div className="flex items-center justify-between rounded-xl px-4 py-3 text-sm text-[#777970] transition-colors hover:bg-white">
               <span className="flex items-center gap-3">
                 <FileText size={17} />
                 Saved briefs
@@ -798,7 +798,7 @@ function Dashboard() {
           </div>
 
           <div className="mt-auto p-5">
-            <div className="mb-4 overflow-hidden rounded-2xl border border-[#e5e3dc] bg-white/80 p-4">
+            <div className="mb-4 overflow-hidden rounded-2xl border border-[#e9e8e1] bg-white p-4 shadow-[0_4px_18px_-14px_rgba(42,48,37,0.18)]">
               <div className="mb-3 flex items-center gap-2 text-[#899783]">
                 <Sparkles size={16} />
                 <span className="text-xs font-bold">BRIEFREADY TIP</span>
@@ -808,8 +808,8 @@ function Dashboard() {
               </p>
             </div>
 
-            <div className="flex items-center gap-3 border-t border-[#e5e3dc] pt-4">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#aebba5] to-[#71816b] text-sm font-bold text-[#34372f]">
+            <div className="flex items-center gap-3 border-t border-[#eeede7] pt-4">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#dfe5d9] bg-[#edf1e9] text-sm font-bold text-[#53634d]">
                 {(user?.name || "U").charAt(0).toUpperCase()}
               </div>
               <div className="min-w-0 flex-1">
@@ -821,7 +821,7 @@ function Dashboard() {
               <button
                 onClick={logout}
                 title="Logout"
-                className="rounded-lg p-2 text-[#92938a] transition hover:bg-rose-500/10 hover:text-rose-400"
+                className="rounded-lg p-2 text-[#92938a] transition hover:bg-rose-50 hover:text-rose-600"
               >
                 <LogOut size={17} />
               </button>
