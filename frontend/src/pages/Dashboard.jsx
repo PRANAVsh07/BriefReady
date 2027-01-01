@@ -301,54 +301,75 @@ function ProjectProgress({ status }) {
 function ProjectCard({ project }) {
   const action = getProjectAction(project);
   const completed = project.status === "brief_generated";
+  const progress = getProjectProgress(project.status);
 
   return (
-    <article className="group relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#cbd4c4] hover:shadow-xl hover:shadow-[#899783]/10">
-      <div className={`absolute right-0 top-0 h-24 w-24 rounded-bl-full opacity-60 ${
-        completed ? "bg-emerald-50" : "bg-[#f2f4ef]"
-      }`} />
-
-      <div className="relative">
-        <div className="mb-5 flex items-center justify-between">
-          <div className={`flex h-11 w-11 items-center justify-center rounded-xl ${
-            completed
-              ? "bg-emerald-100 text-emerald-700"
-              : "bg-[#edf1e9] text-[#71816b]"
+    <article className="group rounded-2xl border border-[#e9e8e1] bg-white p-5 transition-all duration-200 hover:-translate-y-1 hover:border-[#cbd4c4] hover:shadow-[0_14px_36px_-24px_rgba(57,68,49,0.28)] sm:p-6">
+      <div className="flex items-start justify-between gap-4">
+        <div className="flex min-w-0 items-center gap-3">
+          <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
+            completed ? "bg-emerald-50 text-emerald-700" : "bg-[#f1f3ed] text-[#71816b]"
           }`}>
-            <FileText size={21} />
+            <FileText size={19} strokeWidth={1.8} />
           </div>
-          <span className={`rounded-full px-3 py-1.5 text-[10px] font-bold ring-1 ring-inset ${getStatusStyle(project.status)}`}>
-            {getStatusLabel(project.status)}
-          </span>
+          <div className="min-w-0">
+            <p className="mb-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#a0a197]">
+              Project brief
+            </p>
+            <span className={`inline-flex items-center rounded-full px-2.5 py-1 text-[10px] font-semibold ring-1 ring-inset ${getStatusStyle(project.status)}`}>
+              {getStatusLabel(project.status)}
+            </span>
+          </div>
         </div>
+        <span className="shrink-0 pt-1 text-xs font-semibold tabular-nums text-[#a0a197]">{progress}%</span>
+      </div>
 
-        <h3 className="line-clamp-1 text-base font-bold text-slate-900 transition-colors group-hover:text-[#71816b]">
+      <div className="mt-5 min-h-[82px]">
+        <h3 className="line-clamp-1 text-[16px] font-semibold tracking-tight text-[#292c26] transition-colors group-hover:text-[#65775f]">
           {project.title || "Untitled Project"}
         </h3>
-
-        <p className="mt-2 line-clamp-2 min-h-10 text-sm leading-5 text-[#85867d]">
+        <p className="mt-2 line-clamp-2 text-[13px] leading-[1.65] text-[#85867d]">
           {project.originalRequest || "Continue working on your project."}
         </p>
+      </div>
 
-        <ProjectProgress status={project.status} />
+      <div className="mt-5">
+        <div className="mb-2 flex items-center justify-between">
+          <span className="text-[11px] font-medium text-[#92938a]">Workflow progress</span>
+          <span className="text-[11px] font-semibold text-[#71816b]">{progress === 100 ? "Complete" : "In progress"}</span>
+        </div>
+        <div className="h-1.5 overflow-hidden rounded-full bg-[#f0f0eb]">
+          <div
+            className={`h-full rounded-full transition-all duration-700 ${completed ? "bg-emerald-600" : "bg-[#899783]"}`}
+            style={{ width: `${progress}%` }}
+          />
+        </div>
+        <div className="mt-3 grid grid-cols-4 gap-1.5" aria-label={`Workflow ${progress}% complete`}>
+          {PROJECT_STAGES.map((stage, index) => (
+            <span
+              key={stage}
+              title={stage}
+              className={`h-1 rounded-full ${index < getCompletedStages(project.status) ? "bg-[#899783]" : "bg-[#eeeee9]"}`}
+            />
+          ))}
+        </div>
+      </div>
 
-        <div className="mt-5 border-t border-slate-100 pt-4">
-          <Link
-            to={action.to}
-            className={`group/action flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold transition-all duration-300 active:scale-[0.98] ${
-              completed
-                ? "border border-slate-200 bg-white text-slate-700 hover:border-[#cbd4c4] hover:bg-[#f2f4ef] hover:text-[#71816b]"
-                : "bg-gradient-to-r from-[#899783] to-[#71816b] text-[#34372f] shadow-md shadow-[#899783]/15 hover:-translate-y-0.5 hover:from-[#71816b] hover:to-[#65775f] hover:shadow-lg hover:shadow-[#899783]/20"
-            }`}
-          >
+      <div className="mt-6 border-t border-[#f0efe9] pt-4">
+        <Link
+          to={action.to}
+          className={`flex w-full items-center justify-between rounded-xl px-3.5 py-3 text-[13px] font-semibold transition-all duration-200 ${
+            completed
+              ? "border border-[#e8e7df] bg-white text-[#55594f] hover:border-[#cbd4c4] hover:bg-[#f8f9f6]"
+              : "bg-[#71816b] text-white hover:bg-[#65775f]"
+          }`}
+        >
+          <span className="flex items-center gap-2">
             {action.icon}
             {action.label}
-            <ArrowUpRight
-              size={15}
-              className="transition-transform duration-300 group-hover/action:-translate-y-0.5 group-hover/action:translate-x-0.5"
-            />
-          </Link>
-        </div>
+          </span>
+          <ArrowUpRight size={15} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+        </Link>
       </div>
     </article>
   );
@@ -357,7 +378,7 @@ function ProjectCard({ project }) {
 function ProjectAnalytics({ projects, completionRate }) {
   const statusItems = [
     { label: "Pending Review", status: "pending_review", color: "bg-amber-500" },
-    { label: "In Progress", status: "in_progress", color: "bg-[#f2f4ef]" },
+    { label: "In Progress", status: "in_progress", color: "bg-[#899783]" },
     { label: "Clarification Done", status: "completed", color: "bg-[#aebba5]" },
     { label: "Brief Generated", status: "brief_generated", color: "bg-emerald-500" },
   ];
