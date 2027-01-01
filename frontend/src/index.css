@@ -269,3 +269,52 @@ a { color: inherit; text-decoration: none; }
     animation: none;
   }
 }
+
+
+/* More expressive final brief presentation. */
+.brief-cover {
+  animation: brief-cover-arrive 850ms cubic-bezier(.18,.72,.22,1) both;
+}
+.brief-cover-orb {
+  animation: brief-orb-drift 9s ease-in-out infinite alternate;
+}
+.brief-document-section::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: linear-gradient(180deg, #aab7a2, #788873);
+  opacity: 0;
+  transform: scaleY(.35);
+  transform-origin: center;
+  transition: opacity 250ms ease, transform 350ms ease;
+}
+.brief-document-section:hover::before {
+  opacity: 1;
+  transform: scaleY(1);
+}
+.brief-page button {
+  transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+.brief-page button:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+.brief-page button:active:not(:disabled) {
+  transform: translateY(0) scale(.985);
+}
+@keyframes brief-cover-arrive {
+  from { opacity: 0; transform: translateY(18px) scale(.99); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes brief-orb-drift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(-22px, 18px, 0) scale(1.08); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brief-cover,
+  .brief-cover-orb { animation: none; }
+  .brief-document-section,
+  .brief-document-section::before,
+  .brief-page button { transition: none; }
+  .brief-page button:hover:not(:disabled) { transform: none; }
+}
