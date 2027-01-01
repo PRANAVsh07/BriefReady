@@ -305,13 +305,13 @@ function Completion() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-[#FAFAF9] gap-3">
+      <div className="min-h-screen flex flex-col items-center justify-center bg-[#F8F7F3] gap-3">
         <LoaderCircle
-          className="animate-spin text-violet-600"
+          className="animate-spin text-[#788873]"
           size={32}
         />
 
-        <p className="text-sm text-neutral-500">
+        <p className="text-sm text-[#85857D]">
           Loading clarification questions...
         </p>
       </div>
@@ -320,18 +320,18 @@ function Completion() {
 
   if (!completion) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-[#FAFAF9] px-6">
-        <h2 className="text-xl font-semibold text-neutral-900">
+      <div className="min-h-screen flex flex-col items-center justify-center bg-[#F8F7F3] px-6">
+        <h2 className="text-xl font-semibold text-[#292B26]">
           Unable to load clarification
         </h2>
 
-        <p className="text-sm text-neutral-500 mt-2">
+        <p className="text-sm text-[#85857D] mt-2">
           Please return to your project analysis and try again.
         </p>
 
         <Link
           to="/dashboard"
-          className="mt-5 text-violet-600 font-medium"
+          className="mt-5 text-[#788873] font-medium"
         >
           Back to dashboard
         </Link>
@@ -342,21 +342,21 @@ function Completion() {
   const isCompleted = completion.status === "completed";
 
   return (
-    <div className="min-h-screen bg-[#FAFAF9] text-neutral-900">
-      <header className="border-b border-neutral-200 bg-white">
+    <div className="min-h-screen bg-[#F8F7F3] text-[#292B26]">
+      <header className="border-b border-[#EAE8E1] bg-white">
         <div className="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
           <Link
             to="/dashboard"
             className="flex items-center gap-2 font-semibold text-lg"
           >
-            <div className="w-8 h-8 rounded-lg bg-violet-600 text-white flex items-center justify-center">
+            <div className="w-8 h-8 rounded-lg bg-[#899783] text-white flex items-center justify-center">
               <Sparkles size={17} />
             </div>
 
             BriefReady
           </Link>
 
-          <span className="text-sm text-neutral-500">
+          <span className="text-sm text-[#85857D]">
             Clarification stage
           </span>
         </div>
@@ -365,48 +365,48 @@ function Completion() {
       <main className="max-w-3xl mx-auto px-6 py-10">
         <Link
           to="/new-brief"
-          className="inline-flex items-center gap-2 text-sm text-neutral-500 hover:text-neutral-900 mb-8"
+          className="inline-flex items-center gap-2 text-sm text-[#85857D] hover:text-[#292B26] mb-8"
         >
           <ArrowLeft size={16} />
           Back
         </Link>
 
         <div className="mb-8">
-          <div className="flex items-center gap-2 text-violet-600 text-sm font-medium mb-3">
+          <div className="flex items-center gap-2 text-[#788873] text-sm font-medium mb-3">
             <ClipboardCheck size={17} />
-            PROJECT CLARIFICATION
+            YOUR BRIEF, YOUR DETAILS
           </div>
 
-          <h1 className="text-3xl font-semibold tracking-tight">
+          <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight leading-tight font-display">
             Let's complete your project details.
           </h1>
 
-          <p className="text-neutral-500 mt-3 leading-relaxed">
+          <p className="text-[#85857D] mt-3 leading-relaxed">
             Answer the questions generated from your project analysis.
             Your responses will help create a more accurate project brief.
           </p>
         </div>
 
-        <section className="bg-white border border-neutral-200 rounded-xl p-5 mb-7">
+        <section className="bg-white border border-[#EAE8E1] rounded-2xl p-6 mb-8 shadow-[0_8px_30px_rgba(45,50,40,0.04)]">
           <div className="flex justify-between items-center mb-3">
             <div>
               <p className="font-medium text-sm">
                 Your progress
               </p>
 
-              <p className="text-xs text-neutral-500 mt-1">
+              <p className="text-xs text-[#85857D] mt-1">
                 {answeredCount} of {totalQuestions} questions answered
               </p>
             </div>
 
-            <span className="font-semibold text-violet-600">
+            <span className="font-semibold text-[#788873]">
               {progress}%
             </span>
           </div>
 
           <div className="w-full h-2 bg-neutral-100 rounded-full overflow-hidden">
             <div
-              className="h-full bg-violet-600 rounded-full transition-all duration-300"
+              className="h-full bg-gradient-to-r from-[#AAB7A2] to-[#788873] rounded-full transition-all duration-700 ease-out"
               style={{ width: `${progress}%` }}
             />
           </div>
@@ -431,14 +431,14 @@ function Completion() {
             return (
               <section
                 key={item._id}
-                className="bg-white border border-neutral-200 rounded-xl p-6"
+                className="group bg-white border border-[#EAE8E1] rounded-2xl p-7 shadow-[0_8px_30px_rgba(45,50,40,0.035)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#D8DFD2] hover:shadow-[0_14px_36px_rgba(45,50,40,0.07)]"
               >
                 <div className="flex items-start gap-3">
                   <div className="mt-1">
                     {isAnswered ? (
                       <CheckCircle2
                         size={19}
-                        className="text-emerald-600"
+                        className="text-[#788873]"
                       />
                     ) : (
                       <Circle
@@ -450,12 +450,12 @@ function Completion() {
 
                   <div className="flex-1">
                     <div className="flex items-center justify-between gap-3 mb-3">
-                      <span className="text-xs font-medium text-neutral-400">
+                      <span className="text-xs font-medium text-[#96958D]">
                         QUESTION {String(index + 1).padStart(2, "0")}
                       </span>
 
                       {item.priority && (
-                        <span className="text-xs text-neutral-500 capitalize">
+                        <span className="text-xs text-[#85857D] capitalize">
                           {item.priority} priority
                         </span>
                       )}
@@ -475,7 +475,7 @@ function Completion() {
                           )
                         }
                         disabled={isCompleted}
-                        className="w-full mt-5 border border-neutral-200 rounded-lg px-4 py-3 text-sm bg-white outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-100 disabled:bg-neutral-50"
+                        className="w-full mt-5 border border-[#EAE8E1] rounded-xl px-4 py-3.5 text-sm bg-[#FBFCFA] outline-none focus:border-[#899783] focus:ring-2 focus:ring-[#E8EDE4] disabled:bg-[#F7F8F5]"
                       >
                         <option value="">
                           Select an answer
@@ -503,11 +503,11 @@ function Completion() {
                         maxLength={5000}
                         rows={3}
                         placeholder="Write your answer here..."
-                        className="w-full mt-5 border border-neutral-200 rounded-lg px-4 py-3 text-sm resize-y outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-100 disabled:bg-neutral-50"
+                        className="w-full mt-5 border border-[#EAE8E1] rounded-xl px-4 py-3.5 text-sm resize-y bg-[#FBFCFA] outline-none focus:border-[#899783] focus:ring-2 focus:ring-[#E8EDE4] disabled:bg-[#F7F8F5]"
                       />
                     )}
 
-                    <div className="text-right text-xs text-neutral-400 mt-2">
+                    <div className="text-right text-xs text-[#96958D] mt-2">
                       {String(answers[item._id] || "").length}/5000
                     </div>
                   </div>
@@ -517,12 +517,12 @@ function Completion() {
           })}
         </div>
 
-        <section className="mt-7 bg-white border border-neutral-200 rounded-xl p-6">
+        <section className="mt-7 bg-white border border-[#EAE8E1] rounded-2xl p-7 shadow-[0_8px_30px_rgba(45,50,40,0.035)]">
           {isCompleted ? (
             <div>
               <div className="flex items-center gap-3">
                 <CheckCircle2
-                  className="text-emerald-600"
+                  className="text-[#788873]"
                   size={25}
                 />
 
@@ -531,7 +531,7 @@ function Completion() {
                     Clarification completed!
                   </h3>
 
-                  <p className="text-sm text-neutral-500 mt-1">
+                  <p className="text-sm text-[#85857D] mt-1">
                     Your answers have been submitted successfully.
                   </p>
                 </div>
@@ -542,7 +542,7 @@ function Completion() {
                   Your project brief is ready to generate.
                 </h3>
 
-                <p className="text-sm text-neutral-500 mt-2">
+                <p className="text-sm text-[#85857D] mt-2">
                   We'll combine your original request, project analysis,
                   and clarification answers into a structured project brief.
                 </p>
@@ -550,7 +550,7 @@ function Completion() {
                 <button
                   onClick={handleGenerateBrief}
                   disabled={generating}
-                  className="w-full mt-5 flex items-center justify-center gap-2 bg-violet-600 text-white rounded-lg px-5 py-3 text-sm font-medium hover:bg-violet-700 disabled:opacity-50"
+                  className="w-full mt-5 flex items-center justify-center gap-2 bg-[#899783] text-white rounded-xl px-5 py-3.5 text-sm font-semibold hover:bg-[#74836E] disabled:opacity-50"
                 >
                   {generating ? (
                     <LoaderCircle
@@ -573,7 +573,7 @@ function Completion() {
                 Ready to complete?
               </h3>
 
-              <p className="text-sm text-neutral-500 mt-2">
+              <p className="text-sm text-[#85857D] mt-2">
                 Save your answers before marking the clarification
                 process as completed.
               </p>
@@ -582,7 +582,7 @@ function Completion() {
                 <button
                   onClick={handleSave}
                   disabled={saving || finishing}
-                  className="flex-1 flex items-center justify-center gap-2 border border-neutral-200 rounded-lg px-5 py-3 text-sm font-medium hover:bg-neutral-50 disabled:opacity-50"
+                  className="flex-1 flex items-center justify-center gap-2 border border-[#EAE8E1] rounded-xl px-5 py-3.5 text-sm font-semibold hover:bg-[#F7F8F5] disabled:opacity-50"
                 >
                   {saving ? (
                     <LoaderCircle
@@ -604,7 +604,7 @@ function Completion() {
                     totalQuestions === 0 ||
                     answeredCount !== totalQuestions
                   }
-                  className="flex-1 flex items-center justify-center gap-2 bg-violet-600 text-white rounded-lg px-5 py-3 text-sm font-medium hover:bg-violet-700 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="flex-1 flex items-center justify-center gap-2 bg-[#899783] text-white rounded-xl px-5 py-3.5 text-sm font-semibold hover:bg-[#74836E] disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {finishing ? (
                     <LoaderCircle
@@ -627,7 +627,7 @@ function Completion() {
         {isCompleted && (
           <button
             onClick={() => navigate("/dashboard")}
-            className="w-full mt-4 border border-neutral-200 bg-white text-neutral-700 rounded-lg py-3 text-sm font-medium hover:bg-neutral-50"
+            className="w-full mt-4 border border-[#EAE8E1] bg-white text-neutral-700 rounded-xl py-3.5 text-sm font-semibold hover:bg-[#F7F8F5]"
           >
             Return to dashboard
           </button>
