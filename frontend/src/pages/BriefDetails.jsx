@@ -80,7 +80,7 @@ function addPDFSection(doc, title, content, y) {
     y = 20;
   }
 
-  doc.setFillColor(245, 243, 255);
+  doc.setFillColor(239, 243, 236);
   doc.roundedRect(
     margin,
     y - 5,
@@ -91,7 +91,7 @@ function addPDFSection(doc, title, content, y) {
     "F"
   );
 
-  doc.setTextColor(91, 63, 190);
+  doc.setTextColor(103, 121, 96);
   doc.setFont("helvetica", "bold");
   doc.setFontSize(11);
   doc.text(title, margin + 4, y + 2.5);
@@ -149,7 +149,7 @@ function generateBriefPDF(brief) {
   let y = 20;
 
   // Brand header
-  doc.setFillColor(91, 63, 190);
+  doc.setFillColor(125, 143, 117);
   doc.roundedRect(margin, y, contentWidth, 22, 3, 3, "F");
 
   doc.setTextColor(255, 255, 255);
@@ -347,9 +347,9 @@ function generateBriefPDF(brief) {
 
 function BriefSection({ title, icon: Icon, children }) {
   return (
-    <section className="rounded-xl border border-[#E5E5E5] bg-white p-6">
-      <div className="mb-5 flex items-center gap-2">
-        {Icon && <Icon size={20} className="text-violet-600" />}
+    <section className="rounded-2xl border border-[#EAE8E1] bg-white p-7 shadow-[0_8px_30px_rgba(45,50,40,0.035)]">
+      <div className="mb-5 flex items-center gap-3">
+        {Icon && <Icon size={20} className="text-[#788873]" />}
         <h2 className="font-semibold">{title}</h2>
       </div>
 
@@ -360,19 +360,19 @@ function BriefSection({ title, icon: Icon, children }) {
 
 function ItemList({ items, emptyMessage = "No information available." }) {
   if (!items || items.length === 0) {
-    return <p className="text-sm text-gray-500">{emptyMessage}</p>;
+    return <p className="text-sm text-[#85857D]">{emptyMessage}</p>;
   }
 
   return (
-    <ul className="space-y-3">
+    <ul className="space-y-3.5">
       {items.map((item, index) => (
         <li
           key={item?._id || index}
-          className="flex items-start gap-3 text-sm leading-6 text-gray-600"
+          className="flex items-start gap-3 rounded-xl bg-[#F8F9F6] px-4 py-3.5 text-sm leading-6 text-[#62655D]"
         >
           <CheckCircle2
             size={17}
-            className="mt-1 shrink-0 text-green-600"
+            className="mt-1 shrink-0 text-[#899783]"
           />
           <span>{formatItem(item)}</span>
         </li>
@@ -390,9 +390,9 @@ function EditField({
 }) {
   return (
     <div>
-      <label className="mb-2 block text-sm font-medium text-gray-700">
+      <label className="mb-2 block text-sm font-semibold text-[#55584F]">
         {label}
-        {required && <span className="ml-1 text-red-500">*</span>}
+        {required && <span className="ml-1 text-[#A4776D]">*</span>}
       </label>
 
       <textarea
@@ -400,7 +400,7 @@ function EditField({
         onChange={(event) => onChange(event.target.value)}
         rows={rows}
         required={required}
-        className="w-full resize-y rounded-lg border border-gray-200 bg-white px-4 py-3 text-sm leading-6 outline-none transition placeholder:text-gray-400 focus:border-violet-500 focus:ring-2 focus:ring-violet-100"
+        className="w-full resize-y rounded-xl border border-[#EAE8E1] bg-[#FBFCFA] px-4 py-3.5 text-sm leading-6 text-[#292B26] outline-none transition placeholder:text-[#A09F96] focus:border-[#899783] focus:ring-2 focus:ring-[#E8EDE4]"
       />
     </div>
   );
@@ -591,8 +591,8 @@ function BriefDetails() {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#FAFAF9]">
-        <div className="flex items-center gap-3 text-gray-500">
+      <div className="flex min-h-screen items-center justify-center bg-[#F8F7F3]">
+        <div className="flex items-center gap-3 text-[#85857D]">
           <LoaderCircle className="animate-spin" size={22} />
           Loading project brief...
         </div>
@@ -604,21 +604,21 @@ function BriefDetails() {
 
   if (!brief) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-[#FAFAF9] px-6 text-center">
-        <FileText size={40} className="mb-4 text-gray-400" />
+      <div className="flex min-h-screen flex-col items-center justify-center bg-[#F8F7F3] px-6 text-center">
+        <FileText size={40} className="mb-4 text-[#96958D]" />
 
         <h1 className="text-xl font-semibold">
           Brief not found
         </h1>
 
-        <p className="mt-2 text-sm text-gray-500">
+        <p className="mt-2 text-sm text-[#85857D]">
           This brief could not be loaded. It may have been deleted or
           may not be available.
         </p>
 
         <Link
           to="/dashboard"
-          className="mt-6 rounded-lg bg-violet-600 px-5 py-3 text-sm font-medium text-white hover:bg-violet-700"
+          className="mt-6 rounded-xl bg-[#899783] px-5 py-3 text-sm font-medium text-white hover:bg-[#74836E]"
         >
           Back to Dashboard
         </Link>
@@ -632,21 +632,21 @@ function BriefDetails() {
   // ---------------- MAIN UI ----------------
 
   return (
-    <div className="min-h-screen bg-[#FAFAF9] text-[#171717]">
+    <div className="min-h-screen bg-[#F8F7F3] text-[#292B26]">
 
       {/* HEADER */}
-      <header className="border-b border-[#E5E5E5] bg-white">
+      <header className="border-b border-[#EAE8E1] bg-white">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
           <Link
             to="/dashboard"
-            className="flex items-center gap-2 text-sm text-gray-600 transition hover:text-violet-600"
+            className="flex items-center gap-2 text-sm text-[#696B63] transition hover:text-[#788873]"
           >
             <ArrowLeft size={18} />
             Back to Dashboard
           </Link>
 
           <Link to="/" className="text-xl font-bold tracking-tight">
-            BriefReady<span className="text-violet-600">.</span>
+            BriefReady<span className="text-[#788873]">.</span>
           </Link>
         </div>
       </header>
@@ -658,15 +658,15 @@ function BriefDetails() {
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4 backdrop-blur-sm">
             <div className="w-full max-w-md rounded-2xl bg-white p-7 shadow-2xl">
 
-              <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-green-50">
-                <Send size={22} className="text-green-600" />
+              <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-[#EEF2EB]">
+                <Send size={22} className="text-[#788873]" />
               </div>
 
-              <h2 className="text-xl font-semibold text-gray-900">
+              <h2 className="text-xl font-semibold text-[#292B26]">
                 Submit project brief?
               </h2>
 
-              <p className="mt-3 text-sm leading-6 text-gray-500">
+              <p className="mt-3 text-sm leading-6 text-[#85857D]">
                 Your project brief will be submitted for review.
                 Once submitted, you will no longer be able to edit it.
               </p>
@@ -675,7 +675,7 @@ function BriefDetails() {
                 <button
                   onClick={() => setShowSubmitConfirm(false)}
                   disabled={submitting}
-                  className="rounded-lg border border-gray-200 px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50"
+                  className="rounded-xl border border-[#EAE8E1] px-4 py-2.5 text-sm font-medium text-[#55584F] hover:bg-[#F7F8F5] disabled:opacity-50"
                 >
                   Cancel
                 </button>
@@ -683,7 +683,7 @@ function BriefDetails() {
                 <button
                   onClick={handleSubmitForReview}
                   disabled={submitting}
-                  className="inline-flex items-center gap-2 rounded-lg bg-green-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-green-700 disabled:opacity-60"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#899783] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#74836E] disabled:opacity-60"
                 >
                   {submitting ? (
                     <LoaderCircle size={16} className="animate-spin" />
@@ -701,24 +701,24 @@ function BriefDetails() {
         )}
 
         {/* PROJECT HEADING */}
-        <section className="rounded-2xl border border-[#E5E5E5] bg-white p-7 sm:p-9">
+        <section className="relative overflow-hidden rounded-2xl border border-[#EAE8E1] bg-white p-7 sm:p-9 shadow-[0_12px_40px_rgba(45,50,40,0.045)]"><div className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-[#E9EEE5]/70 blur-3xl" />
 
           <div className="mb-4 flex flex-wrap items-center gap-3">
-            <span className="flex items-center gap-2 rounded-full bg-violet-50 px-3 py-1.5 text-xs font-medium text-violet-700">
+            <span className="flex items-center gap-2 rounded-full bg-[#EEF2EB] px-3 py-1.5 text-xs font-medium text-[#788873]">
               <FileText size={14} />
               PROJECT BRIEF
             </span>
 
-            <span className="rounded-full bg-gray-100 px-3 py-1.5 text-xs capitalize text-gray-600">
+            <span className="rounded-full bg-[#F2F2ED] px-3 py-1.5 text-xs capitalize text-[#696B63]">
               {brief.status?.replaceAll("_", " ") || "Draft"}
             </span>
           </div>
 
-          <h1 className="text-3xl font-semibold tracking-tight">
+          <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight leading-tight font-display">
             {brief.title}
           </h1>
 
-          <p className="mt-4 text-sm leading-7 text-gray-600">
+          <p className="mt-4 text-sm leading-7 text-[#696B63]">
             {brief.summary}
           </p>
 
@@ -729,7 +729,7 @@ function BriefDetails() {
               <>
                 <button
                   onClick={startEditing}
-                  className="inline-flex items-center gap-2 rounded-lg bg-violet-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-violet-700"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#899783] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#74836E]"
                 >
                   <Pencil size={17} />
                   Edit Brief
@@ -737,7 +737,7 @@ function BriefDetails() {
 
                 <button
                   onClick={() => setShowSubmitConfirm(true)}
-                  className="inline-flex items-center gap-2 rounded-lg bg-green-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-green-700"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#899783] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#74836E]"
                 >
                   <Send size={17} />
                   Submit for Review
@@ -748,7 +748,7 @@ function BriefDetails() {
             <button
               onClick={handleDownloadPDF}
               disabled={downloading}
-              className="inline-flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-5 py-3 text-sm font-semibold text-gray-700 transition hover:bg-gray-50 disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-xl border border-[#EAE8E1] bg-white px-5 py-3 text-sm font-semibold text-[#55584F] transition hover:bg-[#F7F8F5] disabled:opacity-60"
             >
               {downloading ? (
                 <LoaderCircle size={17} className="animate-spin" />
@@ -761,7 +761,7 @@ function BriefDetails() {
           </div>
 
           {!isDraft && (
-            <p className="mt-3 text-xs text-gray-400">
+            <p className="mt-3 text-xs text-[#96958D]">
               This brief is no longer in draft status, so editing and submission are disabled.
             </p>
           )}
@@ -772,16 +772,16 @@ function BriefDetails() {
         {editing ? (
           <form onSubmit={handleSave} className="space-y-6">
 
-            <section className="rounded-xl border border-violet-200 bg-violet-50/60 p-5">
+            <section className="rounded-xl border border-[#DDE5D8] bg-[#EEF2EB]/60 p-5">
               <div className="flex items-center gap-2">
-                <Pencil size={19} className="text-violet-600" />
+                <Pencil size={19} className="text-[#788873]" />
 
-                <h2 className="font-semibold text-violet-900">
+                <h2 className="font-semibold text-[#3F4B3B]">
                   Edit your project brief
                 </h2>
               </div>
 
-              <p className="mt-2 text-sm text-violet-800/80">
+              <p className="mt-2 text-sm text-[#64715F]">
                 For list fields, write one item per line.
                 Your original AI analysis and requirements will remain unchanged.
               </p>
@@ -882,13 +882,13 @@ function BriefDetails() {
             </BriefSection>
 
             {/* SAVE AND CANCEL */}
-            <div className="flex flex-wrap justify-end gap-3 rounded-xl border border-[#E5E5E5] bg-white p-5">
+            <div className="flex flex-wrap justify-end gap-3 rounded-xl border border-[#EAE8E1] bg-white p-5">
 
               <button
                 type="button"
                 onClick={() => setEditing(false)}
                 disabled={saving}
-                className="inline-flex items-center gap-2 rounded-lg border border-gray-200 px-5 py-3 text-sm font-medium text-gray-700 transition hover:bg-gray-50 disabled:opacity-60"
+                className="inline-flex items-center gap-2 rounded-xl border border-[#EAE8E1] px-5 py-3 text-sm font-medium text-[#55584F] transition hover:bg-[#F7F8F5] disabled:opacity-60"
               >
                 <X size={17} />
                 Cancel
@@ -897,7 +897,7 @@ function BriefDetails() {
               <button
                 type="submit"
                 disabled={saving}
-                className="inline-flex items-center gap-2 rounded-lg bg-violet-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-violet-700 disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#899783] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#74836E] disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {saving ? (
                   <LoaderCircle size={17} className="animate-spin" />
@@ -916,7 +916,7 @@ function BriefDetails() {
           <>
             {brief.originalRequest && (
               <BriefSection title="Original project request" icon={FileText}>
-                <p className="whitespace-pre-wrap text-sm leading-7 text-gray-600">
+                <p className="whitespace-pre-wrap text-sm leading-7 text-[#696B63]">
                   {brief.originalRequest}
                 </p>
               </BriefSection>
@@ -927,7 +927,7 @@ function BriefDetails() {
                 <div className="grid gap-6 sm:grid-cols-2">
 
                   <div>
-                    <h3 className="mb-3 text-sm font-semibold text-green-700">
+                    <h3 className="mb-3 text-sm font-semibold text-[#71816B]">
                       Included
                     </h3>
 
@@ -935,7 +935,7 @@ function BriefDetails() {
                   </div>
 
                   <div>
-                    <h3 className="mb-3 text-sm font-semibold text-red-600">
+                    <h3 className="mb-3 text-sm font-semibold text-[#A4776D]">
                       Excluded
                     </h3>
 
@@ -968,13 +968,13 @@ function BriefDetails() {
                   {brief.completionAnswers.map((item, index) => (
                     <div
                       key={item?._id || index}
-                      className="rounded-lg bg-[#FAFAF9] p-4"
+                      className="rounded-xl bg-[#F8F7F3] p-4"
                     >
                       <p className="text-sm font-medium">
                         {item.question || `Question ${index + 1}`}
                       </p>
 
-                      <p className="mt-2 text-sm leading-6 text-gray-600">
+                      <p className="mt-2 text-sm leading-6 text-[#696B63]">
                         {formatItem(item.answer)}
                       </p>
                     </div>
@@ -988,7 +988,7 @@ function BriefDetails() {
                 {Array.isArray(brief.constraints) ? (
                   <ItemList items={brief.constraints} />
                 ) : (
-                  <p className="whitespace-pre-wrap text-sm leading-7 text-gray-600">
+                  <p className="whitespace-pre-wrap text-sm leading-7 text-[#696B63]">
                     {formatItem(brief.constraints)}
                   </p>
                 )}
@@ -997,7 +997,7 @@ function BriefDetails() {
 
             {brief.timeline && (
               <BriefSection title="Project timeline">
-                <p className="whitespace-pre-wrap text-sm leading-7 text-gray-600">
+                <p className="whitespace-pre-wrap text-sm leading-7 text-[#696B63]">
                   {formatItem(brief.timeline)}
                 </p>
               </BriefSection>
@@ -1005,7 +1005,7 @@ function BriefDetails() {
 
             {brief.budget && (
               <BriefSection title="Project budget">
-                <p className="whitespace-pre-wrap text-sm leading-7 text-gray-600">
+                <p className="whitespace-pre-wrap text-sm leading-7 text-[#696B63]">
                   {formatItem(brief.budget)}
                 </p>
               </BriefSection>
@@ -1018,7 +1018,7 @@ function BriefDetails() {
           <div className="flex justify-center pb-8 pt-2">
             <Link
               to="/dashboard"
-              className="rounded-lg border border-[#E5E5E5] bg-white px-5 py-3 text-sm font-medium transition hover:bg-gray-50"
+              className="rounded-xl border border-[#EAE8E1] bg-white px-5 py-3 text-sm font-medium transition hover:bg-[#F7F8F5]"
             >
               Back to Dashboard
             </Link>
