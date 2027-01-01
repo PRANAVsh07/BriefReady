@@ -714,7 +714,7 @@ function BriefDetails() {
 
       {/* HEADER */}
       <header data-brief-reveal className="sticky top-0 z-40 border-b border-[#EAE8E1]/80 bg-white/90 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 sm:py-4">
           <Link
             to="/dashboard"
             className="flex items-center gap-2 text-sm text-[#696B63] transition hover:text-[#788873]"
@@ -729,7 +729,7 @@ function BriefDetails() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-4xl space-y-7 px-6 py-10 sm:py-14">
+      <main className="mx-auto max-w-4xl space-y-6 px-4 py-7 sm:space-y-7 sm:px-6 sm:py-14">
 
         {/* SUBMISSION CONFIRMATION MODAL */}
         {showSubmitConfirm && (
@@ -749,7 +749,7 @@ function BriefDetails() {
                 Once submitted, you will no longer be able to edit it.
               </p>
 
-              <div className="mt-7 flex justify-end gap-3">
+              <div className="mt-7 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
                 <button
                   onClick={() => setShowSubmitConfirm(false)}
                   disabled={submitting}
@@ -779,7 +779,7 @@ function BriefDetails() {
         )}
 
         {/* PROJECT HEADING */}
-        <section data-brief-reveal className="brief-cover relative overflow-hidden rounded-[28px] border border-[#E2E5DC] bg-white p-7 sm:p-10 shadow-[0_18px_55px_rgba(45,50,40,0.065)]"><div className="brief-cover-orb pointer-events-none absolute -right-16 -top-24 h-80 w-80 rounded-full bg-[#E9EEE5]/80 blur-3xl" /><div className="pointer-events-none absolute -bottom-24 left-1/3 h-48 w-48 rounded-full bg-[#F3F0E6] blur-3xl" />
+        <section data-brief-reveal className="brief-cover relative overflow-hidden rounded-[24px] border border-[#E2E5DC] bg-white p-5 sm:rounded-[28px] sm:p-10 shadow-[0_18px_55px_rgba(45,50,40,0.065)]"><div className="brief-cover-orb pointer-events-none absolute -right-16 -top-24 h-80 w-80 rounded-full bg-[#E9EEE5]/80 blur-3xl" /><div className="pointer-events-none absolute -bottom-24 left-1/3 h-48 w-48 rounded-full bg-[#F3F0E6] blur-3xl" />
 
           <div className="relative mb-7 flex flex-wrap items-center gap-3">
             <span className="flex items-center gap-2 rounded-full bg-[#EEF2EB] px-3 py-1.5 text-xs font-medium text-[#788873]">
@@ -793,7 +793,7 @@ function BriefDetails() {
           </div>
 
           <p className="relative mb-3 text-[10px] font-bold uppercase tracking-[0.22em] text-[#899783]">A clearer way to move forward</p>
-          <h1 className="relative max-w-3xl text-3xl sm:text-[42px] font-bold tracking-[-0.04em] leading-[1.12] font-display">
+          <h1 className="relative max-w-3xl break-words text-3xl font-bold tracking-[-0.04em] leading-[1.12] font-display sm:text-[42px]">
             {brief.title}
           </h1>
 
@@ -801,7 +801,7 @@ function BriefDetails() {
             {brief.summary}
           </p>
 
-          <div className="relative mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <div className="relative mt-8 grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">
             <div className="rounded-2xl border border-[#EAEDE6] bg-[#F8FAF6] p-4"><p className="text-2xl font-bold tracking-tight text-[#3F4B3B]">{Array.isArray(brief.deliverables) ? brief.deliverables.length : 0}</p><p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#85857D]">Deliverables</p></div>
             <div className="rounded-2xl border border-[#EAEDE6] bg-[#F8FAF6] p-4"><p className="text-2xl font-bold tracking-tight text-[#3F4B3B]">{Array.isArray(brief.requirements) ? brief.requirements.length : 0}</p><p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#85857D]">Requirements</p></div>
             <div className="rounded-2xl border border-[#EEE7DF] bg-[#FBF8F3] p-4"><p className="text-2xl font-bold tracking-tight text-[#8C7660]">{Array.isArray(brief.ambiguities) ? brief.ambiguities.length : 0}</p><p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#958779]">Open points</p></div>
@@ -809,13 +809,13 @@ function BriefDetails() {
           </div>
 
           {/* ACTION BUTTONS */}
-          <div className="mt-7 flex flex-wrap gap-3 border-t border-gray-100 pt-6">
+          <div className="mt-7 flex flex-col gap-3 border-t border-gray-100 pt-6 sm:flex-row sm:flex-wrap">
 
             {isDraft && !editing && (
               <>
                 <button
                   onClick={startEditing}
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#899783] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#74836E]"
+                  className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#899783] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#74836E] sm:w-auto"
                 >
                   <Pencil size={17} />
                   Edit Brief
@@ -834,7 +834,7 @@ function BriefDetails() {
             <button
               onClick={handleDownloadPDF}
               disabled={downloading}
-              className="inline-flex items-center gap-2 rounded-xl border border-[#EAE8E1] bg-white px-5 py-3 text-sm font-semibold text-[#55584F] transition hover:bg-[#F7F8F5] disabled:opacity-60"
+              className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-[#EAE8E1] bg-white px-5 py-3 text-sm font-semibold text-[#55584F] transition hover:bg-[#F7F8F5] disabled:opacity-60 sm:w-auto"
             >
               {downloading ? (
                 <LoaderCircle size={17} className="animate-spin" />
@@ -968,7 +968,7 @@ function BriefDetails() {
             </BriefSection>
 
             {/* SAVE AND CANCEL */}
-            <div className="flex flex-wrap justify-end gap-3 rounded-xl border border-[#EAE8E1] bg-white p-5">
+            <div className="flex flex-col-reverse gap-3 rounded-xl border border-[#EAE8E1] bg-white p-4 sm:flex-row sm:justify-end sm:p-5">
 
               <button
                 type="button"
@@ -1000,8 +1000,8 @@ function BriefDetails() {
           /* ---------------- VIEW MODE ---------------- */
 
           <>
-            <div className="brief-document-sheet overflow-hidden rounded-[26px] border border-[#E7E5DC] bg-white shadow-[0_20px_60px_rgba(45,50,40,0.055)]">
-              <div className="flex items-center justify-between border-b border-[#EAE8E1] bg-[#FCFCFA] px-6 py-4 sm:px-10">
+            <div className="brief-document-sheet min-w-0 overflow-hidden rounded-[22px] border border-[#E7E5DC] bg-white shadow-[0_20px_60px_rgba(45,50,40,0.055)] sm:rounded-[26px]">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EAE8E1] bg-[#FCFCFA] px-4 py-4 sm:px-10">
                 <div className="flex items-center gap-2 text-xs font-semibold tracking-[0.13em] text-[#788873]"><FileText size={15} /> PROJECT DOCUMENT</div>
                 <span className="text-[11px] font-medium text-[#9A9A8F]">BRIEFREADY · {new Date().getFullYear()}</span>
               </div>
