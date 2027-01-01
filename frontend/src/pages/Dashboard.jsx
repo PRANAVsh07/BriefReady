@@ -304,7 +304,7 @@ function ProjectCard({ project }) {
   const progress = getProjectProgress(project.status);
 
   return (
-    <article className={`group relative isolate rounded-2xl border p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_14px_36px_-18px_rgba(57,68,49,0.32)] before:pointer-events-none before:absolute before:-inset-3 before:-z-10 before:rounded-[28px] before:opacity-0 before:blur-2xl before:transition-opacity before:duration-300 hover:before:opacity-100 sm:p-6 ${completed ? "border-[#e3e9df] bg-[#fdfefc] hover:border-[#cbd8c5] before:bg-[#c4d2bd]/40" : "border-[#e9e8e1] bg-white hover:border-[#cbd4c4] before:bg-[#aebba5]/45"}`}>
+    <article className={`group relative rounded-2xl border p-5 shadow-[0_1px_3px_rgba(41,45,38,0.04)] transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:shadow-[0_6px_18px_rgba(41,45,38,0.07)] sm:p-6 ${completed ? "border-[#e3e9df] bg-[#fdfefc] hover:border-[#cbd8c5]" : "border-[#e9e8e1] bg-white hover:border-[#cbd4c4]"}`}>
       <div className="flex items-start justify-between gap-4">
         <div className="flex min-w-0 items-center gap-3">
           <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
@@ -537,7 +537,7 @@ function RecentActivity({ briefs }) {
                   )}
                 </div>
 
-                <div className="mb-3 min-w-0 flex-1 rounded-xl border border-transparent px-4 py-3 transition-colors duration-200 group-hover:border-[#efeee8] group-hover:bg-[#fcfcfa]">
+                <div className="mb-3 min-w-0 flex-1 rounded-xl border border-transparent px-4 py-3 transition-colors duration-200 group-hover:border-[#e8ece3] group-hover:bg-[#fafbf8]">
                   <div className="flex flex-col justify-between gap-1.5 sm:flex-row sm:items-start">
                     <div className="min-w-0">
                       <p className="text-[13px] font-semibold text-[#454940]">{details.label}</p>
