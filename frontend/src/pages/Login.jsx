@@ -207,11 +207,11 @@ export default function Login() {
 
       {/* Right Side */}
       <div className="flex min-h-screen items-center justify-center px-6 py-12 sm:px-10 lg:bg-[#F8F7F3] xl:px-16">
-        <div className="login-panel w-full max-w-[420px] rounded-[28px] border border-[#EAE8E1] bg-white px-7 py-9 shadow-[0_24px_80px_rgba(44,48,39,0.055)] sm:px-10 sm:py-11">
+        <div className="login-panel w-full max-w-[420px] rounded-[24px] border border-[#EAE8E1] bg-white px-5 py-7 shadow-[0_24px_80px_rgba(44,48,39,0.055)] sm:rounded-[28px] sm:px-10 sm:py-11">
 
           <Link
             to="/"
-            className="mb-10 inline-flex items-center gap-2 text-sm font-medium text-[#85857D] transition hover:text-[#788873]"
+            className="mb-8 inline-flex min-h-10 items-center gap-2 text-sm font-medium text-[#85857D] transition hover:text-[#788873]"
           >
             <ArrowLeft size={16} />
             Back to home
@@ -222,7 +222,7 @@ export default function Login() {
               Welcome back
             </p>
 
-            <h2 className="font-display mt-3 text-3xl font-semibold tracking-[-0.035em] text-[#292B26]">
+            <h2 className="font-display mt-3 text-2xl font-semibold sm:text-3xl tracking-[-0.035em] text-[#292B26]">
               Log in to BriefReady
             </h2>
 
@@ -250,7 +250,7 @@ export default function Login() {
                   placeholder="you@example.com"
                   autoComplete="email"
                   required
-                  className="h-12 w-full bg-transparent text-sm outline-none placeholder:text-[#B0B5AA]"
+                  className="h-12 min-w-0 w-full bg-transparent text-sm outline-none placeholder:text-[#B0B5AA]"
                 />
               </div>
             </div>
@@ -278,7 +278,7 @@ export default function Login() {
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="text-[#B0B5AA] hover:text-[#55594F]"
+                  className="shrink-0 rounded-lg p-2 text-[#B0B5AA] transition hover:bg-[#f1f3ed] hover:text-[#55594F]"
                   aria-label={showPassword ? "Hide password" : "Show password"}
                 >
                   {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
@@ -289,7 +289,7 @@ export default function Login() {
             <button
               type="submit"
               disabled={submitting}
-              className="primary-button w-full justify-center rounded-xl bg-[#899783] py-3.5 text-white shadow-[0_8px_18px_rgba(120,136,115,0.18)] transition hover:bg-[#74836F] disabled:cursor-not-allowed disabled:opacity-60"
+              className="primary-button min-h-12 w-full justify-center rounded-xl bg-[#899783] py-3.5 text-white shadow-[0_8px_18px_rgba(120,136,115,0.18)] transition hover:bg-[#74836F] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {submitting ? "Logging in..." : "Log in to your account"}
               {!submitting && <ArrowRight size={17} />}
