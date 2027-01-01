@@ -304,17 +304,17 @@ function ProjectCard({ project }) {
   const progress = getProjectProgress(project.status);
 
   return (
-    <article className="group relative isolate rounded-2xl border border-[#e9e8e1] bg-white p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#cbd4c4] hover:shadow-[0_14px_36px_-18px_rgba(57,68,49,0.32)] before:pointer-events-none before:absolute before:-inset-3 before:-z-10 before:rounded-[28px] before:bg-[#aebba5]/45 before:opacity-0 before:blur-2xl before:transition-opacity before:duration-300 hover:before:opacity-100 sm:p-6">
+    <article className={`group relative isolate rounded-2xl border p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_14px_36px_-18px_rgba(57,68,49,0.32)] before:pointer-events-none before:absolute before:-inset-3 before:-z-10 before:rounded-[28px] before:opacity-0 before:blur-2xl before:transition-opacity before:duration-300 hover:before:opacity-100 sm:p-6 ${completed ? "border-[#e3e9df] bg-[#fdfefc] hover:border-[#cbd8c5] before:bg-[#c4d2bd]/40" : "border-[#e9e8e1] bg-white hover:border-[#cbd4c4] before:bg-[#aebba5]/45"}`}>
       <div className="flex items-start justify-between gap-4">
         <div className="flex min-w-0 items-center gap-3">
           <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
             completed ? "bg-emerald-50 text-emerald-700" : "bg-[#f1f3ed] text-[#71816b]"
           }`}>
-            <FileText size={19} strokeWidth={1.8} />
+            {completed ? <CheckCircle2 size={19} strokeWidth={1.8} /> : <FileText size={19} strokeWidth={1.8} />}
           </div>
           <div className="min-w-0">
             <p className="mb-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#a0a197]">
-              Project brief
+              {completed ? "Final brief" : "Project brief"}
             </p>
             <span className={`inline-flex items-center rounded-full px-2.5 py-1 text-[10px] font-semibold ring-1 ring-inset ${getStatusStyle(project.status)}`}>
               {getStatusLabel(project.status)}
@@ -336,7 +336,7 @@ function ProjectCard({ project }) {
       <div className="mt-5">
         <div className="mb-2 flex items-center justify-between">
           <span className="text-[11px] font-medium text-[#92938a]">Workflow progress</span>
-          <span className="text-[11px] font-semibold text-[#71816b]">{progress === 100 ? "Complete" : "In progress"}</span>
+          <span className="text-[11px] font-semibold text-[#71816b]">{completed ? "Ready to use" : "In progress"}</span>
         </div>
         <div className="h-1.5 overflow-hidden rounded-full bg-[#f0f0eb]">
           <div
