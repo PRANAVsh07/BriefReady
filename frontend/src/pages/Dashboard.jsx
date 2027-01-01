@@ -728,7 +728,9 @@ function Dashboard() {
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           className="rounded-xl border border-[#e9e8e1] bg-white p-2.5 text-[#55594f] shadow-sm transition-colors hover:bg-[#f1f3ed]"
-          aria-label={mobileMenuOpen ? "Close navigation" : "Open navigation"}\n          aria-expanded={mobileMenuOpen}\n          aria-controls="dashboard-sidebar"
+          aria-label={mobileMenuOpen ? "Close navigation" : "Open navigation"}
+          aria-expanded={mobileMenuOpen}
+          aria-controls="dashboard-sidebar"
         >
           {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
         </button>
