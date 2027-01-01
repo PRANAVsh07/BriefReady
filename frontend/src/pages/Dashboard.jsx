@@ -1127,7 +1127,7 @@ function Dashboard() {
               />
 
               {ongoingProjects.length === 0 ? (
-                <div className="rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-12 text-center">
+                <div className="rounded-2xl border border-dashed border-[#dedfd6] bg-white px-6 py-12 text-center">
                   <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#edf1e9] text-[#71816b]">
                     <ClipboardList size={27} />
                   </div>
@@ -1193,7 +1193,7 @@ function Dashboard() {
                 title="Recent briefs"
                 subtitle="Access your generated project documents."
                 action={
-                  <span className="rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-600">
+                  <span className="rounded-lg border border-[#e9e8e1] bg-white px-3 py-1.5 text-xs font-semibold text-[#777970]">
                     {briefs.length} total
                   </span>
                 }
@@ -1213,7 +1213,7 @@ function Dashboard() {
                   </p>
                   <Link
                     to="/new-brief"
-                    className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#71816b] hover:text-violet-900"
+                    className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#71816b] hover:text-[#53634d]"
                   >
                     Create your first brief <ArrowUpRight size={16} />
                   </Link>
@@ -1226,38 +1226,39 @@ function Dashboard() {
                       key={brief._id}
                       className="group block rounded-2xl outline-none focus:ring-2 focus:ring-[#899783] focus:ring-offset-2"
                     >
-                      <article className="h-full rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition-all duration-300 group-hover:-translate-y-1 group-hover:border-[#cbd4c4] group-hover:shadow-xl group-hover:shadow-[#899783]/10">
-                        <div className="mb-5 flex items-center justify-between">
-                          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#edf1e9] text-[#71816b] transition-transform group-hover:scale-110">
-                            <FileText size={21} />
+                      <article className="relative h-full overflow-hidden rounded-2xl border border-[#e9e8e1] bg-white p-5 transition-all duration-300 group-hover:-translate-y-1 group-hover:border-[#cbd4c4] group-hover:shadow-[0_16px_38px_-20px_rgba(57,68,49,0.28)] sm:p-6">
+                        <div className="mb-6 flex items-start justify-between gap-3">
+                          <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#e8ece3] bg-[#f3f5f0] text-[#71816b] transition-all duration-300 group-hover:scale-105 group-hover:bg-[#eaf0e5]">
+                            <FileText size={20} strokeWidth={1.7} />
                           </div>
-                          <span className={`rounded-full px-3 py-1.5 text-[10px] font-bold capitalize ring-1 ring-inset ${
+                          <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[10px] font-semibold capitalize ring-1 ring-inset ${
                             brief.status === "approved"
                               ? "bg-emerald-50 text-emerald-700 ring-emerald-200"
                               : brief.status === "under_review"
                                 ? "bg-amber-50 text-amber-700 ring-amber-200"
-                                : "bg-slate-100 text-slate-600 ring-slate-200"
+                                : "bg-[#f5f5f1] text-[#777970] ring-[#e9e8e1]"
                           }`}>
+                            <span className={`h-1.5 w-1.5 rounded-full ${
+                              brief.status === "approved" ? "bg-emerald-500" : brief.status === "under_review" ? "bg-amber-500" : "bg-[#a0a197]"
+                            }`} />
                             {brief.status?.replaceAll("_", " ") || "Draft"}
                           </span>
                         </div>
 
-                        <h3 className="line-clamp-1 font-bold text-slate-900 transition-colors group-hover:text-[#71816b]">
+                        <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.14em] text-[#a0a197]">Project document</p>
+                        <h3 className="line-clamp-1 text-[15px] font-semibold tracking-tight text-[#292c26] transition-colors group-hover:text-[#65775f]">
                           {brief.title || "Untitled Brief"}
                         </h3>
 
-                        <p className="mt-2 line-clamp-3 min-h-[66px] text-sm leading-6 text-[#85867d]">
+                        <p className="mt-2 line-clamp-3 min-h-[66px] text-[13px] leading-[1.7] text-[#85867d]">
                           {brief.summary || "No summary available."}
                         </p>
 
-                        <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4">
-                          <span className="text-xs font-bold text-[#71816b]">
-                            View project brief
+                        <div className="mt-6 flex items-center justify-between border-t border-[#f0efe9] pt-4">
+                          <span className="text-[12px] font-semibold text-[#71816b]">Open project brief</span>
+                          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#f3f5f0] text-[#71816b] transition-all duration-300 group-hover:translate-x-0.5 group-hover:bg-[#71816b] group-hover:text-white">
+                            <ArrowUpRight size={15} />
                           </span>
-                          <ArrowUpRight
-                            size={17}
-                            className="text-[#92938a] transition-transform group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-[#71816b]"
-                          />
                         </div>
                       </article>
                     </Link>
