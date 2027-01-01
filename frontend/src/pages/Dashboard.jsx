@@ -97,7 +97,7 @@ function getStatusStyle(status) {
     case "pending_review":
       return "bg-amber-50 text-amber-700 ring-amber-200";
     case "in_progress":
-      return "bg-violet-50 text-violet-700 ring-violet-200";
+      return "bg-[#f2f4ef] text-[#71816b] ring-[#dfe5d9]";
     case "completed":
       return "bg-sky-50 text-sky-700 ring-sky-200";
     case "brief_generated":
@@ -177,7 +177,7 @@ function getActivityDetails(action) {
         label: "Brief created",
         description: "A new project brief was generated.",
         icon: <FileText size={17} />,
-        style: "bg-violet-100 text-violet-700",
+        style: "bg-[#edf1e9] text-[#71816b]",
       };
     case "submitted_for_review":
       return {
@@ -208,13 +208,13 @@ function SectionHeading({ icon, title, subtitle, action }) {
     <div className="mb-5 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
       <div>
         <div className="flex items-center gap-2">
-          <span className="text-violet-600">{icon}</span>
+          <span className="text-[#71816b]">{icon}</span>
           <h2 className="text-lg font-bold tracking-tight text-slate-900">
             {title}
           </h2>
         </div>
         {subtitle && (
-          <p className="mt-1 text-sm text-slate-500">{subtitle}</p>
+          <p className="mt-1 text-sm text-[#85867d]">{subtitle}</p>
         )}
       </div>
       {action}
@@ -224,10 +224,10 @@ function SectionHeading({ icon, title, subtitle, action }) {
 
 function StatCard({ title, value, description, icon, iconStyle, trend }) {
   return (
-    <article className="group relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-violet-200 hover:shadow-xl hover:shadow-violet-100/50">
+    <article className="group relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#dfe5d9] hover:shadow-xl hover:shadow-[#899783]/10">
       <div className="flex items-start justify-between">
         <div>
-          <p className="text-sm font-medium text-slate-500">{title}</p>
+          <p className="text-sm font-medium text-[#85867d]">{title}</p>
           <p className="mt-3 text-3xl font-bold tracking-tight text-slate-900">
             {value}
           </p>
@@ -237,12 +237,12 @@ function StatCard({ title, value, description, icon, iconStyle, trend }) {
         </div>
       </div>
       <div className="mt-4 flex items-center justify-between">
-        <p className="text-xs text-slate-500">{description}</p>
+        <p className="text-xs text-[#85867d]">{description}</p>
         {trend && (
           <span className="text-xs font-semibold text-emerald-600">{trend}</span>
         )}
       </div>
-      <div className="absolute bottom-0 left-0 h-0.5 w-0 bg-violet-600 transition-all duration-500 group-hover:w-full" />
+      <div className="absolute bottom-0 left-0 h-0.5 w-0 bg-[#899783] transition-all duration-500 group-hover:w-full" />
     </article>
   );
 }
@@ -254,15 +254,15 @@ function ProjectProgress({ status }) {
   return (
     <div className="mt-5">
       <div className="mb-2 flex items-center justify-between">
-        <span className="text-xs font-semibold text-slate-500">
+        <span className="text-xs font-semibold text-[#85867d]">
           Workflow progress
         </span>
-        <span className="text-xs font-bold text-violet-700">{progress}%</span>
+        <span className="text-xs font-bold text-[#71816b]">{progress}%</span>
       </div>
 
       <div className="h-2 overflow-hidden rounded-full bg-slate-100">
         <div
-          className="h-full rounded-full bg-gradient-to-r from-violet-600 to-indigo-500 transition-all duration-1000"
+          className="h-full rounded-full bg-gradient-to-r from-[#899783] to-[#71816b] transition-all duration-1000"
           style={{ width: `${progress}%` }}
         />
       </div>
@@ -277,16 +277,16 @@ function ProjectProgress({ status }) {
               <div
                 className={`mb-2 h-1 rounded-full ${
                   isCompleted
-                    ? "bg-violet-600"
+                    ? "bg-[#899783]"
                     : isCurrent
-                      ? "bg-violet-300"
+                      ? "bg-[#cbd4c4]"
                       : "bg-slate-100"
                 }`}
               />
               <span className={`block truncate text-[9px] ${
                 isCompleted || isCurrent
                   ? "font-semibold text-slate-600"
-                  : "text-slate-400"
+                  : "text-[#92938a]"
               }`}>
                 {stage}
               </span>
@@ -303,9 +303,9 @@ function ProjectCard({ project }) {
   const completed = project.status === "brief_generated";
 
   return (
-    <article className="group relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-violet-300 hover:shadow-xl hover:shadow-violet-100/50">
+    <article className="group relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#cbd4c4] hover:shadow-xl hover:shadow-[#899783]/10">
       <div className={`absolute right-0 top-0 h-24 w-24 rounded-bl-full opacity-60 ${
-        completed ? "bg-emerald-50" : "bg-violet-50"
+        completed ? "bg-emerald-50" : "bg-[#f2f4ef]"
       }`} />
 
       <div className="relative">
@@ -313,7 +313,7 @@ function ProjectCard({ project }) {
           <div className={`flex h-11 w-11 items-center justify-center rounded-xl ${
             completed
               ? "bg-emerald-100 text-emerald-700"
-              : "bg-violet-100 text-violet-700"
+              : "bg-[#edf1e9] text-[#71816b]"
           }`}>
             <FileText size={21} />
           </div>
@@ -322,11 +322,11 @@ function ProjectCard({ project }) {
           </span>
         </div>
 
-        <h3 className="line-clamp-1 text-base font-bold text-slate-900 transition-colors group-hover:text-violet-700">
+        <h3 className="line-clamp-1 text-base font-bold text-slate-900 transition-colors group-hover:text-[#71816b]">
           {project.title || "Untitled Project"}
         </h3>
 
-        <p className="mt-2 line-clamp-2 min-h-10 text-sm leading-5 text-slate-500">
+        <p className="mt-2 line-clamp-2 min-h-10 text-sm leading-5 text-[#85867d]">
           {project.originalRequest || "Continue working on your project."}
         </p>
 
@@ -337,8 +337,8 @@ function ProjectCard({ project }) {
             to={action.to}
             className={`group/action flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold transition-all duration-300 active:scale-[0.98] ${
               completed
-                ? "border border-slate-200 bg-white text-slate-700 hover:border-violet-300 hover:bg-violet-50 hover:text-violet-700"
-                : "bg-gradient-to-r from-violet-600 to-indigo-600 text-white shadow-md shadow-violet-200 hover:-translate-y-0.5 hover:from-violet-700 hover:to-indigo-700 hover:shadow-lg hover:shadow-violet-300"
+                ? "border border-slate-200 bg-white text-slate-700 hover:border-[#cbd4c4] hover:bg-[#f2f4ef] hover:text-[#71816b]"
+                : "bg-gradient-to-r from-[#899783] to-[#71816b] text-[#34372f] shadow-md shadow-[#899783]/15 hover:-translate-y-0.5 hover:from-violet-700 hover:to-[#65775f] hover:shadow-lg hover:shadow-[#899783]/20"
             }`}
           >
             {action.icon}
@@ -357,8 +357,8 @@ function ProjectCard({ project }) {
 function ProjectAnalytics({ projects, completionRate }) {
   const statusItems = [
     { label: "Pending Review", status: "pending_review", color: "bg-amber-500" },
-    { label: "In Progress", status: "in_progress", color: "bg-violet-500" },
-    { label: "Clarification Done", status: "completed", color: "bg-sky-500" },
+    { label: "In Progress", status: "in_progress", color: "bg-[#f2f4ef]0" },
+    { label: "Clarification Done", status: "completed", color: "bg-[#aebba5]" },
     { label: "Brief Generated", status: "brief_generated", color: "bg-emerald-500" },
   ];
 
@@ -370,16 +370,16 @@ function ProjectAnalytics({ projects, completionRate }) {
   }));
 
   return (
-    <section className="mb-10 grid gap-5 lg:grid-cols-3">
+    <section data-dashboard-reveal className="mb-10 grid gap-5 lg:grid-cols-3">
       <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm lg:col-span-2">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-violet-100 text-violet-700">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#edf1e9] text-[#71816b]">
               <BarChart3 size={19} />
             </div>
             <div>
               <h2 className="font-bold text-slate-900">Project overview</h2>
-              <p className="text-xs text-slate-500">Your workflow distribution</p>
+              <p className="text-xs text-[#85867d]">Your workflow distribution</p>
             </div>
           </div>
           <span className="rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-600">
@@ -398,7 +398,7 @@ function ProjectAnalytics({ projects, completionRate }) {
                     <span className={`h-2.5 w-2.5 rounded-full ${item.color}`} />
                     <span className="text-sm font-medium text-slate-700">{item.label}</span>
                   </div>
-                  <span className="text-xs font-bold text-slate-500">
+                  <span className="text-xs font-bold text-[#85867d]">
                     {item.count} <span className="font-normal">({Math.round(percentage)}%)</span>
                   </span>
                 </div>
@@ -414,19 +414,19 @@ function ProjectAnalytics({ projects, completionRate }) {
         </div>
       </div>
 
-      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#28205D] via-violet-800 to-indigo-700 p-6 text-white shadow-lg shadow-violet-200">
-        <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full border-[25px] border-white/10" />
+      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#65775f] via-[#71816b] to-[#65775f] p-6 text-[#34372f] shadow-lg shadow-[#899783]/15">
+        <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full border-[25px] border-[#e5e3dc]" />
         <div className="pointer-events-none absolute -bottom-16 -left-12 h-40 w-40 rounded-full bg-indigo-400/20 blur-2xl" />
 
         <div className="relative">
-          <div className="flex items-center gap-2 text-violet-200">
+          <div className="flex items-center gap-2 text-[#e7ece2]">
             <Target size={19} />
             <span className="text-sm font-semibold">Completion rate</span>
           </div>
 
           <div className="mt-8 flex items-end gap-2">
             <span className="text-5xl font-bold tracking-tight">{completionRate}%</span>
-            <span className="mb-1 text-xs text-violet-200">of projects</span>
+            <span className="mb-1 text-xs text-[#e7ece2]">of projects</span>
           </div>
 
           <div className="mt-5 h-2 overflow-hidden rounded-full bg-white/20">
@@ -442,7 +442,7 @@ function ProjectAnalytics({ projects, completionRate }) {
               : "Keep progressing through your workflow and turn every idea into a clear brief."}
           </p>
 
-          <div className="mt-7 flex items-center gap-2 border-t border-white/15 pt-4 text-xs text-violet-200">
+          <div className="mt-7 flex items-center gap-2 border-t border-white/15 pt-4 text-xs text-[#e7ece2]">
             <Zap size={14} />
             <span>Every great project starts with clarity.</span>
           </div>
@@ -472,7 +472,7 @@ function RecentActivity({ briefs }) {
   }, [briefs]);
 
   return (
-    <section className="mb-10 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm">
+    <section data-dashboard-reveal className="mb-10 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm">
       <SectionHeading
         icon={<Activity size={19} />}
         title="Recent activity"
@@ -487,9 +487,9 @@ function RecentActivity({ briefs }) {
 
       {activities.length === 0 ? (
         <div className="rounded-xl border border-dashed border-slate-200 px-5 py-10 text-center">
-          <Activity size={28} className="mx-auto mb-3 text-slate-300" />
+          <Activity size={28} className="mx-auto mb-3 text-[#777970]" />
           <p className="text-sm font-semibold text-slate-700">No activity recorded yet</p>
-          <p className="mt-1 text-xs text-slate-500">Your project activities will appear here.</p>
+          <p className="mt-1 text-xs text-[#85867d]">Your project activities will appear here.</p>
         </div>
       ) : (
         <div className="space-y-0">
@@ -513,16 +513,16 @@ function RecentActivity({ briefs }) {
                       <p className="text-sm font-bold text-slate-800">{details.label}</p>
                       <Link
                         to={`/brief/${event.briefId}`}
-                        className="mt-1 block truncate text-sm font-medium text-violet-700 hover:text-violet-900 hover:underline"
+                        className="mt-1 block truncate text-sm font-medium text-[#71816b] hover:text-violet-900 hover:underline"
                       >
                         {event.briefTitle}
                       </Link>
                     </div>
-                    <span className="shrink-0 text-[11px] text-slate-400">
+                    <span className="shrink-0 text-[11px] text-[#92938a]">
                       {formatActivityDate(event.performedAt)}
                     </span>
                   </div>
-                  <p className="mt-1 text-xs text-slate-500">
+                  <p className="mt-1 text-xs text-[#85867d]">
                     {details.description}
                     {event.performedBy?.name && (
                       <span className="font-semibold text-slate-700">
@@ -565,6 +565,32 @@ function Dashboard() {
     };
 
     fetchBriefs();
+  }, []);
+
+  useEffect(() => {
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
+
+    const observeSections = () => {
+      document.querySelectorAll("[data-dashboard-reveal]:not(.is-visible)").forEach((section) => {
+        revealObserver.observe(section);
+      });
+    };
+
+    observeSections();
+    const mutationObserver = new MutationObserver(observeSections);
+    mutationObserver.observe(document.querySelector("main") || document.body, { childList: true, subtree: true });
+
+    return () => {
+      mutationObserver.disconnect();
+      revealObserver.disconnect();
+    };
   }, []);
 
   useEffect(() => {
@@ -664,12 +690,12 @@ function Dashboard() {
   });
 
   return (
-    <div className="min-h-screen bg-[#F5F6FA] text-slate-900">
+    <div className="min-h-screen bg-[#f8f7f3] text-slate-900">
 
       {/* Mobile header */}
       <header className="sticky top-0 z-40 flex items-center justify-between border-b border-slate-200 bg-white/95 px-5 py-4 backdrop-blur-xl lg:hidden">
         <Link to="/" className="text-xl font-extrabold tracking-tight">
-          BriefReady<span className="text-violet-600">.</span>
+          BriefReady<span className="text-[#71816b]">.</span>
         </Link>
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -683,15 +709,15 @@ function Dashboard() {
       <div className="flex min-h-screen">
 
         {/* Sidebar */}
-        <aside className={`fixed inset-y-0 left-0 z-50 flex w-[260px] flex-col bg-[#17152E] text-white transition-transform duration-300 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 ${
+        <aside className={`fixed inset-y-0 left-0 z-50 flex w-[260px] flex-col border-r border-[#eae8e1] bg-[#f1f0eb] text-[#34372f] transition-transform duration-300 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 ${
           mobileMenuOpen ? "translate-x-0" : "-translate-x-full"
         }`}>
-          <div className="flex h-20 items-center gap-3 border-b border-white/10 px-7">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-500 shadow-lg shadow-violet-900/50">
+          <div className="flex h-20 items-center gap-3 border-b border-[#e5e3dc] px-7">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#f2f4ef]0 shadow-lg shadow-[#899783]/20">
               <Command size={22} />
             </div>
             <Link to="/" className="text-xl font-extrabold tracking-tight">
-              BriefReady<span className="text-violet-400">.</span>
+              BriefReady<span className="text-[#899783]">.</span>
             </Link>
           </div>
 
@@ -699,7 +725,7 @@ function Dashboard() {
             <Link
               to="/dashboard"
               onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center gap-3 rounded-xl bg-violet-600 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-violet-950/40"
+              className="flex items-center gap-3 rounded-xl bg-[#899783] px-4 py-3 text-sm font-semibold text-white shadow-sm shadow-[#899783]/20"
             >
               <LayoutDashboard size={18} />
               Dashboard
@@ -709,7 +735,7 @@ function Dashboard() {
             <Link
               to="/new-brief"
               onClick={() => setMobileMenuOpen(false)}
-              className="mt-2 flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-slate-300 transition hover:bg-white/10 hover:text-white"
+              className="mt-2 flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-[#777970] transition hover:bg-white hover:text-[#34372f]"
             >
               <Plus size={18} />
               Create New Brief
@@ -718,56 +744,56 @@ function Dashboard() {
             <Link
               to="/review"
               onClick={() => setMobileMenuOpen(false)}
-              className="mt-2 flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-slate-300 transition hover:bg-white/10 hover:text-white"
+              className="mt-2 flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-[#777970] transition hover:bg-white/10 hover:text-[#34372f]"
             >
               <ClipboardList size={18} />
               Review Dashboard
               {pendingReviews > 0 && (
-                <span className="ml-auto rounded-md bg-rose-500 px-2 py-0.5 text-[10px] font-bold text-white">
+                <span className="ml-auto rounded-md bg-rose-500 px-2 py-0.5 text-[10px] font-bold text-[#34372f]">
                   {pendingReviews}
                 </span>
               )}
             </Link>
           </div>
 
-          <div className="mx-5 mt-8 border-t border-white/10" />
+          <div className="mx-5 mt-8 border-t border-[#e5e3dc]" />
 
           {/* Saved Briefs */}
           <div className="px-5 pt-7">
-            <div className="flex items-center justify-between rounded-xl px-4 py-3 text-sm text-slate-300">
+            <div className="flex items-center justify-between rounded-xl px-4 py-3 text-sm text-[#777970]">
               <span className="flex items-center gap-3">
                 <FileText size={17} />
                 Saved briefs
               </span>
-              <span className="text-xs text-slate-500">{stats.briefs}</span>
+              <span className="text-xs text-[#85867d]">{stats.briefs}</span>
             </div>
           </div>
 
           <div className="mt-auto p-5">
-            <div className="mb-4 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.06] p-4">
-              <div className="mb-3 flex items-center gap-2 text-violet-300">
+            <div className="mb-4 overflow-hidden rounded-2xl border border-[#e5e3dc] bg-white/80 p-4">
+              <div className="mb-3 flex items-center gap-2 text-[#899783]">
                 <Sparkles size={16} />
                 <span className="text-xs font-bold">BRIEFREADY TIP</span>
               </div>
-              <p className="text-xs leading-5 text-slate-300">
+              <p className="text-xs leading-5 text-[#777970]">
                 Clear requirements make better projects. Keep your briefs organized and up to date.
               </p>
             </div>
 
-            <div className="flex items-center gap-3 border-t border-white/10 pt-4">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-violet-400 to-indigo-500 text-sm font-bold text-white">
+            <div className="flex items-center gap-3 border-t border-[#e5e3dc] pt-4">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#aebba5] to-[#71816b] text-sm font-bold text-[#34372f]">
                 {(user?.name || "U").charAt(0).toUpperCase()}
               </div>
               <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-semibold text-white">
+                <p className="truncate text-sm font-semibold text-[#34372f]">
                   {user?.name || "User"}
                 </p>
-                <p className="text-[11px] text-slate-400">Workspace member</p>
+                <p className="text-[11px] text-[#92938a]">Workspace member</p>
               </div>
               <button
                 onClick={logout}
                 title="Logout"
-                className="rounded-lg p-2 text-slate-400 transition hover:bg-rose-500/10 hover:text-rose-400"
+                className="rounded-lg p-2 text-[#92938a] transition hover:bg-rose-500/10 hover:text-rose-400"
               >
                 <LogOut size={17} />
               </button>
@@ -790,20 +816,20 @@ function Dashboard() {
           {/* Top bar */}
           <div className="hidden items-center justify-between border-b border-slate-200 bg-white px-8 py-4 lg:flex">
             <div>
-              <p className="text-xs text-slate-400">Workspace / Dashboard</p>
+              <p className="text-xs text-[#92938a]">Workspace / Dashboard</p>
               <p className="mt-1 text-sm font-semibold text-slate-700">
                 Your project overview
               </p>
             </div>
 
             <div className="flex items-center gap-4">
-              <div className="flex items-center gap-2 rounded-xl bg-slate-50 px-3 py-2 text-xs font-medium text-slate-500">
+              <div className="flex items-center gap-2 rounded-xl bg-slate-50 px-3 py-2 text-xs font-medium text-[#85867d]">
                 <CalendarDays size={15} />
                 {today}
               </div>
               <div className="h-8 w-px bg-slate-200" />
               <div className="flex items-center gap-2">
-                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-violet-100 text-sm font-bold text-violet-700">
+                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#edf1e9] text-sm font-bold text-[#71816b]">
                   {(user?.name || "U").charAt(0).toUpperCase()}
                 </div>
                 <span className="max-w-36 truncate text-sm font-semibold text-slate-700">
@@ -816,10 +842,10 @@ function Dashboard() {
           <div className="mx-auto max-w-[1500px] px-5 py-7 sm:px-8 lg:px-10 lg:py-9">
 
             {/* Welcome hero */}
-            <section className="relative mb-8 overflow-hidden rounded-3xl bg-gradient-to-br from-[#29205D] via-violet-800 to-indigo-700 px-6 py-8 text-white shadow-xl shadow-violet-200/60 sm:px-9 sm:py-10">
+            <section data-dashboard-reveal className="relative mb-8 overflow-hidden rounded-3xl bg-gradient-to-br from-[#29205D] via-[#71816b] to-[#65775f] px-6 py-8 text-[#34372f] shadow-xl shadow-[#899783]/15/60 sm:px-9 sm:py-10">
               <div className="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full border-[45px] border-white/[0.06]" />
               <div className="pointer-events-none absolute -right-5 -bottom-36 h-72 w-72 rounded-full bg-indigo-400/20 blur-3xl" />
-              <div className="pointer-events-none absolute left-1/2 top-0 h-40 w-40 rounded-full bg-violet-400/10 blur-3xl" />
+              <div className="pointer-events-none absolute left-1/2 top-0 h-40 w-40 rounded-full bg-[#aebba5]/10 blur-3xl" />
 
               <div className="relative flex flex-col justify-between gap-8 md:flex-row md:items-center">
                 <div className="max-w-2xl">
@@ -839,7 +865,7 @@ function Dashboard() {
                   <div className="mt-7 flex flex-wrap items-center gap-3">
                     <Link
                       to="/new-brief"
-                      className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/20"
+                      className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-5 py-3 text-sm font-semibold text-[#34372f] transition hover:bg-white/20"
                     >
                       <Plus size={17} />
                       Create New Brief
@@ -848,7 +874,7 @@ function Dashboard() {
 
                     <Link
                       to="/review"
-                      className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/20"
+                      className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-5 py-3 text-sm font-semibold text-[#34372f] transition hover:bg-white/20"
                     >
                       <ClipboardList size={17} />
                       Review Workspace
@@ -878,13 +904,13 @@ function Dashboard() {
             </section>
 
             {/* Stats */}
-            <section className="mb-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <section data-dashboard-reveal className="mb-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
               <StatCard
                 title="Total Projects"
                 value={stats.total}
                 description="All tracked projects"
                 icon={<FolderOpen size={21} />}
-                iconStyle="bg-violet-100 text-violet-700"
+                iconStyle="bg-[#edf1e9] text-[#71816b]"
               />
               <StatCard
                 title="Active Projects"
@@ -905,7 +931,7 @@ function Dashboard() {
                 value={stats.briefs}
                 description="Documents in your workspace"
                 icon={<FileText size={21} />}
-                iconStyle="bg-sky-100 text-sky-700"
+                iconStyle="bg-[#edf1e9] text-[#71816b]"
               />
             </section>
 
@@ -922,15 +948,15 @@ function Dashboard() {
             />
 
             {/* Review statistics */}
-            <section className="mb-10 grid gap-4 sm:grid-cols-2">
+            <section data-dashboard-reveal className="mb-10 grid gap-4 sm:grid-cols-2">
               <Link
                 to="/review"
                 className="group flex items-center justify-between rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-amber-200 hover:shadow-lg"
               >
                 <div>
-                  <p className="text-sm font-medium text-slate-500">Pending Reviews</p>
+                  <p className="text-sm font-medium text-[#85867d]">Pending Reviews</p>
                   <p className="mt-2 text-3xl font-bold text-slate-900">{pendingReviews}</p>
-                  <p className="mt-1 text-xs text-slate-400">Briefs awaiting approval</p>
+                  <p className="mt-1 text-xs text-[#92938a]">Briefs awaiting approval</p>
                   <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-amber-700">
                     Open review dashboard <ChevronRight size={14} className="transition-transform group-hover:translate-x-1" />
                   </span>
@@ -945,9 +971,9 @@ function Dashboard() {
                 className="group flex items-center justify-between rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-200 hover:shadow-lg"
               >
                 <div>
-                  <p className="text-sm font-medium text-slate-500">Approved Briefs</p>
+                  <p className="text-sm font-medium text-[#85867d]">Approved Briefs</p>
                   <p className="mt-2 text-3xl font-bold text-slate-900">{approvedBriefs}</p>
-                  <p className="mt-1 text-xs text-slate-400">Successfully approved</p>
+                  <p className="mt-1 text-xs text-[#92938a]">Successfully approved</p>
                   <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-emerald-700">
                     View approvals <ChevronRight size={14} className="transition-transform group-hover:translate-x-1" />
                   </span>
@@ -962,13 +988,13 @@ function Dashboard() {
             <RecentActivity briefs={briefs} />
 
             {/* Project filters */}
-            <section className="mb-10">
+            <section data-dashboard-reveal className="mb-10">
               <SectionHeading
                 icon={<SlidersHorizontal size={19} />}
                 title="Manage your projects"
                 subtitle="Search, organize and continue your work."
                 action={
-                  <span className="rounded-lg bg-violet-50 px-3 py-1.5 text-xs font-bold text-violet-700">
+                  <span className="rounded-lg bg-[#f2f4ef] px-3 py-1.5 text-xs font-bold text-[#71816b]">
                     {filteredProjects.length} results
                   </span>
                 }
@@ -976,19 +1002,19 @@ function Dashboard() {
 
               <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
                 <div className="relative">
-                  <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
+                  <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-[#92938a]" />
                   <input
                     type="text"
                     value={searchQuery}
                     onChange={(event) => setSearchQuery(event.target.value)}
                     placeholder="Search projects by name or description..."
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50 py-3.5 pl-11 pr-11 text-sm outline-none transition placeholder:text-slate-400 focus:border-violet-400 focus:bg-white focus:ring-4 focus:ring-violet-100"
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 py-3.5 pl-11 pr-11 text-sm outline-none transition placeholder:text-[#92938a] focus:border-[#aebba5] focus:bg-white focus:ring-4 focus:ring-[#edf1e9]"
                   />
                   {searchQuery && (
                     <button
                       onClick={() => setSearchQuery("")}
                       aria-label="Clear search"
-                      className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-800"
+                      className="absolute right-4 top-1/2 -translate-y-1/2 text-[#92938a] hover:text-slate-800"
                     >
                       <X size={18} />
                     </button>
@@ -1005,13 +1031,13 @@ function Dashboard() {
                         onClick={() => setStatusFilter(filter.value)}
                         className={`flex items-center gap-2 rounded-xl border px-3 py-2.5 text-xs font-semibold transition-all active:scale-95 ${
                           selected
-                            ? "border-violet-700 bg-violet-700 text-white shadow-md shadow-violet-200"
-                            : "border-slate-200 bg-white text-slate-600 hover:border-violet-300 hover:bg-violet-50 hover:text-violet-700"
+                            ? "border-[#71816b] bg-[#71816b] text-[#34372f] shadow-md shadow-[#899783]/15"
+                            : "border-slate-200 bg-white text-slate-600 hover:border-[#cbd4c4] hover:bg-[#f2f4ef] hover:text-[#71816b]"
                         }`}
                       >
                         {filter.label}
                         <span className={`rounded-md px-1.5 py-0.5 text-[10px] ${
-                          selected ? "bg-white/20 text-white" : "bg-slate-100 text-slate-500"
+                          selected ? "bg-white/20 text-[#34372f]" : "bg-slate-100 text-[#85867d]"
                         }`}>
                           {filterCounts[filter.value] ?? 0}
                         </span>
@@ -1021,7 +1047,7 @@ function Dashboard() {
                 </div>
 
                 <div className="mt-5 flex flex-col gap-3 border-t border-slate-100 pt-4 sm:flex-row sm:items-center sm:justify-between">
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-[#85867d]">
                     Showing <strong className="text-slate-800">{filteredProjects.length}</strong> of {activeProjects.length} projects
                   </p>
 
@@ -1029,21 +1055,21 @@ function Dashboard() {
                     {hasFilters && (
                       <button
                         onClick={clearFilters}
-                        className="inline-flex items-center gap-1.5 text-xs font-bold text-violet-600 hover:text-violet-800"
+                        className="inline-flex items-center gap-1.5 text-xs font-bold text-[#71816b] hover:text-[#65775f]"
                       >
                         <RotateCcw size={13} />
                         Reset filters
                       </button>
                     )}
 
-                    <label htmlFor="project-sort" className="text-xs text-slate-500">
+                    <label htmlFor="project-sort" className="text-xs text-[#85867d]">
                       Sort by
                     </label>
                     <select
                       id="project-sort"
                       value={sortOrder}
                       onChange={(event) => setSortOrder(event.target.value)}
-                      className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs outline-none focus:border-violet-400 focus:ring-2 focus:ring-violet-100"
+                      className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs outline-none focus:border-[#aebba5] focus:ring-2 focus:ring-[#edf1e9]"
                     >
                       <option value="newest">Newest first</option>
                       <option value="oldest">Oldest first</option>
@@ -1055,13 +1081,13 @@ function Dashboard() {
             </section>
 
             {/* Active Projects */}
-            <section className="mb-12">
+            <section data-dashboard-reveal className="mb-12">
               <SectionHeading
                 icon={<Clock3 size={19} />}
                 title="Active projects"
                 subtitle="Pick up where you left off."
                 action={
-                  <span className="rounded-full bg-violet-100 px-3 py-1.5 text-xs font-bold text-violet-700">
+                  <span className="rounded-full bg-[#edf1e9] px-3 py-1.5 text-xs font-bold text-[#71816b]">
                     {ongoingProjects.length} projects
                   </span>
                 }
@@ -1069,13 +1095,13 @@ function Dashboard() {
 
               {ongoingProjects.length === 0 ? (
                 <div className="rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-12 text-center">
-                  <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-violet-100 text-violet-600">
+                  <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#edf1e9] text-[#71816b]">
                     <ClipboardList size={27} />
                   </div>
                   <h3 className="font-bold text-slate-800">
                     {hasFilters ? "No matching active projects" : "No active projects yet"}
                   </h3>
-                  <p className="mx-auto mt-2 max-w-sm text-sm text-slate-500">
+                  <p className="mx-auto mt-2 max-w-sm text-sm text-[#85867d]">
                     {hasFilters
                       ? "Try another search term or change your status filter."
                       : "Start by analyzing your first project idea."}
@@ -1083,14 +1109,14 @@ function Dashboard() {
                   {hasFilters ? (
                     <button
                       onClick={clearFilters}
-                      className="mt-5 rounded-xl bg-violet-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-violet-800"
+                      className="mt-5 rounded-xl bg-[#71816b] px-4 py-2.5 text-sm font-semibold text-[#34372f] hover:bg-[#65775f]"
                     >
                       Clear filters
                     </button>
                   ) : (
                     <Link
                       to="/new-brief"
-                      className="mt-5 inline-flex items-center gap-2 rounded-xl bg-violet-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-violet-800"
+                      className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#71816b] px-4 py-2.5 text-sm font-semibold text-[#34372f] hover:bg-[#65775f]"
                     >
                       <Plus size={16} />
                       Create your first project
@@ -1108,7 +1134,7 @@ function Dashboard() {
 
             {/* Completed Projects */}
             {generatedProjects.length > 0 && (
-              <section className="mb-12">
+              <section data-dashboard-reveal className="mb-12">
                 <SectionHeading
                   icon={<CheckCircle2 size={19} />}
                   title="Completed projects"
@@ -1128,7 +1154,7 @@ function Dashboard() {
             )}
 
             {/* Recent Briefs */}
-            <section className="mb-10">
+            <section data-dashboard-reveal className="mb-10">
               <SectionHeading
                 icon={<FileText size={19} />}
                 title="Recent briefs"
@@ -1141,20 +1167,20 @@ function Dashboard() {
               />
 
               {loading ? (
-                <div className="flex items-center justify-center gap-3 rounded-2xl border border-slate-200 bg-white py-12 text-sm text-slate-500">
-                  <LoaderCircle className="animate-spin text-violet-600" size={20} />
+                <div className="flex items-center justify-center gap-3 rounded-2xl border border-slate-200 bg-white py-12 text-sm text-[#85867d]">
+                  <LoaderCircle className="animate-spin text-[#71816b]" size={20} />
                   Loading your briefs...
                 </div>
               ) : briefs.length === 0 ? (
                 <div className="rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-12 text-center">
-                  <FileText size={32} className="mx-auto mb-4 text-slate-300" />
+                  <FileText size={32} className="mx-auto mb-4 text-[#777970]" />
                   <h3 className="font-bold text-slate-800">No briefs yet</h3>
-                  <p className="mt-2 text-sm text-slate-500">
+                  <p className="mt-2 text-sm text-[#85867d]">
                     Your generated project documents will appear here.
                   </p>
                   <Link
                     to="/new-brief"
-                    className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-violet-700 hover:text-violet-900"
+                    className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#71816b] hover:text-violet-900"
                   >
                     Create your first brief <ArrowUpRight size={16} />
                   </Link>
@@ -1165,11 +1191,11 @@ function Dashboard() {
                     <Link
                       to={`/brief/${brief._id}`}
                       key={brief._id}
-                      className="group block rounded-2xl outline-none focus:ring-2 focus:ring-violet-500 focus:ring-offset-2"
+                      className="group block rounded-2xl outline-none focus:ring-2 focus:ring-[#899783] focus:ring-offset-2"
                     >
-                      <article className="h-full rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition-all duration-300 group-hover:-translate-y-1 group-hover:border-violet-300 group-hover:shadow-xl group-hover:shadow-violet-100/50">
+                      <article className="h-full rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition-all duration-300 group-hover:-translate-y-1 group-hover:border-[#cbd4c4] group-hover:shadow-xl group-hover:shadow-[#899783]/10">
                         <div className="mb-5 flex items-center justify-between">
-                          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-violet-100 text-violet-700 transition-transform group-hover:scale-110">
+                          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#edf1e9] text-[#71816b] transition-transform group-hover:scale-110">
                             <FileText size={21} />
                           </div>
                           <span className={`rounded-full px-3 py-1.5 text-[10px] font-bold capitalize ring-1 ring-inset ${
@@ -1183,21 +1209,21 @@ function Dashboard() {
                           </span>
                         </div>
 
-                        <h3 className="line-clamp-1 font-bold text-slate-900 transition-colors group-hover:text-violet-700">
+                        <h3 className="line-clamp-1 font-bold text-slate-900 transition-colors group-hover:text-[#71816b]">
                           {brief.title || "Untitled Brief"}
                         </h3>
 
-                        <p className="mt-2 line-clamp-3 min-h-[66px] text-sm leading-6 text-slate-500">
+                        <p className="mt-2 line-clamp-3 min-h-[66px] text-sm leading-6 text-[#85867d]">
                           {brief.summary || "No summary available."}
                         </p>
 
                         <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4">
-                          <span className="text-xs font-bold text-violet-700">
+                          <span className="text-xs font-bold text-[#71816b]">
                             View project brief
                           </span>
                           <ArrowUpRight
                             size={17}
-                            className="text-slate-400 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-violet-700"
+                            className="text-[#92938a] transition-transform group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-[#71816b]"
                           />
                         </div>
                       </article>
@@ -1208,10 +1234,10 @@ function Dashboard() {
             </section>
 
             {/* Footer */}
-            <footer className="flex flex-col items-center justify-between gap-3 border-t border-slate-200 py-6 text-xs text-slate-400 sm:flex-row">
+            <footer className="flex flex-col items-center justify-between gap-3 border-t border-slate-200 py-6 text-xs text-[#92938a] sm:flex-row">
               <p>© {new Date().getFullYear()} BriefReady. All rights reserved.</p>
               <p className="flex items-center gap-1.5">
-                <Sparkles size={13} className="text-violet-500" />
+                <Sparkles size={13} className="text-[#899783]" />
                 Turn vague ideas into clear project briefs.
               </p>
             </footer>
