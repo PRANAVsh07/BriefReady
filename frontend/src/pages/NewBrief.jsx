@@ -304,6 +304,40 @@ function NewBrief() {
             </div>
           </div>
 
+          <div className="mt-5">
+            <div className="mb-3 flex flex-wrap items-center gap-2">
+              <span className="text-xs font-semibold text-[#74786E]">Need a starting point?</span>
+              <span className="text-xs text-[#A0A197]">Try an example</span>
+            </div>
+
+            <div className="flex flex-wrap gap-2">
+              {[
+                {
+                  label: "E-commerce website",
+                  prompt: "I want to build an e-commerce website where customers can browse and search products, view product details, add items to a cart, make secure payments, and track their orders. An admin should be able to manage products, inventory, customers, and orders. The website should work well on mobile and desktop."
+                },
+                {
+                  label: "Portfolio website",
+                  prompt: "I want to create a personal portfolio website to showcase my work, skills, and experience. Visitors should be able to browse my projects, read about me, download my resume, and contact me through a form. I want a clean, modern design that works smoothly on mobile and desktop."
+                },
+                {
+                  label: "Appointment booking app",
+                  prompt: "I want to build an appointment booking application where customers can view available services, check time slots, book or cancel appointments, and receive booking confirmations. Staff should be able to manage their availability and appointments. The system should prevent double bookings and be easy to use on mobile."
+                }
+              ].map((example) => (
+                <button
+                  key={example.label}
+                  type="button"
+                  disabled={loading || loadingSavedAnalysis}
+                  onClick={() => setProjectRequest(example.prompt)}
+                  className="rounded-full border border-[#E6EAE2] bg-white px-3.5 py-2 text-xs font-medium text-[#687260] transition duration-200 hover:-translate-y-0.5 hover:border-[#C9D4C3] hover:bg-[#F3F6F0] hover:text-[#53634D] disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  + {example.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-xs text-[#999990]">
               Minimum 10 characters required.
