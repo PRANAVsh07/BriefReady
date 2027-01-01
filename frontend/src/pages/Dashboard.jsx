@@ -885,7 +885,7 @@ function Dashboard() {
 
                   <p className="mb-2 text-sm font-medium text-[#85867d]">{today}</p>
                   <h1 className="font-['Manrope'] text-3xl font-bold tracking-tight text-[#242622] sm:text-[2.65rem]">
-                    Welcome back, {user?.name?.split(" ")[0] || "there"}.
+                    Welcome back, <span className="welcome-name">{user?.name?.split(" ")[0] || "there"}</span>.
                   </h1>
                   <p className="mt-3 max-w-lg text-sm leading-6 text-[#777970] sm:text-base">
                     Your workspace is ready. Pick up where you left off or bring a new idea to life.
