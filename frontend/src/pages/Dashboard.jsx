@@ -224,7 +224,7 @@ function SectionHeading({ icon, title, subtitle, action }) {
 
 function StatCard({ title, value, description, icon, iconStyle, trend }) {
   return (
-    <article className="group relative isolate overflow-visible rounded-2xl border border-[#e9e8e1] bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#cbd4c4] hover:shadow-[0_12px_34px_-16px_rgba(113,129,107,0.3)] before:pointer-events-none before:absolute before:-inset-3 before:-z-10 before:rounded-[28px] before:bg-[#aebba5]/50 before:opacity-0 before:blur-2xl before:transition-opacity before:duration-300 hover:before:opacity-100">
+    <article className="group relative isolate overflow-visible rounded-2xl border border-[#e9e8e1] bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#cbd4c4] hover:shadow-[0_12px_34px_-16px_rgba(113,129,107,0.3)] before:pointer-events-none before:absolute before:-inset-3 before:-z-10 before:rounded-[28px] before:bg-[#aebba5]/50 before:scale-[0.82] before:opacity-0 before:blur-2xl before:transition-opacity before:duration-300 hover:before:animate-[stat-glow-out_1.8s_ease-out_infinite]">
       <div className="flex items-start justify-between">
         <div>
           <p className="text-sm font-medium text-[#85867d]">{title}</p>
