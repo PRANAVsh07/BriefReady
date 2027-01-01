@@ -347,7 +347,7 @@ function generateBriefPDF(brief) {
 
 function BriefSection({ title, icon: Icon, children }) {
   return (
-    <section className="rounded-2xl border border-[#EAE8E1] bg-white p-7 shadow-[0_8px_30px_rgba(45,50,40,0.035)]">
+    <section data-brief-reveal className="rounded-2xl border border-[#EAE8E1] bg-white p-7 shadow-[0_8px_30px_rgba(45,50,40,0.035)]">
       <div className="mb-5 flex items-center gap-3">
         {Icon && <Icon size={20} className="text-[#788873]" />}
         <h2 className="font-semibold">{title}</h2>
@@ -431,6 +431,36 @@ function BriefDetails() {
     timeline: "",
     budget: "",
   });
+
+  // Reveal document sections as they enter the viewport.
+  useEffect(() => {
+    if (loading || !brief) return;
+
+    const sections = document.querySelectorAll("[data-brief-reveal]");
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      sections.forEach((section) => section.classList.add("is-visible"));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -35px 0px" }
+    );
+
+    sections.forEach((section, index) => {
+      section.style.setProperty("--brief-reveal-delay", `${Math.min(index * 65, 260)}ms`);
+      observer.observe(section);
+    });
+
+    return () => observer.disconnect();
+  }, [loading, brief, editing]);
 
   // Fetch brief
   useEffect(() => {
@@ -591,10 +621,14 @@ function BriefDetails() {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#F8F7F3]">
-        <div className="flex items-center gap-3 text-[#85857D]">
-          <LoaderCircle className="animate-spin" size={22} />
-          Loading project brief...
+      <div className="brief-loading-screen flex min-h-screen items-center justify-center bg-[#F8F7F3]">
+        <div className="brief-loading-content flex flex-col items-center gap-4 text-[#85857D]">
+          <div className="brief-loading-mark flex h-14 w-14 items-center justify-center rounded-2xl border border-[#E3E9DE] bg-white text-[#788873] shadow-sm"><FileText size={25} /></div>
+          <div className="flex items-center gap-3 text-sm">
+          <LoaderCircle className="animate-spin text-[#899783]" size={18} />
+          Preparing your project brief...
+          </div>
+          <div className="brief-loading-track h-1 w-36 overflow-hidden rounded-full bg-[#E8E9E1]"><span className="block h-full w-1/2 rounded-full bg-[#899783]" /></div>
         </div>
       </div>
     );
@@ -635,7 +669,7 @@ function BriefDetails() {
     <div className="min-h-screen bg-[#F8F7F3] text-[#292B26]">
 
       {/* HEADER */}
-      <header className="border-b border-[#EAE8E1] bg-white">
+      <header data-brief-reveal className="border-b border-[#EAE8E1] bg-white">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
           <Link
             to="/dashboard"
@@ -701,7 +735,7 @@ function BriefDetails() {
         )}
 
         {/* PROJECT HEADING */}
-        <section className="relative overflow-hidden rounded-2xl border border-[#EAE8E1] bg-white p-7 sm:p-9 shadow-[0_12px_40px_rgba(45,50,40,0.045)]"><div className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-[#E9EEE5]/70 blur-3xl" />
+        <section data-brief-reveal className="relative overflow-hidden rounded-2xl border border-[#EAE8E1] bg-white p-7 sm:p-9 shadow-[0_12px_40px_rgba(45,50,40,0.045)]"><div className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-[#E9EEE5]/70 blur-3xl" />
 
           <div className="mb-4 flex flex-wrap items-center gap-3">
             <span className="flex items-center gap-2 rounded-full bg-[#EEF2EB] px-3 py-1.5 text-xs font-medium text-[#788873]">
@@ -770,7 +804,7 @@ function BriefDetails() {
         {/* ---------------- EDIT MODE ---------------- */}
 
         {editing ? (
-          <form onSubmit={handleSave} className="space-y-6">
+          <form data-brief-reveal onSubmit={handleSave} className="space-y-6">
 
             <section className="rounded-xl border border-[#DDE5D8] bg-[#EEF2EB]/60 p-5">
               <div className="flex items-center gap-2">
@@ -1015,7 +1049,7 @@ function BriefDetails() {
 
         {/* FOOTER */}
         {!editing && (
-          <div className="flex justify-center pb-8 pt-2">
+          <div data-brief-reveal className="flex justify-center pb-8 pt-2">
             <Link
               to="/dashboard"
               className="rounded-xl border border-[#EAE8E1] bg-white px-5 py-3 text-sm font-medium transition hover:bg-[#F7F8F5]"
