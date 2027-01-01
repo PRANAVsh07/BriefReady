@@ -122,12 +122,27 @@ function ProductPreview() {
 }
 
 export default function Landing() {
+  useEffect(() => {
+    const elements = document.querySelectorAll("[data-reveal]");
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14, rootMargin: "0px 0px -45px 0px" });
+
+    elements.forEach((element) => observer.observe(element));
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <div className="min-h-screen overflow-hidden bg-[#f8f7f3]">
       <Navbar />
       <main>
         <section className="page-container grid items-center gap-16 py-20 lg:min-h-[690px] lg:grid-cols-[0.95fr_1.05fr] lg:py-24">
-          <div className="animate-fade-in">
+          <div className="animate-fade-in" data-reveal="left">
             <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-[#e3e6de] bg-white/70 px-3.5 py-2 text-[11px] font-semibold tracking-wide text-[#71816b]"><Sparkles size={13} /> A clearer way to start every project</div>
             <h1 className="font-display max-w-[620px] text-[44px] font-semibold leading-[1.12] tracking-[-2.4px] text-[#242622] sm:text-6xl lg:text-[66px]">
               Make the work clear <span className="text-[#899783]">before it begins.</span>
@@ -143,23 +158,23 @@ export default function Landing() {
               {["AI-assisted, human-approved", "Guided clarification", "Shareable final briefs"].map((item) => <span key={item} className="flex items-center gap-2"><CheckCircle2 size={14} className="text-[#899783]" />{item}</span>)}
             </div>
           </div>
-          <div className="px-2 py-6 sm:px-5"><ProductPreview /></div>
+          <div className="px-2 py-6 sm:px-5" data-reveal="right"><ProductPreview /></div>
         </section>
 
-        <section className="border-y border-[#eae8e1] bg-white/70 py-7">
+        <section className="border-y border-[#eae8e1] bg-white/70 py-7" data-reveal="up">
           <div className="page-container grid gap-6 sm:grid-cols-3">
             {[["Less guesswork", "Make expectations visible"], ["One guided process", "From request to final brief"], ["People stay in control", "Review before moving forward"]].map(([title, subtitle]) => <div key={title} className="text-center"><p className="text-[13px] font-semibold text-[#34372f]">{title}</p><p className="mt-1.5 text-[11px] text-[#92938a]">{subtitle}</p></div>)}
           </div>
         </section>
 
         <section className="page-container grid items-center gap-14 py-24 lg:grid-cols-2 lg:py-28">
-          <div>
+          <div data-reveal="left">
             <p className="text-[10px] font-bold uppercase tracking-[2px] text-[#899783]">The problem</p>
             <h2 className="font-display mt-4 max-w-lg text-3xl font-semibold leading-tight tracking-[-1px] text-[#242622] sm:text-[40px]">A good project can get lost in an unclear request.</h2>
             <p className="mt-6 max-w-lg text-sm leading-8 text-[#777970]">Clients often know what they want to achieve, but the details are scattered across messages, assumptions, and conversations. That leaves freelancers guessing about scope, deliverables, and expectations.</p>
             <p className="mt-4 max-w-lg text-sm leading-8 text-[#777970]">BriefReady creates a shared point of clarity, so everyone can understand the work before it moves forward.</p>
           </div>
-          <div className="rounded-[22px] border border-[#eae8e1] bg-white p-6 sm:p-8">
+          <div className="rounded-[22px] border border-[#eae8e1] bg-white p-6 sm:p-8" data-reveal="right">
             <p className="text-[10px] font-bold uppercase tracking-[1.6px] text-[#999a91]">From uncertainty to alignment</p>
             <div className="mt-5 space-y-3">{["Incomplete requirements", "Unclear scope and deliverables", "Open questions and assumptions", "Information spread across messages"].map((item) => <div key={item} className="flex items-center gap-3 rounded-xl bg-[#f8f7f3] px-4 py-3 text-[12px] text-[#686b62]"><CircleHelp size={15} className="text-[#a58b5d]" />{item}</div>)}</div>
             <div className="my-5 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[1.3px] text-[#899783]"><ArrowRight size={14} /> Organized with BriefReady</div>
@@ -169,22 +184,22 @@ export default function Landing() {
 
         <section id="features" className="border-y border-[#eae8e1] bg-white py-24">
           <div className="page-container">
-            <div className="max-w-xl"><p className="text-[10px] font-bold uppercase tracking-[2px] text-[#899783]">A connected workspace</p><h2 className="font-display mt-4 text-3xl font-semibold tracking-[-1px] text-[#242622] sm:text-[40px]">Everything needed to get on the same page.</h2><p className="mt-4 text-sm leading-7 text-[#777970]">A practical workflow that takes a project from an initial request to a brief that is ready to share.</p></div>
+            <div className="max-w-xl" data-reveal="up"><p className="text-[10px] font-bold uppercase tracking-[2px] text-[#899783]">A connected workspace</p><h2 className="font-display mt-4 text-3xl font-semibold tracking-[-1px] text-[#242622] sm:text-[40px]">Everything needed to get on the same page.</h2><p className="mt-4 text-sm leading-7 text-[#777970]">A practical workflow that takes a project from an initial request to a brief that is ready to share.</p></div>
             <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-              {features.map(({ icon: Icon, title, description }, index) => <article key={title} className="group rounded-2xl border border-[#eeece6] bg-[#fdfdfa] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#d9dfd3] hover:shadow-[0_14px_35px_rgba(44,48,39,0.06)]"><div className="flex items-center justify-between"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#edf1e9] text-[#71816b] transition-colors group-hover:bg-[#899783] group-hover:text-white"><Icon size={18} /></span><span className="text-[10px] font-semibold tracking-widest text-[#c2c3ba]">0{index + 1}</span></div><h3 className="mt-6 text-[14px] font-semibold text-[#34372f]">{title}</h3><p className="mt-2 text-[12px] leading-6 text-[#85867d]">{description}</p></article>)}
+              {features.map(({ icon: Icon, title, description }, index) => <article key={title} className="group rounded-2xl border border-[#eeece6] bg-[#fdfdfa] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#d9dfd3] hover:shadow-[0_14px_35px_rgba(44,48,39,0.06)]" data-reveal="up" style={{ "--reveal-delay": `${index * 90}ms` }}><div className="flex items-center justify-between"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#edf1e9] text-[#71816b] transition-colors group-hover:bg-[#899783] group-hover:text-white"><Icon size={18} /></span><span className="text-[10px] font-semibold tracking-widest text-[#c2c3ba]">0{index + 1}</span></div><h3 className="mt-6 text-[14px] font-semibold text-[#34372f]">{title}</h3><p className="mt-2 text-[12px] leading-6 text-[#85867d]">{description}</p></article>)}
             </div>
           </div>
         </section>
 
         <section id="how-it-works" className="page-container py-24 lg:py-28">
-          <div className="mx-auto max-w-xl text-center"><p className="text-[10px] font-bold uppercase tracking-[2px] text-[#899783]">How it works</p><h2 className="font-display mt-4 text-3xl font-semibold tracking-[-1px] text-[#242622] sm:text-[40px]">Four steps to a clearer brief.</h2><p className="mt-4 text-sm leading-7 text-[#777970]">AI helps organize the information. You guide the decisions at every stage.</p></div>
+          <div className="mx-auto max-w-xl text-center" data-reveal="up"><p className="text-[10px] font-bold uppercase tracking-[2px] text-[#899783]">How it works</p><h2 className="font-display mt-4 text-3xl font-semibold tracking-[-1px] text-[#242622] sm:text-[40px]">Four steps to a clearer brief.</h2><p className="mt-4 text-sm leading-7 text-[#777970]">AI helps organize the information. You guide the decisions at every stage.</p></div>
           <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {steps.map(({ number, icon: Icon, title, description }) => <article key={number} className="rounded-2xl border border-[#eae8e1] bg-white p-6"><div className="flex items-center justify-between"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#edf1e9] text-[#71816b]"><Icon size={18} /></span><span className="font-display text-xl font-semibold text-[#d6d7ce]">{number}</span></div><h3 className="mt-7 text-[14px] font-semibold text-[#34372f]">{title}</h3><p className="mt-2 text-[12px] leading-6 text-[#85867d]">{description}</p></article>)}
+            {steps.map(({ number, icon: Icon, title, description }) => <article key={number} className="rounded-2xl border border-[#eae8e1] bg-white p-6" data-reveal="up" style={{ "--reveal-delay": `${Number(number) * 75}ms` }}><div className="flex items-center justify-between"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#edf1e9] text-[#71816b]"><Icon size={18} /></span><span className="font-display text-xl font-semibold text-[#d6d7ce]">{number}</span></div><h3 className="mt-7 text-[14px] font-semibold text-[#34372f]">{title}</h3><p className="mt-2 text-[12px] leading-6 text-[#85867d]">{description}</p></article>)}
           </div>
         </section>
 
         <section id="about" className="page-container pb-24">
-          <div className="rounded-[24px] border border-[#e5e7df] bg-[#eef1eb] px-7 py-16 text-center sm:px-14">
+          <div className="rounded-[24px] border border-[#e5e7df] bg-[#eef1eb] px-7 py-16 text-center sm:px-14" data-reveal="up">
             <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-[#71816b]"><Layers3 size={21} /></span>
             <h2 className="font-display mx-auto mt-6 max-w-2xl text-3xl font-semibold tracking-[-1px] text-[#242622] sm:text-[40px]">Start with clarity. Build with confidence.</h2>
             <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-[#777970]">Bring the request. Work through the unknowns. Create a brief that gives everyone a clearer direction.</p>
