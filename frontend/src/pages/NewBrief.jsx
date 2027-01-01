@@ -272,7 +272,7 @@ function NewBrief() {
               className="mx-auto mb-3 animate-spin text-[#788873]"
             />
 
-            <h3 className="font-semibold">
+            <h3 className="text-base font-semibold tracking-tight text-[#30332D]">
               Restoring your saved analysis...
             </h3>
 
@@ -431,32 +431,46 @@ function NewBrief() {
 
         {/* Analysis Results */}
         {analysis && (
-          <section className="mt-10 space-y-6">
+          <section className="mt-12 space-y-5 sm:mt-16 sm:space-y-6">
             {/* Analysis Heading */}
-            <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#E8E9E2] pb-5">
               <div>
-                <p className="text-sm font-medium text-[#788873]">
+                <p className="text-[11px] font-semibold tracking-[0.18em] text-[#899783]">
                   {resumeAnalysisId
                     ? "SAVED ANALYSIS RESTORED"
                     : "ANALYSIS COMPLETE"}
                 </p>
 
-                <h2 className="mt-1 text-2xl font-semibold">
+                <h2 className="mt-2 text-3xl font-semibold tracking-[-0.035em] text-[#292C26] sm:text-4xl">
                   Project analysis
                 </h2>
               </div>
 
-              <span className="rounded-full bg-[#EEF3EC] px-3 py-1.5 text-xs font-medium text-[#657B60]">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E2E9DE] bg-[#F3F6F0] px-3.5 py-2 text-xs font-semibold text-[#657B60]">
                 <CheckCircle2 className="mr-1 inline" size={14} />
                 Generated
               </span>
             </div>
 
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+              {[
+                { label: "Requirements", value: analysis.requirements?.length || 0 },
+                { label: "Confirmed", value: analysis.requirements?.filter((item) => item.status === "confirmed").length || 0 },
+                { label: "Open questions", value: analysis.clarificationQuestions?.length || 0 },
+                { label: "Deliverables", value: analysis.deliverables?.length || 0 },
+              ].map((metric) => (
+                <div key={metric.label} className="rounded-2xl border border-[#EAECE6] bg-white px-4 py-4">
+                  <p className="text-2xl font-semibold tracking-tight text-[#34382F]">{metric.value}</p>
+                  <p className="mt-1 text-xs font-medium text-[#898D82]">{metric.label}</p>
+                </div>
+              ))}
+            </div>
+
             {/* Project Summary */}
-            <div className="rounded-xl border border-[#EAE8E1] bg-white p-6">
-              <div className="mb-4 flex items-center gap-2">
+            <div className="rounded-2xl border border-[#EAE8E1] bg-white p-6 shadow-[0_8px_28px_rgba(36,38,34,0.025)] sm:p-7">
+              <div className="mb-5 flex items-center gap-3">
                 <FileText className="text-[#788873]" size={20} />
-                <h3 className="font-semibold">Project summary</h3>
+                <h3 className="text-base font-semibold tracking-tight text-[#30332D]">Project summary</h3>
               </div>
 
               <p className="text-sm leading-7 text-[#66675F]">
@@ -465,10 +479,10 @@ function NewBrief() {
             </div>
 
             {/* Requirements */}
-            <div className="rounded-xl border border-[#EAE8E1] bg-white p-6">
-              <div className="mb-5 flex items-center gap-2">
+            <div className="rounded-2xl border border-[#EAE8E1] bg-white p-6 shadow-[0_8px_28px_rgba(36,38,34,0.025)] sm:p-7">
+              <div className="mb-5 flex items-center gap-3">
                 <ClipboardList className="text-[#788873]" size={20} />
-                <h3 className="font-semibold">
+                <h3 className="text-base font-semibold tracking-tight text-[#30332D]">
                   Identified requirements
                 </h3>
               </div>
@@ -478,7 +492,7 @@ function NewBrief() {
                   {analysis.requirements.map((item, index) => (
                     <div
                       key={index}
-                      className="border-b border-[#F0EEE8] pb-4 last:border-0 last:pb-0"
+                      className="rounded-xl border border-[#F0EEE8] bg-[#FDFDFC] p-4 transition-colors hover:bg-[#FAFBF8] sm:p-5"
                     >
                       <div className="flex flex-wrap items-start justify-between gap-2">
                         <p className="text-sm font-medium">
@@ -528,10 +542,10 @@ function NewBrief() {
             </div>
 
             {/* Ambiguities */}
-            <div className="rounded-xl border border-[#EAE8E1] bg-white p-6">
-              <div className="mb-5 flex items-center gap-2">
+            <div className="rounded-2xl border border-[#EAE8E1] bg-white p-6 shadow-[0_8px_28px_rgba(36,38,34,0.025)] sm:p-7">
+              <div className="mb-5 flex items-center gap-3">
                 <AlertCircle className="text-[#A18A5E]" size={20} />
-                <h3 className="font-semibold">
+                <h3 className="text-base font-semibold tracking-tight text-[#30332D]">
                   Ambiguities to resolve
                 </h3>
               </div>
@@ -541,7 +555,7 @@ function NewBrief() {
                   {analysis.ambiguities.map((item, index) => (
                     <li
                       key={index}
-                      className="rounded-lg bg-[#F6F2E9] p-4 text-sm text-gray-700"
+                      className="rounded-xl border border-[#EEE8D9] bg-[#FBF9F3] p-4 text-sm text-[#5F5C50] sm:p-5"
                     >
                       <p>
                         {typeof item === "string" ? item : item.text}
@@ -569,10 +583,10 @@ function NewBrief() {
             </div>
 
             {/* Deliverables */}
-            <div className="rounded-xl border border-[#EAE8E1] bg-white p-6">
-              <div className="mb-5 flex items-center gap-2">
+            <div className="rounded-2xl border border-[#EAE8E1] bg-white p-6 shadow-[0_8px_28px_rgba(36,38,34,0.025)] sm:p-7">
+              <div className="mb-5 flex items-center gap-3">
                 <CheckCircle2 className="text-[#748A6E]" size={20} />
-                <h3 className="font-semibold">
+                <h3 className="text-base font-semibold tracking-tight text-[#30332D]">
                   Expected deliverables
                 </h3>
               </div>
@@ -582,7 +596,7 @@ function NewBrief() {
                   {analysis.deliverables.map((item, index) => (
                     <li
                       key={index}
-                      className="flex gap-3 text-sm text-[#66675F]"
+                      className="flex gap-3 rounded-xl border border-[#EEF0EA] bg-[#FBFCFA] p-4 text-sm leading-6 text-[#66675F]"
                     >
                       <CheckCircle2
                         size={17}
@@ -600,11 +614,11 @@ function NewBrief() {
             </div>
 
             {/* Clarification Questions */}
-            <div className="rounded-xl border border-[#EAE8E1] bg-white p-6">
-              <div className="mb-5 flex items-center gap-2">
+            <div className="rounded-2xl border border-[#EAE8E1] bg-white p-6 shadow-[0_8px_28px_rgba(36,38,34,0.025)] sm:p-7">
+              <div className="mb-5 flex items-center gap-3">
                 <HelpCircle className="text-[#788873]" size={20} />
 
-                <h3 className="font-semibold">
+                <h3 className="text-base font-semibold tracking-tight text-[#30332D]">
                   Clarification questions
                 </h3>
               </div>
@@ -614,7 +628,7 @@ function NewBrief() {
                   {analysis.clarificationQuestions.map((item, index) => (
                     <div
                       key={index}
-                      className="rounded-lg bg-[#F8F7F3] p-4"
+                      className="rounded-xl border border-[#EEF0EA] bg-[#FBFCFA] p-4 sm:p-5"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <p className="text-sm font-medium">
@@ -636,7 +650,7 @@ function NewBrief() {
             </div>
 
             {/* Saved Analysis Information */}
-            <div className="rounded-xl border border-[#DCE4D8] bg-[#F1F4EE] p-5">
+            <div className="rounded-2xl border border-[#DCE4D8] bg-[#F1F4EE] p-5 sm:p-6">
               <div className="flex items-center gap-2">
                 <ShieldCheck className="text-[#687A63]" size={19} />
 
@@ -655,10 +669,10 @@ function NewBrief() {
             </div>
 
             {/* Approval Section */}
-            <div className="rounded-xl border border-[#EAE8E1] bg-white p-6">
+            <div className="rounded-2xl border border-[#EAE8E1] bg-white p-6 shadow-[0_8px_28px_rgba(36,38,34,0.025)] sm:p-7">
               <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                  <h3 className="font-semibold">
+                  <h3 className="text-base font-semibold tracking-tight text-[#30332D]">
                     {approved
                       ? "Analysis already approved!"
                       : "Ready to proceed?"}
