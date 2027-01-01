@@ -87,13 +87,44 @@ export default function Signup() {
         </Link>
 
         <div className="relative max-w-lg">
+          <style>{`
+            @keyframes signup-dust {
+              0%, 12% { opacity: 1; filter: blur(0); transform: translate3d(0, 0, 0) rotate(0) scale(1); color: #B8C5AE; }
+              34%, 52% { opacity: 0; filter: blur(6px); transform: translate3d(var(--dust-x), var(--dust-y), 0) rotate(var(--dust-r)) scale(.35); color: #E5D5AE; }
+              76% { opacity: 0; filter: blur(3px); transform: translate3d(0, 0, 0) rotate(0) scale(.7); color: #D5C49A; }
+              92%, 100% { opacity: 1; filter: blur(0); transform: translate3d(0, 0, 0) rotate(0) scale(1); color: #B8C5AE; }
+            }
+            @media (prefers-reduced-motion: reduce) { .signup-dust-letter { animation: none !important; } }
+          `}</style>
           <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-white/10 text-[#C3D0BA]">
             <Sparkles size={24} />
           </div>
 
           <h1 className="font-display text-5xl leading-tight font-bold">
             Turn your ideas into{" "}
-            <span className="text-[#B8C5AE]">actionable briefs.</span>
+            <span className="inline-block whitespace-nowrap" role="img" aria-label="actionable briefs">
+              {Array.from("actionable briefs.").map((character, index) => {
+                const x = ((index * 17) % 34) - 17;
+                const y = -12 - ((index * 11) % 25);
+                const rotation = ((index * 13) % 70) - 35;
+                return (
+                  <span
+                    key={index}
+                    aria-hidden="true"
+                    className="signup-dust-letter inline-block text-[#B8C5AE]"
+                    style={{
+                      animation: "signup-dust 6.5s ease-in-out infinite",
+                      animationDelay: index * 38 + "ms",
+                      "--dust-x": x + "px",
+                      "--dust-y": y + "px",
+                      "--dust-r": rotation + "deg",
+                    }}
+                  >
+                    {character === " " ? "\u00A0" : character}
+                  </span>
+                );
+              })}
+            </span>
           </h1>
 
           <p className="mt-6 text-base leading-8 text-[#D5D8D0]">
