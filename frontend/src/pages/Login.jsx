@@ -83,6 +83,48 @@ export default function Login() {
           </div>
 
           <style>{`
+            @keyframes login-card-arrive {
+              from { opacity: 0; transform: translateY(22px) scale(.985); }
+              to { opacity: 1; transform: translateY(0) scale(1); }
+            }
+            @keyframes login-glow-breathe {
+              0%, 100% { opacity: .45; transform: scale(.96); }
+              50% { opacity: .8; transform: scale(1.04); }
+            }
+            .login-panel {
+              position: relative;
+              isolation: isolate;
+              animation: login-card-arrive .75s cubic-bezier(.2,.75,.25,1) both;
+              transition: box-shadow .35s ease, transform .35s ease;
+            }
+            .login-panel::before {
+              content: "";
+              position: absolute;
+              z-index: -1;
+              inset: -14px;
+              border-radius: 38px;
+              background: radial-gradient(ellipse at 50% 45%, rgba(137,151,131,.2), rgba(213,196,154,.1) 45%, transparent 72%);
+              filter: blur(18px);
+              animation: login-glow-breathe 6s ease-in-out infinite;
+              pointer-events: none;
+            }
+            .login-panel:hover {
+              box-shadow: 0 30px 90px rgba(44,48,39,.10);
+              transform: translateY(-3px);
+            }
+            .login-field {
+              transition: border-color .25s ease, background .25s ease, box-shadow .25s ease, transform .25s ease;
+            }
+            .login-field:hover {
+              border-color: #C7D0C1;
+              background: #FFFFFF;
+              box-shadow: 0 5px 16px rgba(80,94,72,.055);
+            }
+            .login-field:focus-within {
+              transform: translateY(-1px);
+              background: #FFFFFF;
+              box-shadow: 0 0 0 4px rgba(137,151,131,.13), 0 8px 22px rgba(80,94,72,.08);
+            }
             @keyframes briefready-dust {
               0%, 10% { opacity: 1; filter: blur(0); transform: translate3d(0, 0, 0) rotate(0) scale(1); color: #B8C5AE; text-shadow: 0 0 0 transparent; }
               30%, 48% { opacity: 0; filter: blur(7px); transform: translate3d(var(--dust-x), var(--dust-y), 0) rotate(var(--dust-r)) scale(.35); color: #E5D5AE; text-shadow: 0 0 18px #D5C49A; }
@@ -112,7 +154,9 @@ export default function Login() {
               animation: briefready-orbit 3s ease-in-out infinite;
             }
             @media (prefers-reduced-motion: reduce) {
-              .briefready-dust-letter, .briefready-highlight, .briefready-orbit { animation: none !important; }
+              .briefready-dust-letter, .briefready-highlight, .briefready-orbit, .login-panel { animation: none !important; }
+              .login-panel::before { animation: none !important; }
+              .login-panel, .login-field { transition: none !important; }
             }
           `}</style>
           <h1 className="font-display text-5xl leading-tight font-bold">
@@ -163,7 +207,7 @@ export default function Login() {
 
       {/* Right Side */}
       <div className="flex min-h-screen items-center justify-center px-6 py-12 sm:px-10 lg:bg-[#F8F7F3] xl:px-16">
-        <div className="w-full max-w-[420px] rounded-[28px] border border-[#EAE8E1] bg-white px-7 py-9 shadow-[0_24px_80px_rgba(44,48,39,0.055)] sm:px-10 sm:py-11">
+        <div className="login-panel w-full max-w-[420px] rounded-[28px] border border-[#EAE8E1] bg-white px-7 py-9 shadow-[0_24px_80px_rgba(44,48,39,0.055)] sm:px-10 sm:py-11">
 
           <Link
             to="/"
@@ -195,7 +239,7 @@ export default function Login() {
                 Email address
               </label>
 
-              <div className="flex items-center gap-3 rounded-xl border border-[#E5E3DB] bg-[#FCFCFA] px-4 transition duration-200 focus-within:border-[#899783] focus-within:ring-4 focus-within:ring-[#899783]/15">
+              <div className="login-field flex items-center gap-3 rounded-xl border border-[#E5E3DB] bg-[#FCFCFA] px-4 focus-within:border-[#899783]">
                 <Mail size={18} className="text-[#B0B5AA]" />
 
                 <input
@@ -217,7 +261,7 @@ export default function Login() {
                 Password
               </label>
 
-              <div className="flex items-center gap-3 rounded-xl border border-[#E5E3DB] bg-[#FCFCFA] px-4 transition duration-200 focus-within:border-[#899783] focus-within:ring-4 focus-within:ring-[#899783]/15">
+              <div className="login-field flex items-center gap-3 rounded-xl border border-[#E5E3DB] bg-[#FCFCFA] px-4 focus-within:border-[#899783]">
                 <LockKeyhole size={18} className="text-[#B0B5AA]" />
 
                 <input
