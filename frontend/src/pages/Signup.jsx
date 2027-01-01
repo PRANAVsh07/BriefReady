@@ -72,7 +72,7 @@ export default function Signup() {
     <div className="min-h-screen bg-[#F8F7F3] lg:grid lg:grid-cols-2">
 
       {/* Left Side */}
-      <div className="relative hidden w-1/2 flex-col justify-between overflow-hidden bg-[#292D27] p-12 text-white lg:flex">
+      <div className="relative hidden min-h-screen flex-col justify-between overflow-hidden bg-[#292D27] p-12 text-white lg:flex">
         <div className="absolute -right-40 top-20 h-96 w-96 rounded-full bg-[#9BAA91]/20 blur-3xl" />
         <div className="absolute -bottom-40 -left-20 h-96 w-96 rounded-full bg-[#B8A77D]/10 blur-3xl" />
 
@@ -93,7 +93,7 @@ export default function Signup() {
 
           <h1 className="font-display text-5xl leading-tight font-bold">
             Turn your ideas into{" "}
-            <span className="text-violet-400">actionable briefs.</span>
+            <span className="text-[#B8C5AE]">actionable briefs.</span>
           </h1>
 
           <p className="mt-6 text-base leading-8 text-[#D5D8D0]">
@@ -143,7 +143,7 @@ export default function Signup() {
               </label>
 
               <div className="flex items-center gap-3 rounded-xl border border-[#E5E3DB] bg-[#FCFCFA] px-4 transition duration-300 hover:border-[#C7D0C1] hover:bg-white hover:shadow-[0_5px_16px_rgba(80,94,72,0.055)] focus-within:border-[#899783] focus-within:bg-white focus-within:ring-4 focus-within:ring-[#899783]/15">
-                <UserRound size={18} className="text-neutral-400" />
+                <UserRound size={18} className="text-[#B0B5AA]" />
 
                 <input
                   type="text"
@@ -166,7 +166,7 @@ export default function Signup() {
                 Email address
               </label>
 
-              <div className="flex items-center gap-3 rounded-xl border border-neutral-200 px-4 transition focus-within:border-[#635bff] focus-within:ring-4 focus-within:ring-[#635bff]/10">
+              <div className="flex items-center gap-3 rounded-xl border border-[#E5E3DB] bg-[#FCFCFA] px-4 transition duration-300 hover:border-[#C7D0C1] hover:bg-white hover:shadow-[0_5px_16px_rgba(80,94,72,0.055)] focus-within:border-[#899783] focus-within:bg-white focus-within:ring-4 focus-within:ring-[#899783]/15">
                 <Mail size={18} className="text-neutral-400" />
 
                 <input
@@ -177,7 +177,7 @@ export default function Signup() {
                   placeholder="you@example.com"
                   autoComplete="email"
                   required
-                  className="h-12 w-full bg-transparent text-sm outline-none placeholder:text-neutral-400"
+                  className="h-12 w-full bg-transparent text-sm outline-none placeholder:text-[#B0B5AA]"
                 />
               </div>
             </div>
