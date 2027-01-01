@@ -14,6 +14,7 @@ import {
   Sparkles,
   Workflow,
 } from "lucide-react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import Navbar from "../components/Navbar";
 
@@ -34,39 +35,81 @@ const steps = [
 ];
 
 function ProductPreview() {
+  const [activeStage, setActiveStage] = useState(0);
+
+  const stages = [
+    { label: "Understanding the request", detail: "Reading the client's message and identifying the project goal.", status: "Analyzing", items: ["Project goal detected", "Core intent understood", "Context organized"] },
+    { label: "Extracting requirements", detail: "Turning broad ideas into clear, actionable requirements.", status: "Extracting", items: ["Product catalogue", "Customer accounts", "Shopping cart", "Secure checkout"] },
+    { label: "Finding what is missing", detail: "Spotting unanswered questions before anyone starts building.", status: "Clarifying", items: ["Payment provider", "Delivery locations", "Launch timeline"] },
+    { label: "Building your project brief", detail: "Bringing the decisions together into one structured brief.", status: "Structuring", items: ["Scope & deliverables", "Constraints & timeline", "Open questions resolved"] },
+  ];
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setActiveStage((current) => (current + 1) % stages.length);
+    }, 2800);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const current = stages[activeStage];
+
   return (
     <div className="relative mx-auto w-full max-w-[540px]">
+      <style>{`
+        @keyframes briefready-scan { 0% { transform: translateY(-8px); opacity: 0; } 18% { opacity: .8; } 82% { opacity: .8; } 100% { transform: translateY(170px); opacity: 0; } }
+        @keyframes briefready-orbit { to { transform: rotate(360deg); } }
+        @keyframes briefready-dot { 0%, 100% { opacity: .35; transform: scale(.85); } 50% { opacity: 1; transform: scale(1); } }
+        @keyframes briefready-enter { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+        .briefready-scan { animation: briefready-scan 2.8s ease-in-out infinite; }
+        .briefready-orbit { animation: briefready-orbit 12s linear infinite; }
+        .briefready-enter { animation: briefready-enter .35s ease both; }
+        @media (prefers-reduced-motion: reduce) {
+          .briefready-scan, .briefready-orbit { animation: none !important; }
+          .briefready-enter { animation: none !important; }
+        }
+      `}</style>
       <div className="absolute -inset-6 rounded-[36px] bg-[#dfe5d9]/60 blur-3xl" />
       <div className="relative overflow-hidden rounded-[24px] border border-[#eae8e1] bg-white shadow-[0_28px_80px_rgba(44,48,39,0.10)]">
         <div className="flex items-center justify-between border-b border-[#efeee9] px-6 py-4">
           <div className="flex items-center gap-3">
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#eef1eb] text-[#71816b]"><Layers3 size={17} /></div>
-            <div><p className="text-[13px] font-bold text-[#292b26]">Project workspace</p><p className="mt-0.5 text-[11px] text-[#999a91]">Website redesign</p></div>
+            <div><p className="text-[13px] font-bold text-[#292b26]">BriefReady AI workspace</p><p className="mt-0.5 text-[11px] text-[#999a91]">Website redesign · Live preview</p></div>
           </div>
-          <span className="rounded-full bg-[#edf2e9] px-3 py-1.5 text-[10px] font-semibold text-[#65775f]">Analysis reviewed</span>
+          <span className="inline-flex items-center gap-2 rounded-full bg-[#edf2e9] px-3 py-1.5 text-[10px] font-semibold text-[#65775f]"><span className="h-1.5 w-1.5 rounded-full bg-[#899783]" style={{ animation: "briefready-dot 1.4s ease-in-out infinite" }} /> AI at work</span>
         </div>
+
         <div className="space-y-5 p-6">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[1.7px] text-[#999a91]">Original client request</p>
+            <p className="text-[10px] font-bold uppercase tracking-[1.7px] text-[#999a91]">01 / Client request</p>
             <p className="mt-2 rounded-xl bg-[#f8f7f3] p-4 text-[12px] leading-6 text-[#666960]">“I need a modern website for my online store. Customers should be able to browse products and place orders easily.”</p>
           </div>
-          <div className="rounded-2xl border border-[#e8ebe4] bg-[#fbfcfa] p-4">
-            <div className="mb-3 flex items-center gap-2 text-[#71816b]"><Sparkles size={15} /><span className="text-[12px] font-bold text-[#34372f]">AI analysis</span><span className="ml-auto text-[10px] text-[#8c9585]">Ready to review</span></div>
-            <p className="text-[12px] leading-6 text-[#696d63]">An e-commerce platform where customers can discover products, manage a cart, and complete purchases through a secure checkout experience.</p>
-          </div>
-          <div>
-            <div className="mb-3 flex items-center justify-between"><p className="text-[12px] font-bold text-[#34372f]">Identified requirements</p><span className="text-[10px] text-[#899783]">4 items</span></div>
-            <div className="grid grid-cols-2 gap-2">
-              {["Product catalogue", "Customer accounts", "Shopping cart", "Secure checkout"].map((item) => <div key={item} className="flex items-center gap-2 rounded-lg border border-[#efeee9] px-3 py-2.5 text-[10px] font-medium text-[#686b62]"><CheckCircle2 size={13} className="shrink-0 text-[#899783]" />{item}</div>)}
+
+          <div className="relative overflow-hidden rounded-2xl border border-[#e8ebe4] bg-[#fbfcfa] p-4">
+            <div className="pointer-events-none absolute inset-x-0 top-0 h-12 bg-gradient-to-b from-[#e6ecdf]/70 to-transparent" />
+            <div className="briefready-scan pointer-events-none absolute inset-x-4 top-0 h-px bg-[#899783] shadow-[0_0_12px_2px_rgba(137,151,131,0.35)]" />
+            <div className="relative flex items-center gap-2 text-[#71816b]"><Sparkles size={15} /><span className="text-[12px] font-bold text-[#34372f]">AI is working through the brief</span><span className="ml-auto text-[10px] text-[#8c9585]">{current.status}</span></div>
+            <div key={activeStage} className="briefready-enter mt-4">
+              <p className="text-[13px] font-semibold text-[#34372f]">{current.label}</p>
+              <p className="mt-1 text-[11px] leading-5 text-[#777970]">{current.detail}</p>
+              <div className="mt-3 space-y-2">
+                {current.items.map((item, index) => <div key={item} className="flex items-center gap-2 text-[11px] text-[#686b62]" style={{ animation: "briefready-enter .35s ease both", animationDelay: `${index * 90}ms` }}><CheckCircle2 size={13} className="shrink-0 text-[#899783]" />{item}</div>)}
+              </div>
             </div>
+            <div className="mt-4 flex gap-1.5">
+              {stages.map((stage, index) => <div key={stage.status} className={`h-1 flex-1 rounded-full transition-colors duration-500 ${index <= activeStage ? "bg-[#899783]" : "bg-[#e7e8e1]"}`} />)}
+            </div>
+            <div className="mt-2 flex justify-between text-[9px] text-[#a0a197]"><span>AI workflow</span><span>Stage {activeStage + 1} of {stages.length}</span></div>
           </div>
-          <div className="rounded-xl border border-[#eee9dc] bg-[#fbf8f0] p-4">
-            <div className="flex items-center gap-2"><CircleHelp size={14} className="text-[#a58b5d]" /><span className="text-[11px] font-semibold text-[#555044]">Needs clarification</span><span className="ml-auto rounded-full bg-[#f1eadb] px-2 py-1 text-[9px] font-semibold text-[#8d774f]">2 questions</span></div>
-            <p className="mt-2 text-[11px] leading-5 text-[#777263]">Which payment provider should the store use?</p>
+
+          <div className="grid grid-cols-2 gap-2">
+            <div className="rounded-xl border border-[#efeee9] p-3"><div className="flex items-center gap-2 text-[#71816b]"><ScanSearch size={14} /><span className="text-[10px] font-semibold text-[#55584f]">Request analysis</span></div><p className="mt-2 text-[10px] text-[#999a91]">Understand the real goal</p></div>
+            <div className="rounded-xl border border-[#efeee9] p-3"><div className="flex items-center gap-2 text-[#71816b]"><CircleHelp size={14} /><span className="text-[10px] font-semibold text-[#55584f]">Gap detection</span></div><p className="mt-2 text-[10px] text-[#999a91]">Surface missing details</p></div>
+            <div className="rounded-xl border border-[#efeee9] p-3"><div className="flex items-center gap-2 text-[#71816b]"><ClipboardCheck size={14} /><span className="text-[10px] font-semibold text-[#55584f]">Guided completion</span></div><p className="mt-2 text-[10px] text-[#999a91]">Resolve open questions</p></div>
+            <div className="rounded-xl border border-[#efeee9] p-3"><div className="flex items-center gap-2 text-[#71816b]"><FileText size={14} /><span className="text-[10px] font-semibold text-[#55584f]">Brief generation</span></div><p className="mt-2 text-[10px] text-[#999a91]">Create a shareable brief</p></div>
           </div>
-          <div className="border-t border-[#efeee9] pt-4">
-            <div className="mb-3 flex items-center justify-between"><p className="text-[11px] font-semibold text-[#55584f]">Your brief journey</p><span className="text-[10px] text-[#999a91]">In progress</span></div>
-            <div className="flex gap-1.5">{["Analysis", "Review", "Complete", "Brief"].map((label, i) => <div key={label} className="min-w-0 flex-1"><div className={`h-1 rounded-full ${i < 2 ? "bg-[#899783]" : "bg-[#eae8e1]"}`} /><p className="mt-2 truncate text-[9px] text-[#999a91]">{label}</p></div>)}</div>
+          <div className="flex items-center justify-between border-t border-[#efeee9] pt-4">
+            <div><p className="text-[11px] font-semibold text-[#55584f]">Human-approved workflow</p><p className="mt-1 text-[10px] text-[#999a91]">AI assists. You make the decisions.</p></div>
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#edf2e9] text-[#71816b]"><ShieldCheck size={16} /></span>
           </div>
         </div>
       </div>
