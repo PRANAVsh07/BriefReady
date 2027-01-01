@@ -266,23 +266,42 @@ function NewBrief() {
           onSubmit={handleAnalyze}
           className="rounded-3xl border border-[#EAE8E1] bg-white p-6 shadow-[0_16px_50px_rgba(36,38,34,0.045)] sm:p-9"
         >
-          <label className="mb-3 block text-sm font-semibold">
-            Describe your project
-          </label>
+          <div className="overflow-hidden rounded-[1.75rem] border border-[#E7EAE5] bg-[#FBFCFA] shadow-[0_8px_30px_rgba(36,38,34,0.035)] transition duration-300 focus-within:border-[#C8D2C2] focus-within:shadow-[0_12px_36px_rgba(111,132,103,0.09)]">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#EEF0EC] px-5 py-4 sm:px-6">
+              <label htmlFor="project-request" className="flex items-center gap-2.5 text-sm font-semibold text-[#34372F]">
+                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#EDF2E9] text-[#788873]">
+                  <Sparkles size={16} />
+                </span>
+                Your project prompt
+              </label>
 
-          <textarea
-            value={projectRequest}
-            onChange={(e) => setProjectRequest(e.target.value)}
-            placeholder="Example: I want to build an e-commerce website where users can browse products, add items to cart, make payments and track their orders. Admin should be able to manage products and orders..."
-            rows={8}
-            maxLength={10000}
-            disabled={loading || loadingSavedAnalysis}
-            className="w-full resize-y rounded-3xl border border-[#ECEEEB] bg-[#FAFBFA] p-5 text-sm leading-7 text-[#242622] outline-none transition duration-200 placeholder:text-[#858B91] focus:border-[#AAB6A4] focus:bg-white focus:ring-4 focus:ring-[#F0F3EE] disabled:opacity-60"
-          />
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E7ECE3] bg-white px-3 py-1.5 text-[11px] font-medium tracking-wide text-[#788873]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#91A48A]" />
+                AI-assisted analysis
+              </span>
+            </div>
 
-          <div className="mt-2 flex items-center justify-between text-xs text-[#999990]">
-            <span>Be as descriptive as possible.</span>
-            <span>{projectRequest.length}/10000</span>
+            <textarea
+              id="project-request"
+              value={projectRequest}
+              onChange={(e) => setProjectRequest(e.target.value)}
+              placeholder="Tell us what you want to build, who it is for, what it should do, and any ideas or constraints you already have..."
+              rows={9}
+              maxLength={10000}
+              disabled={loading || loadingSavedAnalysis}
+              className="min-h-[230px] w-full resize-y border-0 bg-transparent px-5 py-5 text-[15px] leading-8 text-[#242622] outline-none placeholder:text-[#A0A49B] focus:ring-0 disabled:opacity-60 sm:px-6 sm:py-6"
+            />
+
+            <div className="flex flex-col gap-2 border-t border-[#EEF0EC] px-5 py-3.5 text-xs text-[#92958C] sm:flex-row sm:items-center sm:justify-between sm:px-6">
+              <span className="flex items-center gap-2">
+                <HelpCircle size={14} className="text-[#9AA392]" />
+                More detail helps us create a clearer project brief.
+              </span>
+              <span className="self-end tabular-nums sm:self-auto">
+                <span className={projectRequest.length > 9500 ? "font-semibold text-[#A66F68]" : "text-[#666D61]"}>{projectRequest.length.toLocaleString()}</span>
+                <span> / 10,000 characters</span>
+              </span>
+            </div>
           </div>
 
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
