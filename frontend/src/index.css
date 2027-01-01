@@ -154,3 +154,30 @@ a { color: inherit; text-decoration: none; }
     animation: none !important;
   }
 }
+
+
+/* A quiet, one-time accent on the returning user's name. */
+.welcome-name {
+  display: inline-block;
+  color: #71816b;
+  animation: welcome-name-in 850ms cubic-bezier(.2,.75,.25,1) both;
+}
+
+@keyframes welcome-name-in {
+  from {
+    opacity: 0;
+    transform: translateY(9px);
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .welcome-name {
+    animation: none;
+  }
+}
