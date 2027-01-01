@@ -662,75 +662,89 @@ function NewBrief() {
             </div>
 
             {/* Saved Analysis Information */}
-            <div className="rounded-2xl border border-[#DCE4D8] bg-[#F1F4EE] p-5 sm:p-6">
-              <div className="flex items-center gap-2">
-                <ShieldCheck className="text-[#687A63]" size={19} />
-
-                <p className="text-sm font-medium text-[#566650]">
-                  Your analysis has been saved.
-                </p>
+            <div className="flex flex-col gap-3 rounded-2xl border border-[#DCE4D8] bg-[#F1F4EE] p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+              <div className="flex items-start gap-3">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-[#687A63] shadow-sm">
+                  <ShieldCheck size={20} />
+                </span>
+                <div>
+                  <p className="text-sm font-semibold text-[#566650]">
+                    Your analysis is safely saved
+                  </p>
+                  <p className="mt-1 text-xs leading-5 text-[#788873]">
+                    You can return to these findings later.
+                  </p>
+                  <p className="mt-2 break-all font-mono text-[10px] text-[#929C8B]">
+                    ID: {analysisId}
+                  </p>
+                </div>
               </div>
-
-              <p className="mt-2 break-all text-xs text-[#788873]">
-                Analysis ID: {analysisId}
-              </p>
-
-              <p className="mt-3 text-sm text-[#66675F]">
-                Review the findings above before proceeding.
-              </p>
+              <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-[#DCE6D7] bg-white/80 px-3 py-1.5 text-[11px] font-medium text-[#687A63]">
+                <CheckCircle2 size={13} />
+                Saved
+              </span>
             </div>
 
             {/* Approval Section */}
-            <div className="rounded-2xl border border-[#EAE8E1] bg-white p-6 shadow-[0_8px_28px_rgba(36,38,34,0.025)] sm:p-7">
-              <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-                <div>
-                  <h3 className="text-base font-semibold tracking-tight text-[#30332D]">
-                    {approved
-                      ? "Analysis already approved!"
-                      : "Ready to proceed?"}
-                  </h3>
-
-                  <p className="mt-2 max-w-lg text-sm leading-6 text-[#85857D]">
-                    {approved
-                      ? "This analysis has already been approved. Continue to complete the missing project details."
-                      : "Make sure the generated requirements and project scope accurately reflect your idea before approval."}
-                  </p>
+            <div className="relative overflow-hidden rounded-3xl border border-[#E3E8DF] bg-white p-6 shadow-[0_14px_45px_rgba(36,38,34,0.045)] sm:p-8">
+              <div className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-[#F0F4ED] blur-3xl" />
+              <div className="relative flex flex-col gap-6">
+                <div className="flex items-start gap-3">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#EFF4EB] text-[#748A6E]">
+                    {approved ? <CheckCircle2 size={21} /> : <ShieldCheck size={21} />}
+                  </span>
+                  <div>
+                    <p className="text-[11px] font-semibold tracking-[0.16em] text-[#899783]">
+                      {approved ? "APPROVAL COMPLETE" : "YOUR NEXT STEP"}
+                    </p>
+                    <h3 className="mt-1 text-xl font-semibold tracking-tight text-[#30332D] sm:text-2xl">
+                      {approved ? "You're ready for the next stage." : "Does this brief reflect your idea?"}
+                    </h3>
+                    <p className="mt-2 max-w-2xl text-sm leading-6 text-[#85857D]">
+                      {approved
+                        ? "Your analysis is approved. Continue by answering the remaining clarification questions."
+                        : "Take a moment to review the requirements, gaps and deliverables. Once you approve, you'll move on to complete any missing project details."}
+                    </p>
+                  </div>
                 </div>
 
-                {approved ? (
-                  <button
-                    type="button"
-                    onClick={() =>
-                      navigate(`/completion/${analysisId}`)
-                    }
-                    className="flex shrink-0 items-center justify-center gap-2 rounded-lg bg-[#899783] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#74836F]"
-                  >
-                    <ArrowLeft size={17} />
-                    Continue Clarification
-                  </button>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={handleApprove}
-                    disabled={approving}
-                    className="flex shrink-0 items-center justify-center gap-2 rounded-lg bg-[#899783] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#74836F] disabled:cursor-not-allowed disabled:opacity-60"
-                  >
-                    {approving ? (
-                      <>
-                        <LoaderCircle
-                          size={17}
-                          className="animate-spin"
-                        />
-                        Approving...
-                      </>
-                    ) : (
-                      <>
-                        <CheckCircle2 size={17} />
-                        Approve Analysis
-                      </>
-                    )}
-                  </button>
-                )}
+                <div className="flex flex-col gap-3 border-t border-[#EEF0EA] pt-5 sm:flex-row sm:items-center sm:justify-between">
+                  <p className="max-w-md text-xs leading-5 text-[#92958C]">
+                    {approved
+                      ? "Your approved analysis is ready. Your original project request and findings remain saved."
+                      : "Approval confirms that the analysis is a good starting point. You can still provide additional details in the next step."}
+                  </p>
+
+                  {approved ? (
+                    <button
+                      type="button"
+                      onClick={() => navigate(`/completion/${analysisId}`)}
+                      className="flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[#899783] px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition duration-200 hover:-translate-y-0.5 hover:bg-[#74836F] hover:shadow-md"
+                    >
+                      Continue to clarification
+                      <ArrowLeft size={17} />
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={handleApprove}
+                      disabled={approving}
+                      className="flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[#899783] px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition duration-200 hover:-translate-y-0.5 hover:bg-[#74836F] hover:shadow-md disabled:cursor-not-allowed disabled:opacity-60"
+                    >
+                      {approving ? (
+                        <>
+                          <LoaderCircle size={17} className="animate-spin" />
+                          Approving analysis...
+                        </>
+                      ) : (
+                        <>
+                          <CheckCircle2 size={17} />
+                          Approve and continue
+                        </>
+                      )}
+                    </button>
+                  )}
+                </div>
               </div>
             </div>
           </section>
