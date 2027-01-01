@@ -70,6 +70,27 @@ function NewBrief() {
   const [projectRequest, setProjectRequest] = useState("");
   const [loading, setLoading] = useState(false);
   const [loadingSavedAnalysis, setLoadingSavedAnalysis] = useState(false);
+  const [analysisStage, setAnalysisStage] = useState(0);
+
+  const analysisStages = [
+    { title: "Understanding your idea", detail: "Reading your project description and identifying its main goal." },
+    { title: "Extracting requirements", detail: "Organizing the features, needs and expected outcomes." },
+    { title: "Checking for missing details", detail: "Looking for unclear points and questions that may need your input." },
+    { title: "Preparing your project brief", detail: "Bringing the findings together into a clear project overview." },
+  ];
+
+  useEffect(() => {
+    if (!loading) {
+      setAnalysisStage(0);
+      return;
+    }
+
+    const stageTimer = setInterval(() => {
+      setAnalysisStage((current) => (current + 1) % analysisStages.length);
+    }, 2200);
+
+    return () => clearInterval(stageTimer);
+  }, [loading]);
 
   const [analysis, setAnalysis] = useState(null);
   const [analysisId, setAnalysisId] = useState(null);
@@ -369,19 +390,42 @@ function NewBrief() {
 
         {/* Analysis Loading */}
         {loading && (
-          <div className="mt-8 rounded-xl border border-[#E1E7DE] bg-[#F1F4EE] p-6 text-center">
-            <LoaderCircle
-              size={28}
-              className="mx-auto mb-3 animate-spin text-[#788873]"
-            />
+          <div className="mt-8 overflow-hidden rounded-3xl border border-[#E5EAE1] bg-white p-6 shadow-[0_12px_36px_rgba(36,38,34,0.04)] sm:p-8">
+            <div className="flex flex-col items-center text-center">
+              <div className="relative mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#F0F4ED] text-[#788873]">
+                <span className="absolute inset-0 animate-ping rounded-2xl border border-[#DCE6D7] opacity-50" />
+                <Sparkles size={27} className="animate-pulse" />
+              </div>
 
-            <h3 className="font-semibold">
-              Understanding your idea...
-            </h3>
+              <p className="text-[11px] font-semibold tracking-[0.18em] text-[#899783]">
+                BRIEFREADY AI
+              </p>
 
-            <p className="mt-2 text-sm text-[#85857D]">
-              Identifying requirements, ambiguities and deliverables.
-            </p>
+              <h3 className="mt-2 text-xl font-semibold tracking-tight text-[#30332D]">
+                {analysisStages[analysisStage].title}
+              </h3>
+
+              <p className="mt-2 max-w-md text-sm leading-6 text-[#85857D]">
+                {analysisStages[analysisStage].detail}
+              </p>
+
+              <div className="mt-7 flex w-full max-w-sm items-center gap-2">
+                {analysisStages.map((stage, index) => (
+                  <div
+                    key={stage.title}
+                    className={`h-1.5 flex-1 rounded-full transition-colors duration-500 ${index <= analysisStage ? "bg-[#899783]" : "bg-[#E9EDE6]"}`}
+                  />
+                ))}
+              </div>
+
+              <div className="mt-3 flex w-full max-w-sm justify-between text-[10px] font-medium tracking-wide text-[#A0A398]">
+                <span>ANALYZING REQUEST</span>
+                <span className="inline-flex items-center gap-1.5">
+                  <LoaderCircle size={12} className="animate-spin" />
+                  PLEASE WAIT
+                </span>
+              </div>
+            </div>
           </div>
         )}
 
