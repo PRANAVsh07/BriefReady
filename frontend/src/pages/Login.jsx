@@ -84,22 +84,47 @@ export default function Login() {
 
           <style>{`
             @keyframes briefready-dust {
-              0%, 12% { opacity: 1; filter: blur(0); transform: translate3d(0, 0, 0) rotate(0); color: #B8C5AE; }
-              34%, 55% { opacity: 0; filter: blur(5px); transform: translate3d(var(--dust-x), var(--dust-y), 0) rotate(var(--dust-r)); color: #D5C49A; }
-              78% { opacity: 0; filter: blur(3px); transform: translate3d(0, 0, 0) rotate(0); color: #D5C49A; }
-              92%, 100% { opacity: 1; filter: blur(0); transform: translate3d(0, 0, 0) rotate(0); color: #B8C5AE; }
+              0%, 10% { opacity: 1; filter: blur(0); transform: translate3d(0, 0, 0) rotate(0) scale(1); color: #B8C5AE; text-shadow: 0 0 0 transparent; }
+              30%, 48% { opacity: 0; filter: blur(7px); transform: translate3d(var(--dust-x), var(--dust-y), 0) rotate(var(--dust-r)) scale(.35); color: #E5D5AE; text-shadow: 0 0 18px #D5C49A; }
+              72% { opacity: 0; filter: blur(4px); transform: translate3d(0, 0, 0) rotate(0) scale(.7); color: #D5C49A; }
+              90%, 100% { opacity: 1; filter: blur(0); transform: translate3d(0, 0, 0) rotate(0) scale(1); color: #B8C5AE; text-shadow: 0 0 18px rgba(184,197,174,.22); }
+            }
+            @keyframes briefready-shimmer {
+              0%, 100% { background-position: 0% 50%; }
+              50% { background-position: 100% 50%; }
+            }
+            @keyframes briefready-orbit {
+              0%, 100% { transform: translate(0, 0) scale(.75); opacity: .35; }
+              50% { transform: translate(7px, -12px) scale(1.2); opacity: 1; }
+            }
+            .briefready-highlight {
+              background: linear-gradient(100deg, #AEBDA4 10%, #F0D9A8 45%, #D5E0CC 70%, #AEBDA4 90%);
+              background-size: 220% auto;
+              background-clip: text;
+              -webkit-background-clip: text;
+              -webkit-text-fill-color: transparent;
+              animation: briefready-shimmer 5s ease-in-out infinite;
+            }
+            .briefready-orbit {
+              position: absolute;
+              color: #E5D5AE;
+              pointer-events: none;
+              animation: briefready-orbit 3s ease-in-out infinite;
             }
             @media (prefers-reduced-motion: reduce) {
-              .briefready-dust-letter { animation: none !important; }
+              .briefready-dust-letter, .briefready-highlight, .briefready-orbit { animation: none !important; }
             }
           `}</style>
           <h1 className="font-display text-5xl leading-tight font-bold">
             Great projects start with{" "}
-            <span
-              className="inline-block whitespace-nowrap"
-              role="img"
-              aria-label="clear thinking"
-            >
+            <span className="relative inline-block whitespace-nowrap">
+              <span className="briefready-orbit -right-3 -top-3" aria-hidden="true">✦</span>
+              <span className="briefready-orbit -bottom-2 left-1/3 text-xs" style={{ animationDelay: "1s" }} aria-hidden="true">✧</span>
+              <span
+                className="briefready-highlight"
+                role="img"
+                aria-label="clear thinking"
+              >
               {Array.from("clear thinking.").map((character, index) => {
                 const x = ((index * 17) % 34) - 17;
                 const y = -12 - ((index * 11) % 25);
@@ -121,6 +146,7 @@ export default function Login() {
                   </span>
                 );
               })}
+              </span>
             </span>
           </h1>
 
