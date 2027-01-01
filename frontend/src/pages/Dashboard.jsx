@@ -224,7 +224,7 @@ function SectionHeading({ icon, title, subtitle, action }) {
 
 function StatCard({ title, value, description, icon, iconStyle, trend }) {
   return (
-    <article className="stat-card group relative isolate overflow-visible rounded-2xl border border-[#e9e8e1] bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#cbd4c4] hover:shadow-[0_12px_34px_-16px_rgba(113,129,107,0.3)] before:pointer-events-none before:absolute before:-inset-3 before:-z-10 before:rounded-[28px] before:bg-[#aebba5]/50 before:scale-[0.82] before:opacity-0 before:blur-2xl before:transition-opacity before:duration-300 hover:before:animate-[stat-glow-out_1.8s_ease-out_infinite]">
+    <article className="stat-card group relative isolate overflow-visible rounded-2xl border border-[#e9e8e1] bg-white p-4 sm:p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#cbd4c4] hover:shadow-[0_12px_34px_-16px_rgba(113,129,107,0.3)] before:pointer-events-none before:absolute before:-inset-3 before:-z-10 before:rounded-[28px] before:bg-[#aebba5]/50 before:scale-[0.82] before:opacity-0 before:blur-2xl before:transition-opacity before:duration-300 hover:before:animate-[stat-glow-out_1.8s_ease-out_infinite]">
       <div className="flex items-start justify-between">
         <div>
           <p className="text-sm font-medium text-[#85867d]">{title}</p>
@@ -391,7 +391,7 @@ function ProjectAnalytics({ projects, completionRate }) {
 
   return (
     <section data-dashboard-reveal className="mb-10 grid gap-5 lg:grid-cols-[1.55fr_1fr]">
-      <div className="rounded-2xl border border-[#e9e8e1] bg-white p-6 shadow-sm sm:p-7">
+      <div className="rounded-2xl border border-[#e9e8e1] bg-white p-5 shadow-sm sm:p-7">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="flex items-center gap-3">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#f1f3ed] text-[#71816b]">
@@ -440,7 +440,7 @@ function ProjectAnalytics({ projects, completionRate }) {
         )}
       </div>
 
-      <div className="relative overflow-hidden rounded-2xl border border-[#e5e9df] bg-[#f1f3ed] p-6 sm:p-7">
+      <div className="relative overflow-hidden rounded-2xl border border-[#e5e9df] bg-[#f1f3ed] p-5 sm:p-7">
         <div className="pointer-events-none absolute -right-16 -top-16 h-52 w-52 rounded-full border-[30px] border-white/45" />
         <div className="pointer-events-none absolute -bottom-20 -left-12 h-48 w-48 rounded-full bg-white/50 blur-3xl" />
         <div className="relative">
@@ -501,7 +501,7 @@ function RecentActivity({ briefs }) {
   }, [briefs]);
 
   return (
-    <section data-dashboard-reveal className="mb-10 rounded-2xl border border-[#e9e8e1] bg-white p-6 shadow-sm sm:p-7">
+    <section data-dashboard-reveal className="mb-10 rounded-2xl border border-[#e9e8e1] bg-white p-4 shadow-sm sm:p-7">
       <SectionHeading
         icon={<Activity size={18} />}
         title="Recent activity"
@@ -872,11 +872,11 @@ function Dashboard() {
           <div className="mx-auto max-w-[1500px] px-4 py-5 sm:px-6 sm:py-7 md:px-8 lg:px-10 lg:py-9">
 
             {/* Welcome hero */}
-            <section data-dashboard-reveal className="relative mb-9 overflow-hidden rounded-[28px] border border-[#e8e6de] bg-white px-6 py-8 shadow-sm sm:px-9 sm:py-9">
+            <section data-dashboard-reveal className="relative mb-9 overflow-hidden rounded-[28px] border border-[#e8e6de] bg-white px-5 py-7 shadow-sm sm:px-9 sm:py-9">
               <div className="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full border-[42px] border-[#f2f4ef]" />
               <div className="pointer-events-none absolute -bottom-28 right-24 h-56 w-56 rounded-full bg-[#edf1e9] blur-3xl" />
 
-              <div className="relative flex flex-col justify-between gap-8 md:flex-row md:items-center">
+              <div className="relative flex flex-col justify-between gap-6 sm:gap-8 md:flex-row md:items-center">
                 <div className="max-w-2xl">
                   <div className="welcome-item welcome-badge mb-5 inline-flex items-center gap-2 rounded-full border border-[#e5e9df] bg-[#f6f7f3] px-3 py-1.5 text-[10px] font-bold tracking-[0.14em] text-[#71816b]">
                     <span className="h-1.5 w-1.5 rounded-full bg-[#899783]" />
@@ -911,7 +911,7 @@ function Dashboard() {
                   </div>
                 </div>
 
-                <div className="welcome-progress w-full max-w-[230px] shrink-0 rounded-2xl border border-[#e9e8e1] bg-[#fafaf8] p-5 md:mr-2">
+                <div className="welcome-progress w-full max-w-[230px] shrink-0 rounded-2xl border border-[#e9e8e1] bg-[#fafaf8] p-4 sm:p-5 md:mr-2">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-semibold text-[#777970]">Workspace progress</span>
                     <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#edf1e9] text-[#71816b]">
@@ -980,9 +980,9 @@ function Dashboard() {
             <section data-dashboard-reveal className="mb-10 grid gap-4 sm:grid-cols-2">
               <Link
                 to="/review"
-                className="group flex items-center justify-between rounded-2xl border border-[#e9e8e1] bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-[#e7d8b7] hover:shadow-lg"
+                className="group flex min-w-0 items-center justify-between gap-3 rounded-2xl border border-[#e9e8e1] bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-[#e7d8b7] hover:shadow-lg sm:p-5"
               >
-                <div>
+                <div className="min-w-0">
                   <p className="text-sm font-medium text-[#85867d]">Pending Reviews</p>
                   <p className="mt-2 text-3xl font-bold text-[#292c26]">{pendingReviews}</p>
                   <p className="mt-1 text-xs text-[#92938a]">Briefs awaiting approval</p>
@@ -990,16 +990,16 @@ function Dashboard() {
                     Open review dashboard <ChevronRight size={14} className="transition-transform group-hover:translate-x-1" />
                   </span>
                 </div>
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#f7f1e5] text-[#967644]">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#f7f1e5] text-[#967644] sm:h-12 sm:w-12">
                   <Clock3 size={23} />
                 </div>
               </Link>
 
               <Link
                 to="/review"
-                className="group flex items-center justify-between rounded-2xl border border-[#e9e8e1] bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-[#cbd8c5] hover:shadow-lg"
+                className="group flex min-w-0 items-center justify-between gap-3 rounded-2xl border border-[#e9e8e1] bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-[#cbd8c5] hover:shadow-lg sm:p-5"
               >
-                <div>
+                <div className="min-w-0">
                   <p className="text-sm font-medium text-[#85867d]">Approved Briefs</p>
                   <p className="mt-2 text-3xl font-bold text-[#292c26]">{approvedBriefs}</p>
                   <p className="mt-1 text-xs text-[#92938a]">Successfully approved</p>
@@ -1007,7 +1007,7 @@ function Dashboard() {
                     View approvals <ChevronRight size={14} className="transition-transform group-hover:translate-x-1" />
                   </span>
                 </div>
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#edf3e9] text-[#657d5c]">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#edf3e9] text-[#657d5c] sm:h-12 sm:w-12">
                   <ShieldCheck size={23} />
                 </div>
               </Link>
