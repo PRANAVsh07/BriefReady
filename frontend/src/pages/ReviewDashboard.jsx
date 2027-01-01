@@ -105,13 +105,13 @@ function WorkflowTimeline({ brief }) {
   ];
 
   return (
-    <div className="mt-6 rounded-xl border border-gray-100 bg-gray-50/80 p-4">
+    <div className="mt-6 rounded-xl border border-[#EEECE5] bg-[#F7F7F2] p-4">
       <div className="mb-5 flex items-center justify-between gap-2">
-        <p className="text-xs font-bold uppercase tracking-wider text-gray-500">
+        <p className="text-xs font-bold uppercase tracking-wider text-[#85857D]">
           Activity History
         </p>
 
-        <span className="text-xs font-semibold text-violet-600">
+        <span className="text-xs font-semibold text-[#788873]">
           {status === "approved"
             ? "Completed"
             : status === "under_review"
@@ -127,10 +127,10 @@ function WorkflowTimeline({ brief }) {
               <div
                 className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 ${
                   stage.complete
-                    ? "border-violet-600 bg-violet-600 text-white"
-                    : "border-gray-300 bg-white text-gray-400"
+                    ? "border-[#899783] bg-[#899783] text-white"
+                    : "border-[#E1DED5] bg-white text-[#A2A397]"
                 } ${
-                  stage.current ? "ring-4 ring-violet-100" : ""
+                  stage.current ? "ring-4 ring-[#E8EDE4]" : ""
                 }`}
               >
                 {stage.complete ? (
@@ -144,7 +144,7 @@ function WorkflowTimeline({ brief }) {
                 <div
                   className={`h-0.5 flex-1 ${
                     stage.complete && stages[index + 1].complete
-                      ? "bg-violet-500"
+                      ? "bg-[#F0F4ED]0"
                       : "bg-gray-200"
                   }`}
                 />
@@ -154,22 +154,22 @@ function WorkflowTimeline({ brief }) {
             <p
               className={`mt-3 text-xs font-semibold ${
                 stage.complete
-                  ? "text-gray-900"
-                  : "text-gray-400"
+                  ? "text-[#30332D]"
+                  : "text-[#A2A397]"
               }`}
             >
               {stage.label}
             </p>
 
-            <p className="mt-1 text-[10px] leading-4 text-gray-400">
+            <p className="mt-1 text-[10px] leading-4 text-[#A2A397]">
               {stage.description}
             </p>
 
-            <p className="mt-2 text-[10px] leading-4 text-gray-500">
+            <p className="mt-2 text-[10px] leading-4 text-[#85857D]">
               {formatDateTime(stage.date)}
             </p>
 
-            <p className="mt-1 text-[10px] leading-4 text-violet-600">
+            <p className="mt-1 text-[10px] leading-4 text-[#788873]">
               {stage.performedBy?.name
                 ? `By ${stage.performedBy.name}`
                 : "User unavailable"}
@@ -303,8 +303,8 @@ function ReviewDashboard() {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#FAFAF9]">
-        <div className="flex items-center gap-3 text-gray-500">
+      <div className="flex min-h-screen items-center justify-center bg-[#F8F7F3]">
+        <div className="flex items-center gap-3 text-[#85857D]">
           <LoaderCircle className="animate-spin" size={22} />
           Loading review dashboard...
         </div>
@@ -313,28 +313,28 @@ function ReviewDashboard() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FAFAF9] text-[#171717]">
+    <div className="min-h-screen bg-[#F8F7F3] text-[#292B26]">
       {/* Header */}
-      <header className="sticky top-0 z-30 border-b border-gray-200 bg-white/90 backdrop-blur-xl">
+      <header className="sticky top-0 z-30 border-b border-[#EAE8E1] bg-white/90 shadow-[0_2px_16px_rgba(36,38,34,0.025)] backdrop-blur-xl">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
           <div className="flex items-center gap-4">
             <Link
               to="/dashboard"
-              className="rounded-lg border border-gray-200 p-2 text-gray-600 transition hover:bg-gray-100"
+              className="rounded-lg border border-[#EAE8E1] p-2 text-[#777970] transition hover:bg-[#F1F2EC]"
               title="Back to dashboard"
             >
               <ArrowLeft size={19} />
             </Link>
 
             <Link to="/" className="text-xl font-bold tracking-tight">
-              BriefReady<span className="text-violet-600">.</span>
+              BriefReady<span className="text-[#788873]">.</span>
             </Link>
           </div>
 
           <button
             onClick={() => fetchBriefs(true)}
             disabled={refreshing}
-            className="inline-flex items-center gap-2 rounded-lg border border-gray-200 px-4 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50 disabled:opacity-60"
+            className="inline-flex items-center gap-2 rounded-lg border border-[#EAE8E1] px-4 py-2.5 text-sm font-medium text-[#65685F] transition hover:bg-[#FAFAF7] disabled:opacity-60"
           >
             <RefreshCw
               size={16}
@@ -345,19 +345,19 @@ function ReviewDashboard() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl space-y-8 px-6 py-10">
+      <main className="mx-auto max-w-6xl space-y-9 px-5 py-10 sm:px-6 lg:py-12">
         {/* Heading */}
         <section>
-          <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-violet-50 px-3 py-1.5 text-xs font-semibold text-violet-700">
+          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#E2E9DE] bg-[#F0F4ED] px-3 py-1.5 text-[11px] font-semibold tracking-[0.12em] text-[#687A63]">
             <ShieldCheck size={14} />
             REVIEW CENTER
           </div>
 
-          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
+          <h1 className="font-display text-3xl font-semibold tracking-[-0.035em] text-[#292B26] sm:text-4xl">
             Project Review Dashboard
           </h1>
 
-          <p className="mt-3 max-w-2xl text-sm leading-6 text-gray-500">
+          <p className="mt-3 max-w-2xl text-sm leading-6 text-[#85857D]">
             Review submitted project briefs, inspect their requirements,
             track activity, and approve briefs when they are ready.
           </p>
@@ -365,10 +365,10 @@ function ReviewDashboard() {
 
         {/* Statistics */}
         <section className="grid gap-4 sm:grid-cols-2">
-          <div className="rounded-2xl border border-amber-100 bg-white p-6">
+          <div className="rounded-2xl border border-[#EDE5D5] bg-white p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-gray-500">
+                <p className="text-sm text-[#85857D]">
                   Pending Reviews
                 </p>
                 <p className="mt-2 text-3xl font-bold">
@@ -376,16 +376,16 @@ function ReviewDashboard() {
                 </p>
               </div>
 
-              <div className="rounded-xl bg-amber-50 p-3 text-amber-600">
+              <div className="rounded-xl bg-[#F7F2E7] p-3 text-[#A18A5E]">
                 <Clock3 size={23} />
               </div>
             </div>
           </div>
 
-          <div className="rounded-2xl border border-green-100 bg-white p-6">
+          <div className="rounded-2xl border border-[#DCE6D7] bg-white p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-gray-500">
+                <p className="text-sm text-[#85857D]">
                   Approved Briefs
                 </p>
                 <p className="mt-2 text-3xl font-bold">
@@ -393,7 +393,7 @@ function ReviewDashboard() {
                 </p>
               </div>
 
-              <div className="rounded-xl bg-green-50 p-3 text-green-600">
+              <div className="rounded-xl bg-[#EEF3EC] p-3 text-[#748A6E]">
                 <CheckCircle2 size={23} />
               </div>
             </div>
@@ -403,13 +403,13 @@ function ReviewDashboard() {
         {/* Tabs and Search */}
         <section className="space-y-5">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-            <div className="flex gap-2 rounded-xl border border-gray-200 bg-white p-1">
+            <div className="flex gap-2 rounded-xl border border-[#EAE8E1] bg-white p-1">
               <button
                 onClick={() => setActiveTab("pending")}
                 className={`rounded-lg px-4 py-2.5 text-sm font-medium transition ${
                   activeTab === "pending"
-                    ? "bg-violet-600 text-white shadow-sm"
-                    : "text-gray-600 hover:bg-gray-50"
+                    ? "bg-[#899783] text-white shadow-[0_8px_28px_rgba(36,38,34,0.035)]"
+                    : "text-[#777970] hover:bg-[#FAFAF7]"
                 }`}
               >
                 Pending ({pendingBriefs.length})
@@ -419,8 +419,8 @@ function ReviewDashboard() {
                 onClick={() => setActiveTab("approved")}
                 className={`rounded-lg px-4 py-2.5 text-sm font-medium transition ${
                   activeTab === "approved"
-                    ? "bg-violet-600 text-white shadow-sm"
-                    : "text-gray-600 hover:bg-gray-50"
+                    ? "bg-[#899783] text-white shadow-[0_8px_28px_rgba(36,38,34,0.035)]"
+                    : "text-[#777970] hover:bg-[#FAFAF7]"
                 }`}
               >
                 Approved ({approvedBriefs.length})
@@ -430,7 +430,7 @@ function ReviewDashboard() {
             <div className="relative w-full sm:max-w-xs">
               <Search
                 size={17}
-                className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+                className="absolute left-3 top-1/2 -translate-y-1/2 text-[#A2A397]"
               />
 
               <input
@@ -440,15 +440,15 @@ function ReviewDashboard() {
                   setSearch(event.target.value)
                 }
                 placeholder="Search project briefs..."
-                className="w-full rounded-lg border border-gray-200 bg-white py-3 pl-10 pr-4 text-sm outline-none transition focus:border-violet-500 focus:ring-2 focus:ring-violet-100"
+                className="w-full rounded-lg border border-[#EAE8E1] bg-white py-3 pl-10 pr-4 text-sm outline-none transition focus:border-[#899783] focus:ring-2 focus:ring-[#E8EDE4]"
               />
             </div>
           </div>
 
           {/* Brief List */}
           {visibleBriefs.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-gray-300 bg-white px-6 py-16 text-center">
-              <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-gray-100 text-gray-400">
+            <div className="rounded-2xl border border-dashed border-[#E1DED5] bg-white px-6 py-16 text-center">
+              <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#F1F2EC] text-[#A2A397]">
                 <Inbox size={27} />
               </div>
 
@@ -460,7 +460,7 @@ function ReviewDashboard() {
                     : "No approved briefs yet"}
               </h2>
 
-              <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-gray-500">
+              <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-[#85857D]">
                 {search
                   ? "Try searching with another project title or keyword."
                   : activeTab === "pending"
@@ -473,18 +473,18 @@ function ReviewDashboard() {
               {visibleBriefs.map((brief) => (
                 <article
                   key={brief._id}
-                  className="group rounded-2xl border border-gray-200 bg-white p-6 transition duration-200 hover:-translate-y-1 hover:border-violet-200 hover:shadow-lg hover:shadow-violet-100/50"
+                  className="group rounded-2xl border border-[#EAE8E1] bg-white p-6 transition duration-200 hover:-translate-y-1 hover:border-[#D8DFD2] hover:shadow-[0_14px_36px_rgba(45,50,40,0.08)] hover:shadow-[#899783]/10"
                 >
                   <div className="flex items-start justify-between gap-3">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-violet-50 text-violet-600">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F0F4ED] text-[#788873]">
                       <FileText size={21} />
                     </div>
 
                     <span
                       className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold ${
                         activeTab === "pending"
-                          ? "bg-amber-50 text-amber-700"
-                          : "bg-green-50 text-green-700"
+                          ? "bg-[#F7F2E7] text-[#927B4D]"
+                          : "bg-[#EEF3EC] text-[#657B60]"
                       }`}
                     >
                       {activeTab === "pending" ? (
@@ -503,21 +503,21 @@ function ReviewDashboard() {
                     {brief.title || "Untitled Project"}
                   </h2>
 
-                  <p className="mt-2 line-clamp-3 min-h-[60px] text-sm leading-6 text-gray-500">
+                  <p className="mt-2 line-clamp-3 min-h-[60px] text-sm leading-6 text-[#85857D]">
                     {brief.summary || "No project summary available."}
                   </p>
 
                   <WorkflowTimeline brief={brief} />
 
-                  <div className="mt-5 flex items-center justify-between border-t border-gray-100 pt-4">
-                    <span className="text-xs text-gray-400">
+                  <div className="mt-5 flex items-center justify-between border-t border-[#EEECE5] pt-4">
+                    <span className="text-xs text-[#A2A397]">
                       Created {formatDate(brief.createdAt)}
                     </span>
 
                     <div className="flex items-center gap-2">
                       <Link
                         to={`/brief/${brief._id}`}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 px-3 py-2 text-xs font-semibold text-gray-700 transition hover:bg-gray-50"
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-[#EAE8E1] px-3 py-2 text-xs font-semibold text-[#65685F] transition hover:bg-[#FAFAF7]"
                       >
                         <Eye size={14} />
                         View
@@ -527,7 +527,7 @@ function ReviewDashboard() {
                         <button
                           onClick={() => handleApprove(brief._id)}
                           disabled={approvingId === brief._id}
-                          className="inline-flex items-center gap-1.5 rounded-lg bg-green-600 px-3 py-2 text-xs font-semibold text-white transition hover:bg-green-700 disabled:cursor-not-allowed disabled:opacity-60"
+                          className="inline-flex items-center gap-1.5 rounded-lg bg-[#899783] px-3 py-2 text-xs font-semibold text-white transition hover:bg-[#74836F] disabled:cursor-not-allowed disabled:opacity-60"
                         >
                           {approvingId === brief._id ? (
                             <LoaderCircle
