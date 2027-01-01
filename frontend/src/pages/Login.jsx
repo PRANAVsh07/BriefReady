@@ -118,10 +118,10 @@ export default function Login() {
           <h1 className="font-display text-5xl leading-tight font-bold">
             Great projects start with{" "}
             <span className="relative inline-block whitespace-nowrap">
-              <span className="briefready-orbit -right-3 -top-3" aria-hidden="true">✦</span>
-              <span className="briefready-orbit -bottom-2 left-1/3 text-xs" style={{ animationDelay: "1s" }} aria-hidden="true">✧</span>
+              <span className="briefready-orbit -right-5 -top-5 z-0" aria-hidden="true">✦</span>
+              <span className="briefready-orbit -bottom-3 left-1/3 z-0 text-xs" style={{ animationDelay: "1s" }} aria-hidden="true">✧</span>
               <span
-                className="briefready-highlight"
+                className="relative z-10 inline-block"
                 role="img"
                 aria-label="clear thinking"
               >
