@@ -878,20 +878,20 @@ function Dashboard() {
 
               <div className="relative flex flex-col justify-between gap-8 md:flex-row md:items-center">
                 <div className="max-w-2xl">
-                  <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#e5e9df] bg-[#f6f7f3] px-3 py-1.5 text-[10px] font-bold tracking-[0.14em] text-[#71816b]">
+                  <div className="welcome-item welcome-badge mb-5 inline-flex items-center gap-2 rounded-full border border-[#e5e9df] bg-[#f6f7f3] px-3 py-1.5 text-[10px] font-bold tracking-[0.14em] text-[#71816b]">
                     <span className="h-1.5 w-1.5 rounded-full bg-[#899783]" />
                     YOUR WORKSPACE
                   </div>
 
-                  <p className="mb-2 text-sm font-medium text-[#85867d]">{today}</p>
+                  <p className="welcome-item welcome-date mb-2 text-sm font-medium text-[#85867d]">{today}</p>
                   <h1 className="font-['Manrope'] text-3xl font-bold tracking-tight text-[#242622] sm:text-[2.65rem]">
                     Welcome back, <span className="welcome-name">{user?.name?.split(" ")[0] || "there"}</span>.
                   </h1>
-                  <p className="mt-3 max-w-lg text-sm leading-6 text-[#777970] sm:text-base">
+                  <p className="welcome-item welcome-copy mt-3 max-w-lg text-sm leading-6 text-[#777970] sm:text-base">
                     Your workspace is ready. Pick up where you left off or bring a new idea to life.
                   </p>
 
-                  <div className="mt-7 flex flex-wrap items-center gap-3">
+                  <div className="welcome-item welcome-actions mt-7 flex flex-wrap items-center gap-3">
                     <Link
                       to="/new-brief"
                       className="inline-flex items-center gap-2 rounded-xl bg-[#71816b] px-5 py-3 text-sm font-semibold text-white shadow-sm transition duration-200 hover:-translate-y-0.5 hover:bg-[#65775f] hover:shadow-md active:translate-y-0"
@@ -911,7 +911,7 @@ function Dashboard() {
                   </div>
                 </div>
 
-                <div className="w-full max-w-[230px] shrink-0 rounded-2xl border border-[#e9e8e1] bg-[#fafaf8] p-5 md:mr-2">
+                <div className="welcome-progress w-full max-w-[230px] shrink-0 rounded-2xl border border-[#e9e8e1] bg-[#fafaf8] p-5 md:mr-2">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-semibold text-[#777970]">Workspace progress</span>
                     <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#edf1e9] text-[#71816b]">
